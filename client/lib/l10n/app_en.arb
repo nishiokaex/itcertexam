@@ -1,9 +1,25 @@
 {
   "@@locale": "en",
   "appTitle": "itcertexam",
-  "homeTitle": "IT Certification Exam Prep",
-  "homeMessage": "Study with four-choice questions and explanations.",
   "languageLabel": "Language",
   "languageJa": "日本語",
-  "languageEn": "English"
+  "languageEn": "English",
+  "navHome": "Home",
+  "navReview": "Review",
+  "navProfile": "Profile",
+  "comingSoon": "Coming soon",
+  "daysToExam": "{days, plural, =1{1 day to exam} other{{days} days to exam}}",
+  "continueLabel": "Continue",
+  "continueReview": "{count, plural, =1{+1 review question} other{+{count} review questions}}",
+  "legendMastery": "Mastery",
+  "legendReview": "Review due",
+  "legendLocked": "Locked",
+  "chapterTitle": "{number}. {title}",
+  "progressPercent": "{percent}%",
+  "notStarted": "Not started",
+  "sectionsToBadge": "{count, plural, =1{1 section to badge} other{{count} sections to badge}}",
+  "recommended": "Recommended",
+  "masteryLevel": "Mastery {level}/3",
+  "loadError": "Couldn't load the content",
+  "retry": "Retry"
 }

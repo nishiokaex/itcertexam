@@ -1,0 +1,5 @@
+# ゴールデンは端末（macOS）のフォントに依存するので、既定の flutter test では飛ばす。
+# flutter test --tags golden --run-skipped で実行する。
+tags:
+  golden:
+    skip: "flutter test --tags golden --run-skipped で実行する"

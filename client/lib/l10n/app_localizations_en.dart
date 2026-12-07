@@ -13,13 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'itcertexam';
 
   @override
-  String get homeTitle => 'IT Certification Exam Prep';
-
-  @override
-  String get homeMessage =>
-      'Study with four-choice questions and explanations.';
-
-  @override
   String get languageLabel => 'Language';
 
   @override
@@ -27,4 +20,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEn => 'English';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navReview => 'Review';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String daysToExam(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to exam',
+      one: '1 day to exam',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String continueReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count review questions',
+      one: '+1 review question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get legendMastery => 'Mastery';
+
+  @override
+  String get legendReview => 'Review due';
+
+  @override
+  String get legendLocked => 'Locked';
+
+  @override
+  String chapterTitle(int number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String progressPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get notStarted => 'Not started';
+
+  @override
+  String sectionsToBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections to badge',
+      one: '1 section to badge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recommended => 'Recommended';
+
+  @override
+  String masteryLevel(int level) {
+    return 'Mastery $level/3';
+  }
+
+  @override
+  String get loadError => 'Couldn\'t load the content';
+
+  @override
+  String get retry => 'Retry';
 }

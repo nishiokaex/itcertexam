@@ -104,18 +104,6 @@ abstract class AppLocalizations {
   /// **'itcertexam'**
   String get appTitle;
 
-  /// No description provided for @homeTitle.
-  ///
-  /// In ja, this message translates to:
-  /// **'IT資格試験対策'**
-  String get homeTitle;
-
-  /// No description provided for @homeMessage.
-  ///
-  /// In ja, this message translates to:
-  /// **'4択問題と解説で学習します。'**
-  String get homeMessage;
-
   /// No description provided for @languageLabel.
   ///
   /// In ja, this message translates to:
@@ -133,6 +121,114 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'English'**
   String get languageEn;
+
+  /// No description provided for @navHome.
+  ///
+  /// In ja, this message translates to:
+  /// **'ホーム'**
+  String get navHome;
+
+  /// No description provided for @navReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習'**
+  String get navReview;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In ja, this message translates to:
+  /// **'プロフィール'**
+  String get navProfile;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In ja, this message translates to:
+  /// **'準備中'**
+  String get comingSoon;
+
+  /// No description provided for @daysToExam.
+  ///
+  /// In ja, this message translates to:
+  /// **'試験まで{days}日'**
+  String daysToExam(int days);
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'続きから'**
+  String get continueLabel;
+
+  /// No description provided for @continueReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'＋復習{count}問'**
+  String continueReview(int count);
+
+  /// No description provided for @legendMastery.
+  ///
+  /// In ja, this message translates to:
+  /// **'習熟度'**
+  String get legendMastery;
+
+  /// No description provided for @legendReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習時期'**
+  String get legendReview;
+
+  /// No description provided for @legendLocked.
+  ///
+  /// In ja, this message translates to:
+  /// **'未解放'**
+  String get legendLocked;
+
+  /// No description provided for @chapterTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'{number}. {title}'**
+  String chapterTitle(int number, String title);
+
+  /// No description provided for @progressPercent.
+  ///
+  /// In ja, this message translates to:
+  /// **'{percent}%'**
+  String progressPercent(int percent);
+
+  /// No description provided for @notStarted.
+  ///
+  /// In ja, this message translates to:
+  /// **'未開始'**
+  String get notStarted;
+
+  /// No description provided for @sectionsToBadge.
+  ///
+  /// In ja, this message translates to:
+  /// **'バッジまであと{count}節'**
+  String sectionsToBadge(int count);
+
+  /// No description provided for @recommended.
+  ///
+  /// In ja, this message translates to:
+  /// **'おすすめ'**
+  String get recommended;
+
+  /// No description provided for @masteryLevel.
+  ///
+  /// In ja, this message translates to:
+  /// **'習熟度 {level}/3'**
+  String masteryLevel(int level);
+
+  /// No description provided for @loadError.
+  ///
+  /// In ja, this message translates to:
+  /// **'読み込めませんでした'**
+  String get loadError;
+
+  /// No description provided for @retry.
+  ///
+  /// In ja, this message translates to:
+  /// **'再試行'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate
