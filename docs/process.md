@@ -21,7 +21,7 @@ flowchart LR
 | 1. 要件定義 | 何を、なぜ作るかを GitHub Issue に登録する | Issue | 完了条件が書かれている |
 | 2. 機能設計 | Issue をもとに設計書を書く | `docs/design/xxxx.md` | 実装できる内容になっている |
 | 3. 実装 | 設計書に沿って実装し、テストを書く | ソースコード、テスト | 静的解析とテストが通る |
-| 4. マージレビュー | Pull Request で設計書とソースをレビューする | レビュー指摘 | 指摘がなくなる |
+| 4. マージレビュー | Pull Request にプレビューURLを載せ、設計書とソースをレビューする | レビュー指摘 | 指摘がなくなる |
 | 完了 | `main` にマージする | マージ済みの PR | Issue が閉じている |
 
 指摘があれば、機能設計書やソースコードを修正して、もう一度レビューする。設計と実装は常に一致させる。
@@ -38,7 +38,29 @@ flowchart LR
 - 実装中に要件が変わったら、先に Issue を更新する。
 - 静的解析とテスト: `client` で `flutter analyze` と `flutter test` を実行する。
 
-## 4. テンプレート（仮）
+## 4. プレビュー環境
+
+PR を作るときは、手元で Web 版をビルドして Cloudflare のプレビュー環境にデプロイし、そのURLを PR の本文に載せる。
+
+レビュー指摘でソースを直したら、ビルドとデプロイをやり直し、PR のURLを更新する。
+
+デプロイには `cf` コマンドを使う。閲覧者の制限（Cloudflare Access）はかけない。
+
+手順（仮。ステップ0で実際に確かめる）:
+
+```bash
+cd client
+flutter build web --release
+cf previews deploy build/web --dry-run   # 内容の確認
+cf previews deploy build/web
+```
+
+- 初回だけ、`npm install --global cf` と `cf auth login` が必要。
+- プレビュー名は既定でブランチ名になる。
+- URL はコマンドの出力の `preview_urls` から取る。
+- デプロイするのは、コミットしてpushした内容と同じものにする。
+
+## 5. テンプレート（仮）
 
 ### Issue
 
@@ -70,7 +92,19 @@ Issue: #<番号>
 ## テスト観点
 ```
 
-## 5. 全体の文書との関係
+### Pull Request
+
+```markdown
+Closes #<番号>
+
+プレビュー: <URL>（コミット <ハッシュ>）
+
+## 変更内容
+
+## 確認したこと
+```
+
+## 6. 全体の文書との関係
 
 | 文書 | 内容 |
 |---|---|
