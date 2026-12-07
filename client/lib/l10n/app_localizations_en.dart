@@ -104,4 +104,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get practiceClose => 'Close';
+
+  @override
+  String practiceProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get practiceNoQuestions =>
+      'Questions for this section are coming soon';
+
+  @override
+  String get practiceCorrect => 'Correct';
+
+  @override
+  String get practiceIncorrect => 'Incorrect';
+
+  @override
+  String get practiceExplanation => 'Explanation';
+
+  @override
+  String get practiceChoiceExplanations => 'About each choice';
+
+  @override
+  String get practiceNext => 'Next';
+
+  @override
+  String get practiceSeeResults => 'See results';
+
+  @override
+  String get practiceAccuracy => 'Accuracy';
+
+  @override
+  String practiceScore(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String get practiceReview => 'Review answers';
+
+  @override
+  String practiceQuestionNumber(int number) {
+    return 'Q$number';
+  }
+
+  @override
+  String get practiceYourAnswer => 'Your answer';
+
+  @override
+  String get practiceCorrectAnswer => 'Correct answer';
+
+  @override
+  String get practiceRetry => 'Try again';
+
+  @override
+  String get practiceBackHome => 'Back to home';
 }

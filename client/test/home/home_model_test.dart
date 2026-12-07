@@ -145,6 +145,18 @@ void main() {
     );
   });
 
+  test('節の項目は節IDを持ち、続きからはおすすめの節を指す', () {
+    final model = buildHomeModel(examWith([2, 3]), masteries({}), 'ja');
+    expect(
+      [
+        for (final c in model.chapters)
+          for (final s in c.sections) s.id,
+      ],
+      ['c0-s0', 'c0-s1', 'c1-s0', 'c1-s1', 'c1-s2'],
+    );
+    expect(model.continueEntry!.section.id, 'c0-s0');
+  });
+
   test('表示言語で解決し、本文が無ければ languages の先頭に戻る', () {
     final exam = examWith([1]);
     final en = buildHomeModel(exam, masteries({}), 'en');

@@ -21,5 +21,22 @@
   "recommended": "Recommended",
   "masteryLevel": "Mastery {level}/3",
   "loadError": "Couldn't load the content",
-  "retry": "Retry"
+  "retry": "Retry",
+  "practiceClose": "Close",
+  "practiceProgress": "{current} / {total}",
+  "practiceNoQuestions": "Questions for this section are coming soon",
+  "practiceCorrect": "Correct",
+  "practiceIncorrect": "Incorrect",
+  "practiceExplanation": "Explanation",
+  "practiceChoiceExplanations": "About each choice",
+  "practiceNext": "Next",
+  "practiceSeeResults": "See results",
+  "practiceAccuracy": "Accuracy",
+  "practiceScore": "{correct} of {total} correct",
+  "practiceReview": "Review answers",
+  "practiceQuestionNumber": "Q{number}",
+  "practiceYourAnswer": "Your answer",
+  "practiceCorrectAnswer": "Correct answer",
+  "practiceRetry": "Try again",
+  "practiceBackHome": "Back to home"
 }

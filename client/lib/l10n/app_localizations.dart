@@ -229,6 +229,108 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'再試行'**
   String get retry;
+
+  /// No description provided for @practiceClose.
+  ///
+  /// In ja, this message translates to:
+  /// **'閉じる'**
+  String get practiceClose;
+
+  /// No description provided for @practiceProgress.
+  ///
+  /// In ja, this message translates to:
+  /// **'{current} / {total}'**
+  String practiceProgress(int current, int total);
+
+  /// No description provided for @practiceNoQuestions.
+  ///
+  /// In ja, this message translates to:
+  /// **'この節の問題は準備中です'**
+  String get practiceNoQuestions;
+
+  /// No description provided for @practiceCorrect.
+  ///
+  /// In ja, this message translates to:
+  /// **'正解'**
+  String get practiceCorrect;
+
+  /// No description provided for @practiceIncorrect.
+  ///
+  /// In ja, this message translates to:
+  /// **'不正解'**
+  String get practiceIncorrect;
+
+  /// No description provided for @practiceExplanation.
+  ///
+  /// In ja, this message translates to:
+  /// **'解説'**
+  String get practiceExplanation;
+
+  /// No description provided for @practiceChoiceExplanations.
+  ///
+  /// In ja, this message translates to:
+  /// **'各選択肢の解説'**
+  String get practiceChoiceExplanations;
+
+  /// No description provided for @practiceNext.
+  ///
+  /// In ja, this message translates to:
+  /// **'次へ'**
+  String get practiceNext;
+
+  /// No description provided for @practiceSeeResults.
+  ///
+  /// In ja, this message translates to:
+  /// **'結果を見る'**
+  String get practiceSeeResults;
+
+  /// No description provided for @practiceAccuracy.
+  ///
+  /// In ja, this message translates to:
+  /// **'正答率'**
+  String get practiceAccuracy;
+
+  /// No description provided for @practiceScore.
+  ///
+  /// In ja, this message translates to:
+  /// **'{total}問中{correct}問正解'**
+  String practiceScore(int correct, int total);
+
+  /// No description provided for @practiceReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'見直し'**
+  String get practiceReview;
+
+  /// No description provided for @practiceQuestionNumber.
+  ///
+  /// In ja, this message translates to:
+  /// **'問{number}'**
+  String practiceQuestionNumber(int number);
+
+  /// No description provided for @practiceYourAnswer.
+  ///
+  /// In ja, this message translates to:
+  /// **'あなたの答え'**
+  String get practiceYourAnswer;
+
+  /// No description provided for @practiceCorrectAnswer.
+  ///
+  /// In ja, this message translates to:
+  /// **'正解'**
+  String get practiceCorrectAnswer;
+
+  /// No description provided for @practiceRetry.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう一度'**
+  String get practiceRetry;
+
+  /// No description provided for @practiceBackHome.
+  ///
+  /// In ja, this message translates to:
+  /// **'ホームへ戻る'**
+  String get practiceBackHome;
 }
 
 class _AppLocalizationsDelegate

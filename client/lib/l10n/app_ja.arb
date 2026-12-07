@@ -30,5 +30,29 @@
   "masteryLevel": "習熟度 {level}/3",
   "@masteryLevel": {"placeholders": {"level": {"type": "int"}}},
   "loadError": "読み込めませんでした",
-  "retry": "再試行"
+  "retry": "再試行",
+  "practiceClose": "閉じる",
+  "practiceProgress": "{current} / {total}",
+  "@practiceProgress": {
+    "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "practiceNoQuestions": "この節の問題は準備中です",
+  "practiceCorrect": "正解",
+  "practiceIncorrect": "不正解",
+  "practiceExplanation": "解説",
+  "practiceChoiceExplanations": "各選択肢の解説",
+  "practiceNext": "次へ",
+  "practiceSeeResults": "結果を見る",
+  "practiceAccuracy": "正答率",
+  "practiceScore": "{total}問中{correct}問正解",
+  "@practiceScore": {
+    "placeholders": {"correct": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "practiceReview": "見直し",
+  "practiceQuestionNumber": "問{number}",
+  "@practiceQuestionNumber": {"placeholders": {"number": {"type": "int"}}},
+  "practiceYourAnswer": "あなたの答え",
+  "practiceCorrectAnswer": "正解",
+  "practiceRetry": "もう一度",
+  "practiceBackHome": "ホームへ戻る"
 }

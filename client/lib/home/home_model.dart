@@ -45,10 +45,14 @@ class ChapterEntry {
 
 class SectionEntry {
   const SectionEntry({
+    required this.id,
     required this.label,
     required this.title,
     required this.state,
   });
+
+  /// 節ID。演習を開くのに使う。
+  final String id;
 
   /// 「2-1」の形の節番号。
   final String label;
@@ -127,6 +131,7 @@ ChapterEntry _buildChapter(
     };
     sections.add(
       SectionEntry(
+        id: section.id,
         label: '$number-${si + 1}',
         title: resolve(section.title),
         state: state,

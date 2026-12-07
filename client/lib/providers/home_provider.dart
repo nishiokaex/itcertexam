@@ -6,12 +6,10 @@ import '../home/home_model.dart';
 import '../home/progress_snapshot.dart';
 import 'content_provider.dart';
 
-/// exams.json の先頭の試験。選択UIは別Issue。
-final currentExamProvider = FutureProvider<Exam>((ref) async {
-  final repository = ref.watch(contentRepositoryProvider);
-  final examIds = await repository.loadExamIds();
-  return (await repository.loadExam(examIds.first)).exam;
-});
+/// 学習中の試験の章・節。
+final currentExamProvider = FutureProvider<Exam>(
+  (ref) async => (await ref.watch(examContentProvider.future)).exam,
+);
 
 /// 学習データの境界。#5 で実データに差し替える。
 final progressSnapshotProvider = FutureProvider<ProgressSnapshot>(

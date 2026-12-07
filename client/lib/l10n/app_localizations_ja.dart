@@ -86,4 +86,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get retry => '再試行';
+
+  @override
+  String get practiceClose => '閉じる';
+
+  @override
+  String practiceProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get practiceNoQuestions => 'この節の問題は準備中です';
+
+  @override
+  String get practiceCorrect => '正解';
+
+  @override
+  String get practiceIncorrect => '不正解';
+
+  @override
+  String get practiceExplanation => '解説';
+
+  @override
+  String get practiceChoiceExplanations => '各選択肢の解説';
+
+  @override
+  String get practiceNext => '次へ';
+
+  @override
+  String get practiceSeeResults => '結果を見る';
+
+  @override
+  String get practiceAccuracy => '正答率';
+
+  @override
+  String practiceScore(int correct, int total) {
+    return '$total問中$correct問正解';
+  }
+
+  @override
+  String get practiceReview => '見直し';
+
+  @override
+  String practiceQuestionNumber(int number) {
+    return '問$number';
+  }
+
+  @override
+  String get practiceYourAnswer => 'あなたの答え';
+
+  @override
+  String get practiceCorrectAnswer => '正解';
+
+  @override
+  String get practiceRetry => 'もう一度';
+
+  @override
+  String get practiceBackHome => 'ホームへ戻る';
 }
