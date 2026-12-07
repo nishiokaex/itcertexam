@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q0001",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "新しいWebサービスを始める会社が、利用者数を予測できずに困っている。オンプレミスでは、最大の需要を見込んでサーバーを先に買う必要があった。AWS クラウドを使うと得られる利点はどれか。",
+        "en": "A company launching a new web service cannot predict how many users it will have. On premises, it had to buy servers in advance for peak demand. Which benefit does the AWS Cloud provide here?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "物理サーバーを購入して、自社で所有できる", "en": "The company can buy and own the physical servers." },
+          "explanation": { "ja": "クラウドではハードウェアを AWS が所有・管理し、利用者は使った分だけ支払う。所有しなくてよいことが利点である。", "en": "In the cloud, AWS owns and manages the hardware, and you pay only for what you use. Not owning it is the benefit." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "需要に合わせて容量を増減でき、必要な容量を事前に推測しなくてよい", "en": "Capacity scales up and down with demand, so the company no longer has to guess capacity in advance." },
+          "explanation": { "ja": "正解。必要な分だけ使い、需要に応じて数分で増減できる。", "en": "Correct. You use only what you need and can scale within minutes as demand changes." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "セキュリティに関する責任がすべて AWS に移る", "en": "All security responsibilities move to AWS." },
+          "explanation": { "ja": "責任共有モデルでは、データやアクセス権の管理など、利用者の責任が残る。", "en": "Under the shared responsibility model, the customer still manages things such as data and access permissions." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "一度起動したサーバーの台数は変えられないので、費用が安定する", "en": "The number of servers is fixed after launch, which keeps costs stable." },
+          "explanation": { "ja": "台数はいつでも変えられる。固定されないことがクラウドの利点である。", "en": "You can change the number of servers at any time. That flexibility is the benefit of the cloud." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS はクラウドの利点の1つに「キャパシティの推測が不要になる」を挙げている。需要の予測が外れても、容量を後から増減できる。",
+        "en": "AWS lists \"stop guessing capacity\" as one of the advantages of cloud computing. Even if the demand forecast is wrong, you can adjust capacity later."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0002",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "AWS Well-Architected フレームワークで、インフラやサービスの障害から復旧し、需要に合わせてリソースを確保する能力を主に扱う柱はどれか。",
+        "en": "Which pillar of the AWS Well-Architected Framework mainly covers the ability to recover from infrastructure or service disruptions and to acquire resources to meet demand?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "パフォーマンス効率", "en": "Performance efficiency" },
+          "explanation": { "ja": "要件を満たすために、コンピューティングリソースを効率よく使うことを扱う。", "en": "This pillar covers using computing resources efficiently to meet requirements." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "コスト最適化", "en": "Cost optimization" },
+          "explanation": { "ja": "不要な費用を避け、最も低い費用で価値を届けることを扱う。", "en": "This pillar covers avoiding unnecessary costs and delivering value at the lowest price." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "信頼性", "en": "Reliability" },
+          "explanation": { "ja": "正解。障害からの復旧や、需要に応じたリソースの確保を扱う。", "en": "Correct. It covers recovering from disruptions and acquiring resources to meet demand." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "持続可能性", "en": "Sustainability" },
+          "explanation": { "ja": "クラウドで動かすワークロードが環境に与える影響を減らすことを扱う。", "en": "This pillar covers reducing the environmental impact of workloads running in the cloud." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "信頼性の柱は、ワークロードが期待どおりに一貫して動くことを扱う。その中心となる回復力には、障害からの復旧と、需要に合わせたリソースの確保が含まれる。",
+        "en": "The reliability pillar covers a workload performing its intended function consistently. Its core, resilience, includes recovering from disruptions and acquiring resources to meet demand."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"]
+    },
+    {
+      "id": "q0003",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスから AWS へ移行した会社の費用の変化として、正しいものはどれか。",
+        "en": "Which statement correctly describes how costs change for a company that moves from on premises to AWS?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "データセンターやサーバーへの先行投資が、使った分だけ支払う変動費に置き換わる", "en": "Up-front investment in data centers and servers is replaced by variable expense, paying only for what is used." },
+          "explanation": { "ja": "正解。使い方が決まる前に大きく投資する必要がなくなる。", "en": "Correct. You no longer need to invest heavily before you know how you will use the resources." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "使っていない時間も、サーバー代を定額で払い続ける必要がある", "en": "The company must keep paying a flat server fee even while the servers are not used." },
+          "explanation": { "ja": "従量課金なので、不要になったリソースは停止や削除で費用を止められる。", "en": "With pay-as-you-go pricing, you can stop or delete resources you no longer need to stop paying for them." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "ハードウェアの購入費が増え、運用の費用はなくなる", "en": "Hardware purchases increase, and operating costs disappear." },
+          "explanation": { "ja": "ハードウェアを買わずに済むのがクラウドの特徴で、運用の費用もゼロにはならない。", "en": "The cloud removes the need to buy hardware, and operating costs do not drop to zero." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "費用は利用量に関係なく、毎月一定になる", "en": "Costs stay the same every month regardless of usage." },
+          "explanation": { "ja": "従量課金なので、費用は利用量に応じて変わる。", "en": "With pay-as-you-go pricing, costs change with usage." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS はクラウドの利点の1つに「固定費を変動費に置き換える」を挙げている。使う前に設備へ投資するのではなく、使った分だけ支払う。",
+        "en": "AWS lists \"trade fixed expense for variable expense\" as an advantage of the cloud. Instead of investing in facilities before using them, you pay only for what you use."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0004",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "AWS アカウントのルートユーザーの扱いとして、AWS が推奨しているものはどれか。",
+        "en": "Which practice does AWS recommend for the root user of an AWS account?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "作業を簡単にするため、ルートユーザーのアクセスキーを作って複数人で共有する", "en": "Create access keys for the root user and share them among several people to make work easier." },
+          "explanation": { "ja": "ルートユーザーの認証情報は守るべきもので、共有しない。", "en": "Root user credentials must be safeguarded, never shared." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "管理者が1人なので、毎日の作業もルートユーザーで行う", "en": "Because there is only one administrator, use the root user for daily work too." },
+          "explanation": { "ja": "ルートユーザーはアカウントのすべての権限を持つ。日常の作業には、必要な権限だけを持つ ID を使う。", "en": "The root user has full access to the account. Use an identity with only the permissions it needs for daily work." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "日常の作業には使わず、多要素認証（MFA）で保護する", "en": "Do not use it for everyday tasks, and protect it with multi-factor authentication (MFA)." },
+          "explanation": { "ja": "正解。ルートユーザーは、ルートユーザーでしかできない作業にだけ使う。", "en": "Correct. Use the root user only for tasks that require it." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "パスワードを十分に長くすれば、MFA は設定しなくてよい", "en": "A long enough password means MFA is unnecessary." },
+          "explanation": { "ja": "パスワードだけでは漏えいに弱い。ルートユーザーには MFA を設定する。", "en": "A password alone is vulnerable if leaked. Set up MFA for the root user." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS は、ルートユーザーを日常の作業に使わず、認証情報を守るよう強く推奨している。MFA の設定もその1つである。",
+        "en": "AWS strongly recommends that you not use the root user for everyday tasks and that you safeguard its credentials, including with MFA."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ]
+    },
+    {
+      "id": "q0005",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 を使うとき、責任共有モデルで利用者の責任になるものはどれか。",
+        "en": "When using Amazon EC2, which task is the customer's responsibility under the shared responsibility model?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "データセンターの物理的なセキュリティ", "en": "Physical security of the data centers" },
+          "explanation": { "ja": "施設の物理的なセキュリティは AWS の責任である。", "en": "Physical security of the facilities is the responsibility of AWS." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "仮想化の基盤（ハイパーバイザー）の保守", "en": "Maintaining the virtualization layer (hypervisor)" },
+          "explanation": { "ja": "クラウドを動かす基盤は AWS が保守する。", "en": "AWS maintains the infrastructure that runs the cloud." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS のグローバルネットワークの機器の管理", "en": "Managing the hardware of the AWS global network" },
+          "explanation": { "ja": "ネットワーク機器などのハードウェアは AWS が管理する。", "en": "AWS manages hardware such as network equipment." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "インスタンスのゲスト OS への更新とセキュリティパッチの適用", "en": "Applying updates and security patches to the instance's guest operating system" },
+          "explanation": { "ja": "正解。EC2 では、ゲスト OS とその上のソフトウェアの管理は利用者が行う。", "en": "Correct. With EC2, the customer manages the guest operating system and the software on it." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS はクラウドそのもののセキュリティに、利用者はクラウドの中のセキュリティに責任を持つ。EC2 では、ゲスト OS の更新やパッチの適用が利用者の責任になる。",
+        "en": "AWS is responsible for security of the cloud, and the customer for security in the cloud. With EC2, updating and patching the guest operating system is the customer's job."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html"]
+    },
+    {
+      "id": "q0006",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "監査のために、AWS の第三者による監査レポート（SOC レポートなど）をダウンロードしたい。使うサービスはどれか。",
+        "en": "For an audit, you need to download AWS third-party audit reports such as SOC reports. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "リソースの設定と変更を記録し、ルールに沿っているかを評価するサービス。", "en": "It records resource configurations and changes and evaluates them against rules." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "正解。AWS のセキュリティとコンプライアンスのレポートをダウンロードできる。", "en": "Correct. It provides downloads of AWS security and compliance reports." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "ワークロードのソフトウェアの脆弱性を調べるサービス。", "en": "It scans workloads for software vulnerabilities." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "アカウント内の操作や API 呼び出しを記録するサービス。", "en": "It records actions and API calls made in your account." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Artifact では、SOC レポートや PCI などの、AWS のセキュリティとコンプライアンスに関するレポートをダウンロードできる。",
+        "en": "AWS Artifact provides downloads of AWS security and compliance reports, such as SOC and PCI reports."
+      },
+      "references": ["https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"]
+    },
+    {
+      "id": "q0007",
+      "sectionId": "global-infrastructure",
+      "type": "single",
+      "question": {
+        "ja": "アベイラビリティーゾーン（AZ）の説明として正しいものはどれか。",
+        "en": "Which statement correctly describes an Availability Zone (AZ)?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "コンテンツを利用者の近くから配信するための、世界各地のキャッシュ拠点", "en": "Cache locations around the world that deliver content close to users" },
+          "explanation": { "ja": "これはエッジロケーションの説明である。", "en": "This describes edge locations." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "複数のリージョンをまとめた地理的な単位", "en": "A geographic unit that groups several Regions" },
+          "explanation": { "ja": "関係が逆である。リージョンが複数の AZ を含む。", "en": "It is the other way around. A Region contains multiple AZs." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "リージョン内にある1つ以上のデータセンターで、それぞれ冗長な電源とネットワークを持つ", "en": "One or more data centers within a Region, each with redundant power and networking" },
+          "explanation": { "ja": "正解。1つのリージョンには複数の AZ がある。", "en": "Correct. Each Region has multiple AZs." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "1台の物理サーバー", "en": "A single physical server" },
+          "explanation": { "ja": "AZ は1台のサーバーではなく、データセンター単位の施設である。", "en": "An AZ is not a single server. It is made up of data centers." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "リージョンは世界の物理的な場所で、複数の AZ を持つ。AZ は1つ以上のデータセンターからなり、それぞれ冗長な電源、ネットワーク、接続を持つ。",
+        "en": "A Region is a physical location in the world with multiple AZs. Each AZ consists of one or more data centers with redundant power, networking, and connectivity."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"]
+    },
+    {
+      "id": "q0008",
+      "sectionId": "compute",
+      "type": "single",
+      "question": {
+        "ja": "サーバーの用意や管理をせずに、イベントに応じてコードを実行できるサービスはどれか。",
+        "en": "Which service runs code in response to events without provisioning or managing servers?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon EC2", "en": "Amazon EC2" },
+          "explanation": { "ja": "仮想サーバーを提供するサービスで、OS などの管理は利用者が行う。", "en": "It provides virtual servers, and the customer manages the operating system and more." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Lambda", "en": "AWS Lambda" },
+          "explanation": { "ja": "正解。サーバーレスのコンピューティングサービスで、基盤の管理は AWS が行う。", "en": "Correct. It is a serverless compute service, and AWS manages the underlying infrastructure." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Lightsail", "en": "Amazon Lightsail" },
+          "explanation": { "ja": "仮想サーバーなどを分かりやすい料金で使えるサービスで、サーバーは利用者が管理する。", "en": "It offers virtual servers and more at simple prices, and the customer manages the servers." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Outposts", "en": "AWS Outposts" },
+          "explanation": { "ja": "AWS のインフラを利用者のオンプレミス環境に置くサービス。", "en": "It brings AWS infrastructure to the customer's on-premises site." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "Lambda では、サーバーを用意・管理せずにコードを実行できる。サーバーの保守や容量の確保は Lambda が自動で行う。",
+        "en": "With Lambda, you run code without provisioning or managing servers. Lambda handles server maintenance and capacity automatically."
+      },
+      "references": ["https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"]
+    },
+    {
+      "id": "q0009",
+      "sectionId": "databases",
+      "type": "single",
+      "question": {
+        "ja": "Amazon RDS のデータベースを、アベイラビリティーゾーンの障害時に自動でフェイルオーバーさせたい。使う機能はどれか。",
+        "en": "You want an Amazon RDS database to fail over automatically if an Availability Zone fails. Which feature do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "リードレプリカ", "en": "Read replicas" },
+          "explanation": { "ja": "主に読み取りの負荷を分けるための機能で、自動フェイルオーバーの仕組みではない。", "en": "They mainly spread read traffic and are not an automatic failover mechanism." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "手動の DB スナップショット", "en": "Manual DB snapshots" },
+          "explanation": { "ja": "バックアップであり、復元は手動で行うので自動では切り替わらない。", "en": "They are backups. Restoring is manual, so there is no automatic switch." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "より大きな DB インスタンスクラスへの変更", "en": "Changing to a larger DB instance class" },
+          "explanation": { "ja": "性能は上がるが、AZ の障害への備えにはならない。", "en": "It improves performance but does not protect against an AZ failure." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "マルチ AZ 配置", "en": "Multi-AZ deployment" },
+          "explanation": { "ja": "正解。別の AZ にスタンバイを置き、障害時に自動で切り替える。", "en": "Correct. It keeps a standby in another AZ and switches to it automatically on failure." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "マルチ AZ 配置では、別の AZ のスタンバイ DB インスタンスがフェイルオーバーに備える。",
+        "en": "In a Multi-AZ deployment, a standby DB instance in another AZ provides failover support."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"]
+    },
+    {
+      "id": "q0010",
+      "sectionId": "pricing-models",
+      "type": "single",
+      "question": {
+        "ja": "不定期に発生し、途中で中断されても再実行できるバッチ処理を、Amazon EC2 でできるだけ安く実行したい。最も適した購入オプションはどれか。",
+        "en": "You need to run batch jobs on Amazon EC2 as cheaply as possible. The jobs run irregularly and can be rerun if interrupted. Which purchasing option fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "オンデマンドインスタンス", "en": "On-Demand Instances" },
+          "explanation": { "ja": "中断されないが、スポットインスタンスより高い。", "en": "They are not interrupted but cost more than Spot Instances." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "スポットインスタンス", "en": "Spot Instances" },
+          "explanation": { "ja": "正解。使われていない容量を大幅な割引で使える。中断されることがあるが、この処理には問題ない。", "en": "Correct. They use spare capacity at steep discounts. They can be interrupted, which this workload tolerates." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Dedicated Hosts", "en": "Dedicated Hosts" },
+          "explanation": { "ja": "物理サーバーを専有するオプションで、ライセンスなどの要件がある場合に使う。安さを求める用途ではない。", "en": "They give you a dedicated physical server for needs such as licensing. They are not the low-cost choice." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "3年契約のリザーブドインスタンス", "en": "Reserved Instances with a 3-year term" },
+          "explanation": { "ja": "長期間の継続した利用を約束して割引を受けるもので、不定期の処理には向かない。", "en": "They give a discount for committing to steady long-term use, which does not suit irregular jobs." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "スポットインスタンスは、使われていない EC2 の容量を大幅な割引で使える。実行時間に融通が利き、中断されてもよい、バッチ処理などに向いている。",
+        "en": "Spot Instances let you use unused EC2 capacity at steep discounts. They suit flexible, interruptible work such as batch jobs."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"]
+    },
+    {
+      "id": "q0011",
+      "sectionId": "billing-cost-management",
+      "type": "single",
+      "question": {
+        "ja": "毎月の AWS の利用料が、設定した金額を超えそうなとき、または超えたときに通知を受け取りたい。使うサービスはどれか。",
+        "en": "You want to be notified when your monthly AWS costs are about to exceed, or have exceeded, an amount you set. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "正解。費用や使用量の予算を設定し、実績や予測が予算に近づいたり超えたりすると通知する。", "en": "Correct. You set cost or usage budgets and get alerts when actual or forecasted amounts approach or exceed them." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "費用と使用量をグラフで見て分析するサービス。金額のしきい値で通知する用途には AWS Budgets を使う。", "en": "It visualizes and analyzes costs and usage. To be alerted at a cost threshold, use AWS Budgets." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "使う前に費用を見積もるツールで、実際の利用料は監視しない。", "en": "It estimates costs before you use services and does not monitor actual spending." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Organizations", "en": "AWS Organizations" },
+          "explanation": { "ja": "複数のアカウントをまとめて管理し、請求を一括にするサービス。", "en": "It manages multiple accounts centrally and consolidates their billing." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS Budgets では、費用の予算を設定し、実際の費用や予測が予算を超えそうなときに通知を受け取れる。",
+        "en": "AWS Budgets lets you set cost budgets and get alerts for both actual and forecasted spending."
+      },
+      "references": ["https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"]
+    },
+    {
+      "id": "q0012",
+      "sectionId": "support-resources",
+      "type": "single",
+      "question": {
+        "ja": "AWS Trusted Advisor の説明として正しいものはどれか。",
+        "en": "Which statement correctly describes AWS Trusted Advisor?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "毎月の請求書を作り、支払いを処理する", "en": "It creates monthly invoices and processes payments." },
+          "explanation": { "ja": "請求と支払いは AWS の請求の機能（Billing and Cost Management）が扱う。", "en": "Invoices and payments are handled by AWS Billing and Cost Management." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "利用者の代わりに、EC2 インスタンスの OS にパッチを適用する", "en": "It applies patches to the operating systems of your EC2 instances for you." },
+          "explanation": { "ja": "Trusted Advisor は点検して改善を勧めるもので、OS の変更はしない。", "en": "Trusted Advisor checks your environment and recommends improvements. It does not change operating systems." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS 環境をベストプラクティスに照らして点検し、コスト、セキュリティ、耐障害性などの改善を勧める", "en": "It checks your AWS environment against best practices and recommends improvements in areas such as cost, security, and fault tolerance." },
+          "explanation": { "ja": "正解。費用の削減、可用性や性能の向上、セキュリティの穴をふさぐ余地があれば推奨を示す。", "en": "Correct. It makes recommendations when there are opportunities to save money, improve availability and performance, or close security gaps." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS のサービスの障害情報を通知することだけを行う", "en": "It only notifies you about AWS service outages." },
+          "explanation": { "ja": "サービスの障害やイベントの通知は AWS Health の役割である。", "en": "Notifications about service outages and events come from AWS Health." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Trusted Advisor は、AWS 環境をカテゴリーごとのチェックで点検し、ベストプラクティスに沿った改善を勧める。使えるチェックの範囲はサポートプランによって変わる。",
+        "en": "Trusted Advisor inspects your AWS environment with checks grouped by category and recommends improvements based on best practices. The checks available depend on your support plan."
+      },
+      "references": ["https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"]
+    }
+  ]
+}

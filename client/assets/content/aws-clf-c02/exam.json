@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "aws-clf-c02",
+  "code": "CLF-C02",
+  "vendor": "AWS",
+  "title": { "ja": "AWS認定クラウドプラクティショナー", "en": "AWS Certified Cloud Practitioner" },
+  "languages": ["ja", "en"],
+  "questionFiles": ["questions.json"],
+  "chapters": [
+    {
+      "id": "cloud-concepts",
+      "title": { "ja": "クラウドの概念", "en": "Cloud Concepts" },
+      "weight": 24,
+      "sections": [
+        { "id": "cloud-benefits", "title": { "ja": "クラウドの利点", "en": "Benefits of the Cloud" } },
+        { "id": "design-principles", "title": { "ja": "設計原則", "en": "Design Principles" } },
+        { "id": "migration", "title": { "ja": "移行", "en": "Migration" } },
+        { "id": "cloud-economics", "title": { "ja": "クラウドエコノミクス", "en": "Cloud Economics" } }
+      ]
+    },
+    {
+      "id": "security",
+      "title": { "ja": "セキュリティとコンプライアンス", "en": "Security and Compliance" },
+      "weight": 30,
+      "sections": [
+        { "id": "iam", "title": { "ja": "IAM", "en": "IAM" } },
+        { "id": "shared-responsibility", "title": { "ja": "責任共有モデル", "en": "Shared Responsibility Model" } },
+        { "id": "security-services", "title": { "ja": "セキュリティサービス", "en": "Security Services" } },
+        { "id": "compliance", "title": { "ja": "コンプライアンス", "en": "Compliance" } }
+      ]
+    },
+    {
+      "id": "technology",
+      "title": { "ja": "クラウドテクノロジーとサービス", "en": "Cloud Technology and Services" },
+      "weight": 34,
+      "sections": [
+        { "id": "deployment-operations", "title": { "ja": "デプロイと運用", "en": "Deployment and Operations" } },
+        { "id": "global-infrastructure", "title": { "ja": "グローバルインフラ", "en": "Global Infrastructure" } },
+        { "id": "compute", "title": { "ja": "コンピューティング", "en": "Compute" } },
+        { "id": "databases", "title": { "ja": "データベース", "en": "Databases" } },
+        { "id": "networking", "title": { "ja": "ネットワーク", "en": "Networking" } },
+        { "id": "storage", "title": { "ja": "ストレージ", "en": "Storage" } },
+        { "id": "ai-ml-analytics", "title": { "ja": "AI・機械学習と分析", "en": "AI/ML and Analytics" } },
+        { "id": "other-services", "title": { "ja": "その他のサービス", "en": "Other Services" } }
+      ]
+    },
+    {
+      "id": "billing",
+      "title": { "ja": "請求、料金、サポート", "en": "Billing, Pricing, and Support" },
+      "weight": 12,
+      "sections": [
+        { "id": "pricing-models", "title": { "ja": "料金モデル", "en": "Pricing Models" } },
+        { "id": "billing-cost-management", "title": { "ja": "請求とコスト管理", "en": "Billing and Cost Management" } },
+        { "id": "support-resources", "title": { "ja": "技術リソースとサポート", "en": "Technical Resources and Support" } }
+      ]
+    }
+  ]
+}
