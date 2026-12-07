@@ -35,3 +35,7 @@ IT資格試験を4択問題と解説で学習するFlutterアプリ。最初の�
 - [docs/plan.md](docs/plan.md): 全体計画と開発ステップ
 - [docs/ui.md](docs/ui.md): UI仕様
 - [docs/data-design.md](docs/data-design.md): データ設計
+
+## pstack
+
+このプロジェクトでは pstack プラグインを使える。pstack の手順と上の「開発プロセス」が食い違う場合は、開発プロセスを優先する。PR のマージは、人間のレビューで指摘がないと確認されるまで行わない。
