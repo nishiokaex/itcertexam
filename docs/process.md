@@ -46,19 +46,45 @@ PR を作るときは、手元で Web 版をビルドして Cloudflare のプレ
 
 デプロイには `cf` コマンドを使う。閲覧者の制限（Cloudflare Access）はかけない。
 
-手順（仮。ステップ0で実際に確かめる）:
+### 仕組み（2026-12-07 に確認）
+
+- `cf previews deploy` は Cloudflare Workers の Preview 機能を使う。Preview は同じ Worker の下にブランチごとの環境を作る。本番へのデプロイ（`cf deploy`）とは別のコマンドで、**`cf deploy` は使わない**。
+- Worker 名は、`cf` を実行したディレクトリの名前になる（`cloudflare.config.ts` も `package.json` もない場合）。Worker 名を `itcertexam` にするため、ビルド結果を `itcertexam` という名前のディレクトリにコピーして実行する。
+- `client/` の中で直接実行すると Worker 名が `client` になるので、しない。
+- ブランチ名に `/` が入るので、`--preview-name` で `/` を `-` に直した名前を渡す（ステージング用ディレクトリは git 管理外なので、既定のブランチ名も取れない）。
+- URL は `https://<preview名>-itcertexam.<サブドメイン>.workers.dev`。コミットごとの固定URLは出力の `deployment_urls`。
+
+### 手順
+
+初回だけ `npm install --global cf` と `cf auth login` が必要。
 
 ```bash
 cd client
 flutter build web --release
-cf previews deploy build/web --dry-run   # 内容の確認
-cf previews deploy build/web
+
+NAME=$(git rev-parse --abbrev-ref HEAD | tr '/' '-')   # 例: feature-1-project-setup
+STAGE=$(mktemp -d)/itcertexam                          # ディレクトリ名が Worker 名になる
+mkdir -p "$STAGE" && cp -R build/web "$STAGE/web"
+(cd "$STAGE" && cf previews deploy web --preview-name "$NAME")
 ```
 
-- 初回だけ、`npm install --global cf` と `cf auth login` が必要。
-- プレビュー名は既定でブランチ名になる。
-- URL はコマンドの出力の `preview_urls` から取る。
+- `--dry-run` は引数の検証だけで、中身の確認にはならない。
+- URL は出力の `preview_urls` から取る。
 - デプロイするのは、コミットしてpushした内容と同じものにする。
+
+### 本番に影響しないことの確認
+
+デプロイ前後に、次を確かめる。
+
+```bash
+cf workers list                                  # 他の Worker の updated_on / deployed_on が変わっていない
+cf workers get itcertexam                        # deployed_on が null（本番にデプロイされていない）
+cf workers deployments list --script-name itcertexam   # deployments が空
+curl -s -o /dev/null -w "%{http_code}\n" https://itcertexam.<サブドメイン>.workers.dev/   # 404（本番URLは何も配信しない）
+```
+
+- 2026-12-07 の確認では、`feature-1-project-setup` の Preview を作っても、`itcertexam` の `deployed_on` は null、デプロイ履歴は空、本番URLは 404 のままで、既存の他の Worker と Pages の更新日時は変わらなかった。
+- 本番にデプロイするときは、別の Issue で手順を決める。
 
 ## 5. テンプレート（仮）
 

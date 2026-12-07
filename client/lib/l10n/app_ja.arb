@@ -1,0 +1,10 @@
+{
+  "@@locale": "ja",
+  "appTitle": "itcertexam",
+  "@appTitle": {"description": "アプリ名"},
+  "homeTitle": "IT資格試験対策",
+  "homeMessage": "4択問題と解説で学習します。",
+  "languageLabel": "言語",
+  "languageJa": "日本語",
+  "languageEn": "English"
+}
