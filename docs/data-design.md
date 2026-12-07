@@ -1,0 +1,126 @@
+# データ設計（複数試験対応）
+
+更新日: 2026-12-07
+
+## 1. 方針
+
+- 試験固有の情報（章、節、配点、出題形式、対応言語）はすべて JSON に持つ。Dart のコードに書かない。
+- 試験を追加するときは、データの追加だけで済ませる。
+- 初版に入れる試験は AWS 認定クラウドプラクティショナーのみ。
+
+## 2. コンテンツの構成
+
+```
+assets/content/
+├── exams.json            # 試験の一覧
+└── aws-clf-c02/          # フォルダ名 = 試験ID
+    ├── exam.json         # 章、節、配点
+    └── questions.json    # 問題
+```
+
+試験IDには試験コードを含める。試験が改訂されてコードが変わったら、別の試験として追加し、古い試験の学習履歴は残す。
+
+問題ファイルは `exam.json` の `questionFiles` で指定するので、大きくなれば分割できる。
+
+### exams.json
+
+```json
+{
+  "schemaVersion": 1,
+  "exams": [{ "id": "aws-clf-c02" }]
+}
+```
+
+### exam.json
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "aws-clf-c02",
+  "code": "CLF-C02",
+  "vendor": "AWS",
+  "title": { "ja": "AWS認定クラウドプラクティショナー", "en": "AWS Certified Cloud Practitioner" },
+  "languages": ["ja", "en"],
+  "questionFiles": ["questions.json"],
+  "chapters": [
+    {
+      "id": "security",
+      "title": { "ja": "セキュリティとコンプライアンス", "en": "Security and Compliance" },
+      "weight": 30,
+      "sections": [
+        { "id": "iam", "title": { "ja": "IAM", "en": "IAM" } },
+        { "id": "shared-responsibility", "title": { "ja": "責任共有モデル", "en": "Shared Responsibility Model" } }
+      ]
+    }
+  ]
+}
+```
+
+- 章番号と節番号（「第2章」「2-1」）は配列の順番から表示時に作る。
+- 章と節のIDは順番と無関係な固定値にする。並べ替えても学習履歴が壊れない。
+
+### questions.json
+
+```json
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q0001",
+      "sectionId": "iam",
+      "type": "single",
+      "question": { "ja": "…", "en": "…" },
+      "choices": [
+        { "id": "a", "text": { "ja": "…", "en": "…" },
+          "explanation": { "ja": "…", "en": "…" } }
+      ],
+      "answerIds": ["a"],
+      "explanation": { "ja": "…", "en": "…" },
+      "references": ["https://docs.aws.amazon.com/…"]
+    }
+  ]
+}
+```
+
+- 問題IDは試験の中で一意にする。一度使ったIDは別の問題に再利用しない。
+- 章は `sectionId` から分かるので、問題には持たせない。
+- `type` は `single`（択一）と `multiple`（複数選択）。初版で実装するのは `single` だけ。
+- 選択肢の数はコードで4に固定しない。CLF-C02 の4件はデータ検証テストで確認する。
+
+## 3. 学習データ
+
+| 範囲 | 項目 |
+|---|---|
+| 試験ごと | 習熟度、解答履歴、間違えた問題、復習時期、ブックマーク、章バッジ、試験日 |
+| アプリ全体 | 選択中の試験、言語、テーマ、ストリーク、ジェム |
+
+ストリークとジェムをアプリ全体にするのは仮。
+
+保存キーには試験IDを含める（例: `progress.aws-clf-c02`）。保存データにもバージョン番号を持たせ、形式を変えるときに移行できるようにする。
+
+## 4. アプリ側の構造
+
+| 層 | 役割 |
+|---|---|
+| `ContentRepository` | 試験一覧と、指定した試験の章・節・問題を読む |
+| `ProgressRepository` | 試験IDを指定して学習データを読み書きする |
+| `selectedExamProvider` | 選択中の試験ID |
+| 画面用の Provider | 選択中の試験に追従して内容と進捗を作り直す |
+
+- 画面は章と節の件数を固定せず、データから組み立てる。
+- UI文言（ARB）に試験名やベンダー名を書かない。
+
+## 5. 画面
+
+- 試験が1つの間は、切り替えのUIを表示しない。
+- 2つ以上になったら、ホームのヘッダーに試験名を出し、タップで切り替える（仮）。
+- 表示言語の本文がない試験では、`languages` の先頭の言語で表示する。
+
+## 6. 試験を追加する手順
+
+1. `assets/content/<試験ID>/` に `exam.json` と問題ファイルを作る。
+2. `exams.json` に試験IDを追加する。
+3. `pubspec.yaml` の `assets` にフォルダを追加する（Flutter はサブフォルダを自動で含めない）。
+4. データ検証テストを実行する。
+
+データ検証テストは全試験を対象にする: IDの重複なし、`languages` の全言語がある、節IDが存在する、正答IDが選択肢に存在する、`single` は正答が1件、参照URLがある。
