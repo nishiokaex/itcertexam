@@ -27,8 +27,10 @@
   "sectionsToBadge": "バッジまであと{count}節",
   "@sectionsToBadge": {"placeholders": {"count": {"type": "int"}}},
   "recommended": "おすすめ",
-  "masteryLevel": "習熟度 {level}/3",
-  "@masteryLevel": {"placeholders": {"level": {"type": "int"}}},
+  "masteryLevel": "習熟度 {level}/{max}",
+  "@masteryLevel": {
+    "placeholders": {"level": {"type": "int"}, "max": {"type": "int"}}
+  },
   "loadError": "読み込めませんでした",
   "retry": "再試行",
   "practiceClose": "閉じる",

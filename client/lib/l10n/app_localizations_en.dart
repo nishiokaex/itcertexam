@@ -95,8 +95,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recommended => 'Recommended';
 
   @override
-  String masteryLevel(int level) {
-    return 'Mastery $level/3';
+  String masteryLevel(int level, int max) {
+    return 'Mastery $level/$max';
   }
 
   @override

@@ -1,17 +1,18 @@
+import '../progress/progress_rules.dart';
+
 class SectionProgress {
   const SectionProgress({required this.mastery, this.reviewDue = false})
-    : assert(0 <= mastery && mastery <= 3);
+    : assert(0 <= mastery && mastery <= ProgressRules.maxMastery);
 
   final int mastery;
   final bool reviewDue;
 }
 
-/// 学習データ側の入力。#5 でここを実データにする。
+/// 学習データ側の入力。`ProgressRules.snapshot` が保存データから作る。
 class ProgressSnapshot {
   const ProgressSnapshot({
     required this.sections,
     required this.streak,
-    required this.gems,
     required this.daysToExam,
     required this.reviewQuestionCount,
   });
@@ -19,7 +20,6 @@ class ProgressSnapshot {
   /// キーは節ID。無ければ未学習。
   final Map<String, SectionProgress> sections;
   final int streak;
-  final int gems;
 
   /// null なら試験までの日数を出さない。
   final int? daysToExam;

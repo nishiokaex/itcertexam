@@ -1,6 +1,7 @@
 import '../data/exam.dart';
 import '../data/localized_text.dart';
 import 'node_state.dart';
+import '../progress/progress_rules.dart';
 import 'progress_snapshot.dart';
 
 /// ホーム画面の表示内容。文字列は表示言語で解決済み。
@@ -9,7 +10,6 @@ class HomeModel {
     required this.chapters,
     required this.continueEntry,
     required this.streak,
-    required this.gems,
     required this.daysToExam,
   });
 
@@ -18,7 +18,6 @@ class HomeModel {
   /// おすすめの節が無ければ null（続きからを出さない）。
   final ContinueEntry? continueEntry;
   final int streak;
-  final int gems;
   final int? daysToExam;
 }
 
@@ -70,15 +69,15 @@ class ContinueEntry {
   final int reviewQuestionCount;
 }
 
-/// ui.md 6章の進行ルール。節の完了は習熟度1以上、解放は章の最初の節か前の節が完了。
+/// ui.md 6章の進行ルール（`ProgressRules`）を節の状態に当てはめる。
 /// おすすめは、未完了の節が残る最初の章の、未完了の最初の節。
 HomeModel buildHomeModel(Exam exam, ProgressSnapshot progress, String lang) {
   String resolve(LocalizedText text) => text.resolve(lang, exam.languages);
   int masteryOf(Section s) => progress.sections[s.id]?.mastery ?? 0;
 
-  final activeChapter = exam.chapters.indexWhere(
-    (c) => c.sections.any((s) => masteryOf(s) == 0),
-  );
+  final activeChapter = ProgressRules.recommendedChapter([
+    for (final c in exam.chapters) [for (final s in c.sections) masteryOf(s)],
+  ]);
 
   final chapters = [
     for (final (ci, chapter) in exam.chapters.indexed)
@@ -93,7 +92,7 @@ HomeModel buildHomeModel(Exam exam, ProgressSnapshot progress, String lang) {
 
   return HomeModel(
     chapters: chapters,
-    continueEntry: activeChapter < 0
+    continueEntry: activeChapter == null
         ? null
         : ContinueEntry(
             section: chapters[activeChapter].sections.firstWhere(
@@ -102,7 +101,6 @@ HomeModel buildHomeModel(Exam exam, ProgressSnapshot progress, String lang) {
             reviewQuestionCount: progress.reviewQuestionCount,
           ),
     streak: progress.streak,
-    gems: progress.gems,
     daysToExam: progress.daysToExam,
   );
 }
@@ -115,18 +113,18 @@ ChapterEntry _buildChapter(
   required bool isActive,
 }) {
   final sections = <SectionEntry>[];
-  var unlocked = true;
-  var masterySum = 0;
-  var remaining = 0;
+  final masteries = [
+    for (final s in chapter.sections) progress.sections[s.id]?.mastery ?? 0,
+  ];
   for (final (si, section) in chapter.sections.indexed) {
-    final p = progress.sections[section.id];
-    final mastery = p?.mastery ?? 0;
-    final reviewDue = p?.reviewDue ?? false;
+    final mastery = masteries[si];
+    final reviewDue = progress.sections[section.id]?.reviewDue ?? false;
     // 取り組み中の章では、解放済みで未完了の節は先頭の1つだけなので、それがおすすめ。
-    final NodeState state = switch ((unlocked, mastery)) {
-      (false, _) => const Locked(),
-      (_, 3) => Mastered(reviewDue: reviewDue),
-      (_, 0) when isActive => const Recommended(),
+    final NodeState state = switch (mastery) {
+      _ when !ProgressRules.isUnlocked(masteries, si) => const Locked(),
+      ProgressRules.maxMastery => Mastered(reviewDue: reviewDue),
+      _ when isActive && !ProgressRules.isCompleted(mastery) =>
+        const Recommended(),
       _ => Learnable(mastery: mastery, reviewDue: reviewDue),
     };
     sections.add(
@@ -137,17 +135,14 @@ ChapterEntry _buildChapter(
         state: state,
       ),
     );
-    unlocked = mastery >= 1;
-    masterySum += mastery;
-    if (mastery == 0) remaining++;
   }
   return ChapterEntry(
     number: number,
     title: resolve(chapter.title),
-    progressPercent: sections.isEmpty
-        ? 0
-        : (masterySum * 100 / (sections.length * 3)).round(),
-    remainingSections: remaining,
+    progressPercent: ProgressRules.chapterPercent(masteries),
+    remainingSections: masteries
+        .where((m) => !ProgressRules.isCompleted(m))
+        .length,
     sections: sections,
   );
 }

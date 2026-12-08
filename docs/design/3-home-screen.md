@@ -7,7 +7,7 @@ Issue: #3
 [ui.md](../ui.md) の3・4章のホーム画面を作る。章と節は #2 の `Exam` から組み立て、章数や節数は画面側で固定しない。
 
 - 対象: ヘッダー、続きから、凡例、章のアコーディオン、節ノード、下部ナビ。
-- ストリーク、ジェム、試験までの日数、各節の習熟度はダミー値。#5（学習データ）で実データに差し替える。
+- ストリーク、試験までの日数、各節の習熟度はダミー値。#5（学習データ）で実データに差し替える（#5 でジェムは廃止した。[5-study-history-progress.md](5-study-history-progress.md)）。
 - 対象外: 章末テスト、模擬試験、ランキング、学習データの保存、節をタップした先の画面（タップしても何も起きない）。
 
 ## 画面・操作
@@ -35,9 +35,8 @@ Issue: #3
 | 完了（緑） | `#16A34A`（章バッジの王冠、進捗バー） |
 | 復習（黄） | `#CA8A04`（時計） |
 | 炎（仮） | `#EA580C` |
-| ダイヤ（仮） | `#0891B2` |
 
-炎とダイヤは ui.md 9章の未決事項への仮決め。黄は復習用なので使わず、炎は黄と離れた濃いオレンジ、ダイヤは操作色の青と完了色の緑のどちらとも離れたシアンにした。どちらも白地で非テキストの3:1以上。
+炎は ui.md 9章の未決事項への仮決め。黄は復習用なので使わず、黄と離れた濃いオレンジにした。白地で非テキストの3:1以上。
 
 ## データ
 
@@ -55,7 +54,7 @@ final class Mastered extends NodeState { bool reviewDue; }     // 習熟度3
 class SectionProgress { int mastery /*0..3*/; bool reviewDue; }
 class ProgressSnapshot {
   Map<String, SectionProgress> sections;   // キーは節ID。無ければ未学習
-  int streak; int gems; int? daysToExam;   // daysToExam が null なら日数を出さない
+  int streak; int? daysToExam;   // daysToExam が null なら日数を出さない
   int reviewQuestionCount;                 // 続きから「＋復習N問」
 }
 ```
@@ -68,7 +67,9 @@ class ProgressSnapshot {
 - 続きから = おすすめの節と `reviewQuestionCount`。おすすめが無ければ非表示。
 - `HomeModel` は章（番号、表示名、進捗率、バッジ、残り節数、節の一覧）と節（番号「2-1」、表示名、`NodeState`）を、表示言語で解決済みの文字列で持つ。画面は分岐を持たず、`NodeState` を `switch` で描くだけ。
 
-ダミー値は `dummyProgress(Exam)`（`lib/home/dummy_progress.dart`）が、節の位置から作る（節IDをコードに書かないため）。1章の4節が習熟度3,3,2,1（バッジ獲得）、2章の最初の節が習熟度1で復習時期、他は未学習。`progressSnapshotProvider` は `Exam` を要るので `FutureProvider`。`HomeModel` はヘッダー用に `streak`、`gems`、`daysToExam` も持つ。炎14、ダイヤ420、試験まで18日、復習12問。
+ダミー値は `dummyProgress(Exam)`（`lib/home/dummy_progress.dart`）が、節の位置から作る（節IDをコードに書かないため）。1章の4節が習熟度3,3,2,1（バッジ獲得）、2章の最初の節が習熟度1で復習時期、他は未学習。`progressSnapshotProvider` は `Exam` を要るので `FutureProvider`。`HomeModel` はヘッダー用に `streak`、`daysToExam` も持つ。炎14、試験まで18日、復習12問。
+
+（#5 で、ダミーは実データに差し替え、`dummy_progress.dart` と `gems` は削除した。）
 
 ## クラス・Provider の構成
 
@@ -76,9 +77,8 @@ class ProgressSnapshot {
 |---|---|
 | `lib/home/node_state.dart` | `NodeState` |
 | `lib/home/progress_snapshot.dart` | `SectionProgress`、`ProgressSnapshot` |
-| `lib/home/dummy_progress.dart` | ダミーの `ProgressSnapshot` |
 | `lib/home/home_model.dart` | `HomeModel`、`ChapterEntry`、`SectionEntry`、`ContinueEntry`、`buildHomeModel` |
-| `lib/providers/home_provider.dart` | `currentExamProvider`（`exams.json` の先頭の試験を読む。選択UIは別Issue）、`progressSnapshotProvider`（ダミーを返す。#5 で差し替える境界）、`homeModelProvider`（`FutureProvider.family<HomeModel, String>`、引数は言語コード） |
+| `lib/providers/home_provider.dart` | `currentExamProvider`（`exams.json` の先頭の試験を読む。選択UIは別Issue）、`progressSnapshotProvider`（#5 で実データに差し替えた境界。`lib/providers/progress_provider.dart` へ移した）、`homeModelProvider`（`FutureProvider.family<HomeModel, String>`、引数は言語コード） |
 | `lib/theme/app_colors.dart` | 色 |
 | `lib/screens/` | `main_shell.dart`（下部ナビ）、`home_screen.dart`、`review_screen.dart`、`profile_screen.dart` |
 | `lib/widgets/home/` | `home_header.dart`、`continue_card.dart`、`legend.dart`、`chapter_tile.dart`、`section_node.dart`、`crown_icon.dart`（Material Icons に王冠が無いため描画） |

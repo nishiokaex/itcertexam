@@ -19,7 +19,7 @@
   "notStarted": "Not started",
   "sectionsToBadge": "{count, plural, =1{1 section to badge} other{{count} sections to badge}}",
   "recommended": "Recommended",
-  "masteryLevel": "Mastery {level}/3",
+  "masteryLevel": "Mastery {level}/{max}",
   "loadError": "Couldn't load the content",
   "retry": "Retry",
   "practiceClose": "Close",

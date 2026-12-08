@@ -77,8 +77,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recommended => 'おすすめ';
 
   @override
-  String masteryLevel(int level) {
-    return '習熟度 $level/3';
+  String masteryLevel(int level, int max) {
+    return '習熟度 $level/$max';
   }
 
   @override

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../home/home_model.dart';
 import '../../home/node_state.dart';
 import '../../l10n/app_localizations.dart';
+import '../../progress/progress_rules.dart';
 import '../../screens/practice_screen.dart';
 import '../../theme/app_colors.dart';
 import 'crown_icon.dart';
@@ -59,7 +60,10 @@ class SectionNode extends StatelessWidget {
         _Circle(
           border: AppColors.done,
           child: Semantics(
-            label: l10n.masteryLevel(3),
+            label: l10n.masteryLevel(
+              ProgressRules.maxMastery,
+              ProgressRules.maxMastery,
+            ),
             child: const CrownIcon(size: 30, color: AppColors.done),
           ),
         ),
@@ -150,7 +154,7 @@ class _Label extends StatelessWidget {
   );
 }
 
-/// 習熟度の3ドット。
+/// 習熟度のドット。最大習熟度と同じ数。
 class MasteryDots extends StatelessWidget {
   const MasteryDots({super.key, required this.level});
 
@@ -158,12 +162,13 @@ class MasteryDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: AppLocalizations.of(context).masteryLevel(level),
+    label: AppLocalizations.of(context)
+        .masteryLevel(level, ProgressRules.maxMastery),
     excludeSemantics: true,
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < ProgressRules.maxMastery; i++)
           Container(
             width: 8,
             height: 8,

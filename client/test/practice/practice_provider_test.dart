@@ -5,8 +5,10 @@ import 'package:itcertexam/practice/practice_session.dart';
 import 'package:itcertexam/providers/content_provider.dart';
 import 'package:itcertexam/providers/home_provider.dart';
 import 'package:itcertexam/providers/practice_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 
 import '../home/fixtures.dart';
+import '../preferences.dart';
 import 'fixtures.dart';
 
 final _exam = examWith([2]);
@@ -26,6 +28,8 @@ ProviderContainer _container() {
 
 void main() {
   const request = (sectionId: 'c0-s0', seed: 1);
+
+  setUp(useInMemoryPreferences);
 
   test('currentExamProvider は examContentProvider の試験', () async {
     final container = _container();
@@ -77,5 +81,9 @@ void main() {
       ..select(second.choiceOrder.first)
       ..next();
     expect(read(), same(finished), reason: '結果での操作は無視');
+
+    await Future<void>.delayed(Duration.zero);
+    final progress = await container.read(progressProvider.future);
+    expect(progress.sections.keys, ['c0-s0'], reason: '結果に着いたとき1回だけ記録');
   });
 }

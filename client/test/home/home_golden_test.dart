@@ -7,15 +7,18 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:itcertexam/data/exam.dart';
-import 'package:itcertexam/providers/home_provider.dart';
+import 'package:itcertexam/data/exam_content.dart';
+import 'package:itcertexam/progress/day.dart';
+import 'package:itcertexam/providers/content_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../practice/fixtures.dart';
 import 'fixtures.dart';
 
 const _cjkFont = '/Library/Fonts/Arial Unicode.ttf';
 
-late final Exam _realExam;
+late final ExamContent _realContent;
 
 /// 既定のテスト用フォントは文字とアイコンを箱で描く。日本語を含むフォントを
 /// Material の既定のフォント名で読み、アイコンはアプリに同梱のものを読む。
@@ -26,9 +29,23 @@ Future<void> _loadFonts() async {
   await (FontLoader('MaterialIcons')..addFont(icons)).load();
 }
 
+/// 実データを保存データから読む。1章はバッジ獲得、2章の最初の節は習熟度1で復習時期、
+/// ストリーク3。現在時刻は固定。
+final _overrides = [
+  examContentProvider.overrideWith((ref) async => _realContent),
+  clockProvider.overrideWithValue(() => fixedNow),
+];
+
+Map<String, String> get _saved => {
+  _realContent.exam.id: seededProgress(
+    _realContent.exam,
+    Day.fromDateTime(fixedNow),
+  ),
+};
+
 void main() {
   setUpAll(() async {
-    _realExam = await loadRealExam();
+    _realContent = await loadRealContent();
     await _loadFonts();
     WidgetsApp.debugAllowBannerOverride = false;
   });
@@ -39,7 +56,8 @@ void main() {
         tester,
         lang: lang,
         height: 844,
-        overrides: [currentExamProvider.overrideWith((ref) async => _realExam)],
+        saved: _saved,
+        overrides: _overrides,
       );
       await expectLater(
         find.byType(MaterialApp),
@@ -52,7 +70,8 @@ void main() {
         tester,
         lang: lang,
         height: 1400,
-        overrides: [currentExamProvider.overrideWith((ref) async => _realExam)],
+        saved: _saved,
+        overrides: _overrides,
       );
       await tester.tap(find.textContaining('3. '));
       await tester.pumpAndSettle();

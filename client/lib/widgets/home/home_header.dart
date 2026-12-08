@@ -42,8 +42,6 @@ class HomeHeader extends StatelessWidget {
           color: AppColors.flame,
           value: model.streak,
         ),
-        const SizedBox(width: 12),
-        _Stat(icon: Icons.diamond, color: AppColors.gem, value: model.gems),
       ],
     );
   }

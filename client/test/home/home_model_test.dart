@@ -3,8 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:itcertexam/home/home_model.dart';
 import 'package:itcertexam/home/node_state.dart';
 import 'package:itcertexam/home/progress_snapshot.dart';
+import 'package:itcertexam/progress/day.dart';
+import 'package:itcertexam/data/exam_content.dart';
+import 'package:itcertexam/providers/content_provider.dart';
 import 'package:itcertexam/providers/home_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 
+import '../practice/fixtures.dart';
+import '../preferences.dart';
 import 'fixtures.dart';
 
 /// 習熟度だけを指定する。
@@ -180,11 +186,26 @@ void main() {
     );
   });
 
-  group('CLF-C02 とダミーの学習データ', () {
-    TestWidgetsFlutterBinding.ensureInitialized();
+  group('CLF-C02 と保存した学習データ', () {
+    late ExamContent content;
+    setUpAll(() async => content = await loadRealContent());
+
+    ProviderContainer launch() {
+      useInMemoryPreferences(
+        saved: {
+          content.exam.id: seededProgress(content.exam, const Day(2026, 12, 8)),
+        },
+      );
+      return ProviderContainer.test(
+        overrides: [
+          examContentProvider.overrideWith((ref) async => content),
+          clockProvider.overrideWithValue(() => fixedNow),
+        ],
+      );
+    }
 
     test('2章が取り組み中で、2-2がおすすめ', () async {
-      final container = ProviderContainer.test();
+      final container = launch();
       final model = await container.read(homeModelProvider('ja').future);
 
       expect(statesOf(model, 0), [
@@ -216,12 +237,27 @@ void main() {
       expect(model.chapters[1].title, 'セキュリティとコンプライアンス');
       expect(model.continueEntry!.section.label, '2-2');
       expect(model.continueEntry!.section.title, '責任共有モデル');
-      expect(model.continueEntry!.reviewQuestionCount, 12);
-      expect((model.streak, model.gems, model.daysToExam), (14, 420, 18));
+      final reviewDue = content.questions.where(
+        (q) => q.sectionId == content.exam.chapters[1].sections.first.id,
+      );
+      expect(model.continueEntry!.reviewQuestionCount, reviewDue.length);
+      expect(model.continueEntry!.reviewQuestionCount, greaterThan(0));
+      expect((model.streak, model.daysToExam), (3, null));
+    });
+
+    test('学習データが無ければ未学習で始まる', () async {
+      useInMemoryPreferences();
+      final container = ProviderContainer.test(
+        overrides: [examContentProvider.overrideWith((ref) async => content)],
+      );
+      final model = await container.read(homeModelProvider('ja').future);
+      expect(statesOf(model, 0).first, const Recommended());
+      expect(model.chapters.map((c) => c.progressPercent), [0, 0, 0, 0]);
+      expect((model.streak, model.continueEntry!.reviewQuestionCount), (0, 0));
     });
 
     test('英語では英語の章名と節名', () async {
-      final container = ProviderContainer.test();
+      final container = launch();
       final model = await container.read(homeModelProvider('en').future);
       expect(model.chapters[1].title, 'Security and Compliance');
       expect(model.continueEntry!.section.title, 'Shared Responsibility Model');

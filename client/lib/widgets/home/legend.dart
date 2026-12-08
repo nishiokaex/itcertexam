@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../progress/progress_rules.dart';
 import '../../theme/app_colors.dart';
 import 'section_node.dart';
 
@@ -14,7 +15,10 @@ class Legend extends StatelessWidget {
       spacing: 16,
       runSpacing: 4,
       children: [
-        _Item(icon: const MasteryDots(level: 2), label: l10n.legendMastery),
+        _Item(
+          icon: const MasteryDots(level: ProgressRules.maxMastery - 1),
+          label: l10n.legendMastery,
+        ),
         _Item(icon: const ReviewClock(size: 16), label: l10n.legendReview),
         _Item(
           icon: const Icon(Icons.lock, size: 16, color: AppColors.lockedIcon),

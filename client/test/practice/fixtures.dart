@@ -8,7 +8,7 @@ import 'package:itcertexam/data/exam_content.dart';
 import 'package:itcertexam/data/localized_text.dart';
 import 'package:itcertexam/data/question.dart';
 import 'package:itcertexam/providers/content_provider.dart';
-import 'package:itcertexam/providers/home_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 import 'package:itcertexam/providers/practice_provider.dart';
 import 'package:itcertexam/widgets/home/continue_card.dart';
 

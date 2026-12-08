@@ -215,8 +215,8 @@ abstract class AppLocalizations {
   /// No description provided for @masteryLevel.
   ///
   /// In ja, this message translates to:
-  /// **'習熟度 {level}/3'**
-  String masteryLevel(int level);
+  /// **'習熟度 {level}/{max}'**
+  String masteryLevel(int level, int max);
 
   /// No description provided for @loadError.
   ///

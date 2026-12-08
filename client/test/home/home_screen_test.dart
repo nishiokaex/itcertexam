@@ -1,12 +1,17 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:itcertexam/data/exam.dart';
+import 'package:itcertexam/data/exam_content.dart';
+import 'package:itcertexam/providers/content_provider.dart';
 import 'package:itcertexam/home/progress_snapshot.dart';
+import 'package:itcertexam/progress/day.dart';
 import 'package:itcertexam/providers/home_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 import 'package:itcertexam/widgets/home/crown_icon.dart';
+import 'package:itcertexam/widgets/home/home_header.dart';
 import 'package:itcertexam/widgets/home/section_node.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../practice/fixtures.dart';
 import 'fixtures.dart';
 
 /// 1章はバッジ獲得、2章（おすすめを含む）は全状態、3章は未開始。
@@ -20,7 +25,6 @@ final _progress = ProgressSnapshot(
     'c1-s2': const SectionProgress(mastery: 1),
   },
   streak: 14,
-  gems: 420,
   daysToExam: 18,
   reviewQuestionCount: 12,
 );
@@ -30,7 +34,7 @@ final _fakeData = [
   progressSnapshotProvider.overrideWith((ref) async => _progress),
 ];
 
-late final Exam _realExam;
+late final ExamContent _realContent;
 
 Finder node(String title) =>
     find.ancestor(of: find.text(title), matching: find.byType(SectionNode));
@@ -46,7 +50,36 @@ Finder tappable(Finder child) =>
     find.ancestor(of: child, matching: find.byType(InkWell)).first;
 
 void main() {
-  setUpAll(() async => _realExam = await loadRealExam());
+  setUpAll(() async => _realContent = await loadRealContent());
+
+  testWidgets('アプリを開いたまま日付をまたいで戻ると、ストリークが今日の値になる', (tester) async {
+    var now = fixedNow;
+    await pumpHome(
+      tester,
+      saved: {
+        _realContent.exam.id: seededProgress(
+          _realContent.exam,
+          const Day(2026, 12, 8),
+        ),
+      },
+      overrides: [
+        examContentProvider.overrideWith((ref) async => _realContent),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
+    expect(
+      find.descendant(of: find.byType(HomeHeader), matching: find.text('3')),
+      findsOneWidget,
+    );
+
+    now = DateTime(2026, 12, 12, 9);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byType(HomeHeader), matching: find.text('0')),
+      findsOneWidget,
+    );
+  });
 
   testWidgets('初期はおすすめの節を含む章だけ開き、章の行のタップで開閉する', (tester) async {
     await pumpHome(tester, overrides: _fakeData);
@@ -127,7 +160,6 @@ void main() {
     for (final text in [
       '試験まで18日',
       '14',
-      '420',
       '続きから',
       '2-4 節1-3',
       '＋復習12問',
@@ -137,6 +169,30 @@ void main() {
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
+  });
+
+  testWidgets('ヘッダーにジェムは無く、炎のストリークを出す', (tester) async {
+    await pumpHome(tester, overrides: _fakeData);
+    expect(find.byIcon(Icons.diamond), findsNothing);
+    expect(find.text('420'), findsNothing);
+    expect(find.byIcon(Icons.local_fire_department), findsOneWidget);
+  });
+
+  testWidgets('ストリークは0でも出し、試験までの日数が無ければ出さない', (tester) async {
+    await pumpHome(
+      tester,
+      overrides: [
+        currentExamProvider.overrideWith((ref) async => _exam),
+        progressSnapshotProvider.overrideWith((ref) async => progressWith({})),
+      ],
+    );
+    expect(find.byIcon(Icons.local_fire_department), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(HomeHeader), matching: find.text('0')),
+      findsOneWidget,
+    );
+    expect(find.text('itcertexam'), findsOneWidget);
+    expect(find.textContaining('試験まで'), findsNothing);
   });
 
   testWidgets('英語では英語の文言だけを出す', (tester) async {
@@ -218,7 +274,7 @@ void main() {
           textScale: scale,
           height: 4000,
           overrides: [
-            currentExamProvider.overrideWith((ref) async => _realExam),
+            examContentProvider.overrideWith((ref) async => _realContent),
           ],
         );
         for (final arrow

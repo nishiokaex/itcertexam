@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:itcertexam/app.dart';
 import 'package:itcertexam/providers/home_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 
 import 'home/fixtures.dart';
 
@@ -13,6 +14,7 @@ Future<void> pumpApp(WidgetTester tester, Locale device) async {
     ProviderScope(
       overrides: [
         currentExamProvider.overrideWith((ref) async => examWith([1])),
+        progressSnapshotProvider.overrideWith((ref) async => progressWith({})),
       ],
       child: const App(),
     ),

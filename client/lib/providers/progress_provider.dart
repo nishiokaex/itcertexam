@@ -1,0 +1,73 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../home/progress_snapshot.dart';
+import '../practice/practice_session.dart';
+import '../progress/day.dart';
+import '../progress/exam_progress.dart';
+import '../progress/progress_rules.dart';
+import '../progress/progress_store.dart';
+import 'content_provider.dart';
+
+/// 端末の保存先。テストでは差し替える。
+final sharedPreferencesProvider = Provider<SharedPreferencesAsync>(
+  (ref) => SharedPreferencesAsync(),
+);
+
+/// 現在時刻。日付をまたぐテストで差し替える。
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// 学習中の試験の学習データ。
+class ProgressNotifier extends AsyncNotifier<ExamProgress> {
+  ProgressStore get _store =>
+      ProgressStore(ref.read(sharedPreferencesProvider));
+
+  Future<String> get _examId async =>
+      (await ref.read(examContentProvider.future)).exam.id;
+
+  @override
+  Future<ExamProgress> build() async {
+    final content = await ref.watch(examContentProvider.future);
+    return _store.load(content.exam.id);
+  }
+
+  /// メモリ上の状態を先に更新し、そのあと保存する。保存に失敗しても進める。
+  Future<void> recordPractice({
+    required String sectionId,
+    required List<Answer> answers,
+  }) async {
+    final current = await future;
+    final next = ProgressRules.recordPractice(
+      current,
+      sectionId: sectionId,
+      answers: answers,
+      today: Day.fromDateTime(ref.read(clockProvider)()),
+    );
+    state = AsyncData(next);
+    try {
+      await _store.save(await _examId, next);
+    } catch (e) {
+      debugPrint('学習データを保存できなかった: $e');
+    }
+  }
+}
+
+final progressProvider = AsyncNotifierProvider<ProgressNotifier, ExamProgress>(
+  ProgressNotifier.new,
+);
+
+/// ホームの入力。学習データと試験データから作る。
+final progressSnapshotProvider = FutureProvider<ProgressSnapshot>((ref) async {
+  final content = await ref.watch(examContentProvider.future);
+  final progress = await ref.watch(progressProvider.future);
+  final today = Day.fromDateTime(ref.watch(clockProvider)());
+  return ProgressRules.snapshot(
+    progress,
+    content.exam,
+    content.questions,
+    today,
+  );
+});

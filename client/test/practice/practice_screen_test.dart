@@ -4,9 +4,11 @@ import 'package:itcertexam/data/exam_content.dart';
 import 'package:itcertexam/data/question.dart';
 import 'package:itcertexam/l10n/app_localizations.dart';
 import 'package:itcertexam/providers/content_provider.dart';
+import 'package:itcertexam/providers/progress_provider.dart';
 import 'package:itcertexam/screens/practice_screen.dart';
 import 'package:itcertexam/theme/app_colors.dart';
 import 'package:itcertexam/widgets/home/continue_card.dart';
+import 'package:itcertexam/widgets/home/home_header.dart';
 import 'package:itcertexam/widgets/practice/choice_row.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -130,6 +132,36 @@ void main() {
       expect(find.text('3問中3問正解'), findsOneWidget);
       expect(find.byIcon(Icons.check_circle), findsNWidgets(3));
       expect(find.byIcon(Icons.cancel), findsNothing);
+    });
+
+    testWidgets('最後まで解いてホームに戻ると、進捗とストリークが反映される', (tester) async {
+      await pumpHome(
+        tester,
+        overrides: [
+          examContentProvider.overrideWith(
+            (ref) async => ExamContent(exam: _exam, questions: _questions),
+          ),
+          clockProvider.overrideWithValue(() => fixedNow),
+        ],
+      );
+      expect(find.text('0%'), findsNothing);
+      await tester.tap(find.byType(ContinueCard));
+      await tester.pumpAndSettle();
+      for (var n = 1; n <= 3; n++) {
+        await _answer(tester, correct: true);
+        await _next(tester);
+      }
+      await tester.tap(find.text('ホームへ戻る'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('17%'), findsOneWidget); // 1/6
+      expect(find.text('おすすめ'), findsOneWidget);
+      expect(find.text('2-1 節1-0'), findsNothing, reason: '次のおすすめは1-2');
+      expect(find.text('1-2 節0-1'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(HomeHeader), matching: find.text('1')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('一部不正解: 正答率と見直しの✓×に反映する', (tester) async {

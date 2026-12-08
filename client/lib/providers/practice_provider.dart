@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../practice/practice_session.dart';
 import 'content_provider.dart';
+import 'progress_provider.dart';
 
 /// 1回の演習。種は画面を開くときに決めるので、再描画や言語切り替えで問題が変わらない。
 typedef PracticeRequest = ({String sectionId, int seed});
@@ -34,10 +36,18 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
     }
   }
 
-  /// 解説中でなければ無視する。
+  /// 解説中でなければ無視する。結果に着いた時点で1回の演習として記録する。
   void next() {
     if (state.value case final Explaining explaining) {
-      state = AsyncData(explaining.next());
+      final next = explaining.next();
+      state = AsyncData(next);
+      if (next case Finished(:final answers)) {
+        unawaited(
+          ref
+              .read(progressProvider.notifier)
+              .recordPractice(sectionId: request.sectionId, answers: answers),
+        );
+      }
     }
   }
 }
