@@ -293,4 +293,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyDeleted => 'Study history deleted';
+
+  @override
+  String languageSwitchTo(String language) {
+    return 'Switch language to $language';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chapterBadgeEarned => 'Badge earned';
+
+  @override
+  String practiceProgressLabel(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String reviewSolveGroup(String title) {
+    return 'Solve $title';
+  }
 }

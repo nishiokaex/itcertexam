@@ -55,18 +55,22 @@ class _Stat extends StatelessWidget {
   final int value;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Icon(icon, size: 24, color: color),
-      const SizedBox(width: 4),
-      Text(
-        '$value',
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-          color: AppColors.textPrimary,
+  Widget build(BuildContext context) => Semantics(
+    label: AppLocalizations.of(context).streakDays(value),
+    excludeSemantics: true,
+    child: Row(
+      children: [
+        Icon(icon, size: 24, color: color),
+        const SizedBox(width: 4),
+        Text(
+          '$value',
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }

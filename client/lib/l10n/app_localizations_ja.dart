@@ -260,4 +260,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get historyDeleted => '学習履歴を削除しました';
+
+  @override
+  String languageSwitchTo(String language) {
+    return '表示言語を$languageに切り替える';
+  }
+
+  @override
+  String streakDays(int count) {
+    return '連続$count日';
+  }
+
+  @override
+  String get chapterBadgeEarned => 'バッジ獲得済み';
+
+  @override
+  String practiceProgressLabel(int current, int total) {
+    return '$total問中$current問目';
+  }
+
+  @override
+  String reviewSolveGroup(String title) {
+    return '$titleを解く';
+  }
 }

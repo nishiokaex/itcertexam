@@ -23,12 +23,7 @@ class SectionNode extends StatelessWidget {
       Locked() => (
         _Circle(
           fill: AppColors.lockedFill,
-          child: Icon(
-            Icons.lock,
-            size: 22,
-            color: AppColors.lockedIcon,
-            semanticLabel: l10n.legendLocked,
-          ),
+          child: const Icon(Icons.lock, size: 22, color: AppColors.lockedIcon),
         ),
         null,
         false,
@@ -60,50 +55,73 @@ class SectionNode extends StatelessWidget {
       Mastered(:final reviewDue) => (
         _Circle(
           border: AppColors.done,
-          child: Semantics(
-            label: l10n.masteryLevel(
-              ProgressRules.maxMastery,
-              ProgressRules.maxMastery,
-            ),
-            child: const CrownIcon(size: 30, color: AppColors.done),
-          ),
+          child: const CrownIcon(size: 30, color: AppColors.done),
         ),
         null,
         reviewDue,
       ),
     };
 
-    return InkWell(
-      onTap: section.state is Locked
-          ? null
-          : () => PracticeScreen.open(context, SectionTarget(section.id)),
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-        child: Column(
-          children: [
-            SizedBox.square(
-              dimension: diameter,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned.fill(child: circle),
-                  if (reviewDue)
-                    const Positioned(top: -4, right: -6, child: ReviewClock()),
-                ],
-              ),
+    final locked = section.state is Locked;
+    // 読み上げは、節名、習熟度、状態をひとまとめにする。見た目の部品は読ませない。
+    final spoken = [
+      '${section.label} ${section.title}',
+      ...switch (section.state) {
+        Locked() => [l10n.legendLocked],
+        Recommended() => [l10n.recommended],
+        Learnable(:final mastery, :final reviewDue) => [
+          l10n.masteryLevel(mastery, ProgressRules.maxMastery),
+          if (reviewDue) l10n.legendReview,
+        ],
+        Mastered(:final reviewDue) => [
+          l10n.masteryLevel(ProgressRules.maxMastery, ProgressRules.maxMastery),
+          if (reviewDue) l10n.legendReview,
+        ],
+      },
+    ].join(', ');
+
+    return Semantics(
+      button: true,
+      enabled: !locked,
+      label: spoken,
+      child: InkWell(
+        onTap: locked
+            ? null
+            : () => PracticeScreen.open(context, SectionTarget(section.id)),
+        borderRadius: BorderRadius.circular(12),
+        child: ExcludeSemantics(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            child: Column(
+              children: [
+                SizedBox.square(
+                  dimension: diameter,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned.fill(child: circle),
+                      if (reviewDue)
+                        const Positioned(
+                          top: -4,
+                          right: -6,
+                          child: ReviewClock(),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  section.title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                if (footer != null) ...[const SizedBox(height: 4), footer],
+              ],
             ),
-            const SizedBox(height: 6),
-            Text(
-              section.title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            if (footer != null) ...[const SizedBox(height: 4), footer],
-          ],
+          ),
         ),
       ),
     );
@@ -155,36 +173,31 @@ class _Label extends StatelessWidget {
   );
 }
 
-/// 習熟度のドット。最大習熟度と同じ数。
+/// 習熟度のドット。最大習熟度と同じ数。装飾なので読み上げない（節ノードと凡例が文で伝える）。
 class MasteryDots extends StatelessWidget {
   const MasteryDots({super.key, required this.level});
 
   final int level;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: AppLocalizations.of(context)
-        .masteryLevel(level, ProgressRules.maxMastery),
-    excludeSemantics: true,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 0; i < ProgressRules.maxMastery; i++)
-          Container(
-            width: 8,
-            height: 8,
-            margin: const EdgeInsets.symmetric(horizontal: 2),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: i < level ? AppColors.done : AppColors.emptyDot,
-            ),
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (var i = 0; i < ProgressRules.maxMastery; i++)
+        Container(
+          width: 8,
+          height: 8,
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: i < level ? AppColors.done : AppColors.emptyDot,
           ),
-      ],
-    ),
+        ),
+    ],
   );
 }
 
-/// 復習時期の時計。
+/// 復習時期の時計。装飾なので読み上げない。
 class ReviewClock extends StatelessWidget {
   const ReviewClock({super.key, this.size = 20});
 
@@ -196,11 +209,6 @@ class ReviewClock extends StatelessWidget {
       color: AppColors.background,
       shape: BoxShape.circle,
     ),
-    child: Icon(
-      Icons.schedule,
-      size: size,
-      color: AppColors.review,
-      semanticLabel: AppLocalizations.of(context).legendReview,
-    ),
+    child: Icon(Icons.schedule, size: size, color: AppColors.review),
   );
 }

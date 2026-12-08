@@ -16,52 +16,80 @@ class ChoiceRow extends StatelessWidget {
     required this.letter,
     required this.text,
     this.mark = ChoiceMark.none,
+    this.selected = false,
     this.onTap,
   });
 
   final String letter;
   final String text;
   final ChoiceMark mark;
+
+  /// 解答済みで、この行を選んだ。
+  final bool selected;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // 読み上げは、記号と文、解答後は正誤と「あなたの答え」を1つにまとめる。
+    final spoken = [
+      '$letter. $text',
+      ?switch (mark) {
+        ChoiceMark.none => null,
+        ChoiceMark.correct => l10n.practiceCorrect,
+        ChoiceMark.incorrect => l10n.practiceIncorrect,
+      },
+      if (selected) l10n.practiceYourAnswer,
+    ].join(', ');
     final (border, fill) = switch (mark) {
       ChoiceMark.none => (AppColors.choiceBorder, AppColors.background),
       ChoiceMark.correct => (AppColors.done, AppColors.doneTint),
       ChoiceMark.incorrect => (AppColors.incorrect, AppColors.incorrectTint),
     };
-    return Material(
-      color: fill,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: border, width: mark == ChoiceMark.none ? 1 : 2),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Row(
-              children: [
-                LetterBadge(letter: letter, mark: mark),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
+    return Semantics(
+      button: onTap != null,
+      selected: selected,
+      label: spoken,
+      child: Material(
+        color: fill,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: border,
+            width: mark == ChoiceMark.none ? 1 : 2,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ExcludeSemantics(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
                 ),
-                if (mark != ChoiceMark.none) ...[
-                  const SizedBox(width: 8),
-                  MarkIcon(correct: mark == ChoiceMark.correct),
-                ],
-              ],
+                child: Row(
+                  children: [
+                    LetterBadge(letter: letter, mark: mark),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        text,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                    if (mark != ChoiceMark.none) ...[
+                      const SizedBox(width: 8),
+                      MarkIcon(correct: mark == ChoiceMark.correct),
+                    ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -88,22 +116,32 @@ class LetterBadge extends StatelessWidget {
       ChoiceMark.correct => AppColors.done,
       ChoiceMark.incorrect => AppColors.incorrect,
     };
-    return Container(
-      width: 28,
-      height: 28,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        shape: BoxShape.circle,
-        border: Border.all(color: color, width: 1.5),
-      ),
-      child: Text(
-        letter,
-        textScaler: TextScaler.noScaling,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          color: color,
+    // 記号の文字も端末の文字サイズに従う。丸は文字に合わせて大きくする。
+    final size = MediaQuery.textScalerOf(context).scale(28);
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      label: switch (mark) {
+        ChoiceMark.none => letter,
+        ChoiceMark.correct => '$letter, ${l10n.practiceCorrect}',
+        ChoiceMark.incorrect => '$letter, ${l10n.practiceIncorrect}',
+      },
+      excludeSemantics: true,
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          shape: BoxShape.circle,
+          border: Border.all(color: color, width: 1.5),
+        ),
+        child: Text(
+          letter,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: color,
+          ),
         ),
       ),
     );

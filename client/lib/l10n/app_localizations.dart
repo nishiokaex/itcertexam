@@ -541,6 +541,36 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'学習履歴を削除しました'**
   String get historyDeleted;
+
+  /// No description provided for @languageSwitchTo.
+  ///
+  /// In ja, this message translates to:
+  /// **'表示言語を{language}に切り替える'**
+  String languageSwitchTo(String language);
+
+  /// No description provided for @streakDays.
+  ///
+  /// In ja, this message translates to:
+  /// **'連続{count}日'**
+  String streakDays(int count);
+
+  /// No description provided for @chapterBadgeEarned.
+  ///
+  /// In ja, this message translates to:
+  /// **'バッジ獲得済み'**
+  String get chapterBadgeEarned;
+
+  /// No description provided for @practiceProgressLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'{total}問中{current}問目'**
+  String practiceProgressLabel(int current, int total);
+
+  /// No description provided for @reviewSolveGroup.
+  ///
+  /// In ja, this message translates to:
+  /// **'{title}を解く'**
+  String reviewSolveGroup(String title);
 }
 
 class _AppLocalizationsDelegate

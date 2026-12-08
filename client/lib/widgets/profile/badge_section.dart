@@ -5,6 +5,7 @@ import '../../home/home_model.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/home_provider.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/large_text.dart';
 import '../home/crown_icon.dart';
 import 'section_heading.dart';
 
@@ -33,8 +34,8 @@ class BadgeSection extends ConsumerWidget {
                 height: 56,
                 child: Center(child: CircularProgressIndicator()),
               ),
-              error: (_, _) => SizedBox(
-                height: 56,
+              error: (_, _) => ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -65,6 +66,33 @@ class _BadgeRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final earned = chapter.hasBadge;
+    final large = isLargeText(context);
+    final title = Text(
+      l10n.chapterTitle(chapter.number, chapter.title),
+      style: TextStyle(
+        fontSize: 14,
+        color: earned ? AppColors.textPrimary : AppColors.textSecondary,
+      ),
+    );
+    final status = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (earned) ...[
+          const Icon(Icons.check_circle, size: 20, color: AppColors.done),
+          const SizedBox(width: 4),
+        ],
+        Flexible(
+          child: Text(
+            earned ? l10n.badgeEarned : l10n.badgeNotEarned,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: earned ? FontWeight.w700 : FontWeight.w400,
+              color: earned ? AppColors.textPrimary : AppColors.textSecondary,
+            ),
+          ),
+        ),
+      ],
+    );
     return MergeSemantics(
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 56),
@@ -87,30 +115,14 @@ class _BadgeRow extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  l10n.chapterTitle(chapter.number, chapter.title),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: earned
-                        ? AppColors.textPrimary
-                        : AppColors.textSecondary,
-                  ),
-                ),
+                child: large
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [title, status],
+                      )
+                    : title,
               ),
-              const SizedBox(width: 8),
-              if (earned)
-                const Icon(Icons.check_circle, size: 20, color: AppColors.done),
-              if (earned) const SizedBox(width: 4),
-              Text(
-                earned ? l10n.badgeEarned : l10n.badgeNotEarned,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: earned ? FontWeight.w700 : FontWeight.w400,
-                  color: earned
-                      ? AppColors.textPrimary
-                      : AppColors.textSecondary,
-                ),
-              ),
+              if (!large) ...[const SizedBox(width: 8), status],
             ],
           ),
         ),

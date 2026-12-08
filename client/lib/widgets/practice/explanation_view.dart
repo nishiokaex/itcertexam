@@ -25,27 +25,31 @@ class ExplanationView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            color: correct ? AppColors.doneTint : AppColors.incorrectTint,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Row(
-            children: [
-              ExcludeSemantics(child: MarkIcon(correct: correct)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  correct ? l10n.practiceCorrect : l10n.practiceIncorrect,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+        // 解答の直後に、正誤を読み上げる。
+        Semantics(
+          liveRegion: true,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: correct ? AppColors.doneTint : AppColors.incorrectTint,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                ExcludeSemantics(child: MarkIcon(correct: correct)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    correct ? l10n.practiceCorrect : l10n.practiceIncorrect,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -59,16 +63,18 @@ class ExplanationView extends StatelessWidget {
         for (final (i, choice) in answer.item.choices.indexed)
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                LetterBadge(
-                  letter: choiceLetter(i),
-                  mark: markFor(answer, choice.id),
-                ),
-                const SizedBox(width: 12),
-                Expanded(child: _Body(resolve(choice.explanation))),
-              ],
+            child: MergeSemantics(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  LetterBadge(
+                    letter: choiceLetter(i),
+                    mark: markFor(answer, choice.id),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: _Body(resolve(choice.explanation))),
+                ],
+              ),
             ),
           ),
       ],

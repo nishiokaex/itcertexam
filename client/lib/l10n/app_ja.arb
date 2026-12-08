@@ -97,5 +97,14 @@
   "historyDeleteBody": "習熟度、章バッジ、ストリーク、間違えた問題、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。",
   "historyDeleteCancel": "キャンセル",
   "historyDeleteConfirm": "削除する",
-  "historyDeleted": "学習履歴を削除しました"
+  "historyDeleted": "学習履歴を削除しました",
+  "languageSwitchTo": "表示言語を{language}に切り替える",
+  "@languageSwitchTo": {"placeholders": {"language": {"type": "String"}}},
+  "streakDays": "連続{count}日",
+  "@streakDays": {"placeholders": {"count": {"type": "int"}}},
+  "chapterBadgeEarned": "バッジ獲得済み",
+  "practiceProgressLabel": "{total}問中{current}問目",
+  "@practiceProgressLabel": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "reviewSolveGroup": "{title}を解く",
+  "@reviewSolveGroup": {"placeholders": {"title": {"type": "String"}}}
 }

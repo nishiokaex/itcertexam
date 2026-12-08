@@ -114,10 +114,13 @@ class _Session extends ConsumerWidget {
         ),
         // 解説の「次へ」と同じ位置に無効のボタンを置く。下の領域の高さが変わると、
         // 「次へ」の連打が次の問題の選択肢に当たって、読む前に解答してしまう。
-        FilledButton(
-          onPressed: null,
-          style: _wideButton,
-          child: Text(l10n.practiceNext),
+        // 読み上げには出さない（まだ押せない）。
+        ExcludeSemantics(
+          child: FilledButton(
+            onPressed: null,
+            style: _wideButton,
+            child: Text(l10n.practiceNext),
+          ),
         ),
       ),
       Explaining(:final items, :final done, :final current) && final s => (

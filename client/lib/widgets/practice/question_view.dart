@@ -49,6 +49,7 @@ class QuestionView extends StatelessWidget {
             letter: choiceLetter(i),
             text: resolve(choice.text),
             mark: answer == null ? ChoiceMark.none : markFor(answer, choice.id),
+            selected: answer?.selectedChoiceId == choice.id,
             onTap: answer == null ? () => onSelect?.call(choice.id) : null,
           ),
         ],

@@ -73,5 +73,14 @@
   "historyDeleteBody": "Mastery, chapter badges, streak, missed questions and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can't be undone.",
   "historyDeleteCancel": "Cancel",
   "historyDeleteConfirm": "Delete",
-  "historyDeleted": "Study history deleted"
+  "historyDeleted": "Study history deleted",
+  "languageSwitchTo": "Switch language to {language}",
+  "@languageSwitchTo": {"placeholders": {"language": {"type": "String"}}},
+  "streakDays": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
+  "@streakDays": {"placeholders": {"count": {"type": "int"}}},
+  "chapterBadgeEarned": "Badge earned",
+  "practiceProgressLabel": "Question {current} of {total}",
+  "@practiceProgressLabel": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "reviewSolveGroup": "Solve {title}",
+  "@reviewSolveGroup": {"placeholders": {"title": {"type": "String"}}}
 }

@@ -45,24 +45,33 @@ class PracticeTopBar extends StatelessWidget {
                   : Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          l10n.practiceProgress(
+                        Semantics(
+                          label: l10n.practiceProgressLabel(
                             progress.current,
                             progress.total,
                           ),
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textSecondary,
+                          excludeSemantics: true,
+                          child: Text(
+                            l10n.practiceProgress(
+                              progress.current,
+                              progress.total,
+                            ),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 4),
-                        LinearProgressIndicator(
-                          value: progress.answered / progress.total,
-                          minHeight: 6,
-                          borderRadius: BorderRadius.circular(3),
-                          color: AppColors.done,
-                          backgroundColor: AppColors.border,
+                        ExcludeSemantics(
+                          child: LinearProgressIndicator(
+                            value: progress.answered / progress.total,
+                            minHeight: 6,
+                            borderRadius: BorderRadius.circular(3),
+                            color: AppColors.done,
+                            backgroundColor: AppColors.border,
+                          ),
                         ),
                       ],
                     ),
