@@ -10,6 +10,7 @@ abstract final class AppColors {
   static const incorrect = Color(0xFFDC2626);
   static const incorrectTint = Color(0xFFFEE2E2);
   static const review = Color(0xFFCA8A04);
+  static const reviewTint = Color(0xFFFEF9C3);
   static const flame = Color(0xFFEA580C);
 
   static const background = Color(0xFFFFFFFF);

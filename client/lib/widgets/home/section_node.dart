@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../home/home_model.dart';
 import '../../home/node_state.dart';
 import '../../l10n/app_localizations.dart';
+import '../../practice/practice_session.dart';
 import '../../progress/progress_rules.dart';
 import '../../screens/practice_screen.dart';
 import '../../theme/app_colors.dart';
@@ -75,7 +76,7 @@ class SectionNode extends StatelessWidget {
     return InkWell(
       onTap: section.state is Locked
           ? null
-          : () => PracticeScreen.open(context, section.id),
+          : () => PracticeScreen.open(context, SectionTarget(section.id)),
       borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),

@@ -13,6 +13,9 @@ abstract final class ProgressRules {
   static const passPercent = 80;
   static const maxMastery = 3;
 
+  /// 間違えた問題が一覧から外れる連続正解の回数。
+  static const wrongClearStreak = 2;
+
   /// 節が完了になる習熟度。
   static const completedMastery = 1;
 
@@ -101,29 +104,86 @@ abstract final class ProgressRules {
           reviewFrom: passed ? today : before?.reviewFrom,
         ),
       },
-      wrongQuestionIds: {
-        for (final id in progress.wrongQuestionIds)
-          if (!answers.any((a) => a.isCorrect && a.item.question.id == id)) id,
-        for (final a in answers)
-          if (!a.isCorrect) a.item.question.id,
-      },
+      wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
+      bookmarkedQuestionIds: progress.bookmarkedQuestionIds,
       streak: streakAfter(progress.streak, today),
     );
   }
 
-  /// 間違えたままの問題と、復習時期の節の問題の和集合の件数。演習で出す単一選択だけ数える。
+  /// 間違えたままの問題の更新。不正解は0にして追加し、一覧にある問題の正解は+1、
+  /// [wrongClearStreak] に達したら外す。同じ問題が複数あれば解いた順に数える。
+  static Map<String, int> applyAnswers(
+    Map<String, int> wrongStreaks,
+    List<Answer> answers,
+  ) {
+    final next = {...wrongStreaks};
+    for (final a in answers) {
+      final id = a.item.question.id;
+      if (!a.isCorrect) {
+        next[id] = 0;
+      } else if (next[id] case final streak?) {
+        if (streak + 1 >= wrongClearStreak) {
+          next.remove(id);
+        } else {
+          next[id] = streak + 1;
+        }
+      }
+    }
+    return next;
+  }
+
+  /// 復習の演習の結果。連続正解の回数だけ更新し、習熟度、基準日、ストリークは変えない。
+  static ExamProgress recordReview(
+    ExamProgress progress,
+    List<Answer> answers,
+  ) => progress.copyWith(
+    wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
+  );
+
+  /// 間違えたままの問題。演習で出す単一選択だけ。
+  static List<Question> wrongQuestions(
+    ExamProgress progress,
+    List<Question> questions,
+  ) => [
+    for (final q in questions)
+      if (q.type == QuestionType.single &&
+          progress.wrongStreaks.containsKey(q.id))
+        q,
+  ];
+
+  /// 復習時期の節の問題。演習で出す単一選択だけ。
+  static List<Question> dueQuestions(
+    ExamProgress progress,
+    List<Question> questions,
+    Day today,
+  ) => [
+    for (final q in questions)
+      if (q.type == QuestionType.single &&
+          isReviewDue(progress.sections[q.sectionId], today))
+        q,
+  ];
+
+  /// 2区分の和集合のID。ホームの「＋復習N問」と復習タブの合計はこの件数。
+  static Set<String> reviewQuestionIds(
+    ExamProgress progress,
+    List<Question> questions,
+    Day today,
+  ) => {
+    for (final q in wrongQuestions(progress, questions)) q.id,
+    for (final q in dueQuestions(progress, questions, today)) q.id,
+  };
+
   static int reviewQuestionCount(
     ExamProgress progress,
     List<Question> questions,
     Day today,
-  ) => questions
-      .where(
-        (q) =>
-            q.type == QuestionType.single &&
-            (progress.wrongQuestionIds.contains(q.id) ||
-                isReviewDue(progress.sections[q.sectionId], today)),
-      )
-      .length;
+  ) => reviewQuestionIds(progress, questions, today).length;
+
+  static ExamProgress toggleBookmark(ExamProgress progress, String questionId) {
+    final ids = {...progress.bookmarkedQuestionIds};
+    if (!ids.remove(questionId)) ids.add(questionId);
+    return progress.copyWith(bookmarkedQuestionIds: ids);
+  }
 
   /// 試験日までの日数。試験日が今日なら0。未設定と、過ぎた試験日は null。
   static int? daysToExam(Day? examDate, Day today) {

@@ -270,23 +270,106 @@ void main() {
   });
 
   group('間違えた問題と復習の問題数', () {
-    test('間違えた問題が加わり、あとで正解すると外れる', () {
-      final questions = questionsFor('s', 4);
-      var progress = ProgressRules.recordPractice(
-        ExamProgress.empty,
-        sectionId: 's',
-        answers: answersFor(questions, wrong: {0, 2}),
-        today: day,
-      );
-      expect(progress.wrongQuestionIds, {'s#1', 's#3'});
+    ExamProgress practice(ExamProgress p, Set<int> wrong) =>
+        ProgressRules.recordPractice(
+          p,
+          sectionId: 's',
+          answers: answersFor(questionsFor('s', 4), wrong: wrong),
+          today: day,
+        );
 
-      progress = ProgressRules.recordPractice(
-        progress,
-        sectionId: 's',
-        answers: answersFor(questions, wrong: {2, 3}),
-        today: day,
+    test('間違えた問題は回数0で加わり、1回の正解では残る', () {
+      var progress = practice(ExamProgress.empty, {0, 2});
+      expect(progress.wrongStreaks, {'s#1': 0, 's#3': 0});
+
+      progress = practice(progress, {2, 3});
+      expect(progress.wrongStreaks, {'s#1': 1, 's#3': 0, 's#4': 0});
+    });
+
+    test('連続2回正解で外れ、正解のあとに間違えると0に戻る', () {
+      var progress = practice(ExamProgress.empty, {0});
+      progress = practice(progress, {}); // 正解1回
+      expect(progress.wrongStreaks, {'s#1': 1});
+      progress = practice(progress, {0}); // 不正解で0
+      expect(progress.wrongStreaks, {'s#1': 0});
+      progress = practice(progress, {});
+      expect(progress.wrongStreaks, {'s#1': 1});
+      progress = practice(progress, {});
+      expect(progress.wrongStreaks, isEmpty);
+    });
+
+    test('一覧に無い問題の正解は数えない', () {
+      expect(practice(ExamProgress.empty, {}).wrongStreaks, isEmpty);
+    });
+
+    test('recordReview は連続正解だけ更新し、習熟度・基準日・ストリークを変えない', () {
+      final base = ExamProgress(
+        sections: {
+          's': const SectionRecord(mastery: 2, reviewFrom: Day(2026, 12, 1)),
+        },
+        wrongStreaks: const {'s#1': 1, 's#2': 0},
+        bookmarkedQuestionIds: const {'s#3'},
+        streak: const StreakRecord(count: 4, lastDay: Day(2026, 12, 7)),
       );
-      expect(progress.wrongQuestionIds, {'s#3', 's#4'});
+      final next = ProgressRules.recordReview(
+        base,
+        answersFor(questionsFor('s', 2), wrong: {1}),
+      );
+      expect(next.wrongStreaks, {'s#2': 0});
+      expect(next.sections['s']!.mastery, 2);
+      expect(next.sections['s']!.reviewFrom, const Day(2026, 12, 1));
+      expect(next.streak.count, 4);
+      expect(next.streak.lastDay, const Day(2026, 12, 7));
+      expect(next.bookmarkedQuestionIds, {'s#3'});
+    });
+
+    test('復習時期の節の問題は、基準日から間隔が過ぎた当日から出る', () {
+      // 習熟度1は1日後。
+      final progress = withSection(1, reviewFrom: const Day(2026, 12, 7));
+      final questions = questionsFor('s', 2);
+      expect(
+        ProgressRules.dueQuestions(progress, questions, const Day(2026, 12, 7)),
+        isEmpty,
+      );
+      expect(
+        ProgressRules.dueQuestions(progress, questions, day),
+        hasLength(2),
+      );
+    });
+
+    test('2区分の和集合の件数は重なりを1回と数える', () {
+      final questions = questionsFor('s', 3);
+      final progress = ExamProgress(
+        sections: {
+          's': const SectionRecord(mastery: 1, reviewFrom: Day(2026, 12, 1)),
+        },
+        wrongStreaks: const {'s#1': 0},
+      );
+      expect(ProgressRules.wrongQuestions(progress, questions), hasLength(1));
+      expect(
+        ProgressRules.dueQuestions(progress, questions, day),
+        hasLength(3),
+      );
+      expect(ProgressRules.reviewQuestionIds(progress, questions, day), {
+        's#1',
+        's#2',
+        's#3',
+      });
+      expect(ProgressRules.reviewQuestionCount(progress, questions, day), 3);
+    });
+
+    test('ブックマークを付け外しする', () {
+      var progress = ProgressRules.toggleBookmark(ExamProgress.empty, 'q1');
+      expect(progress.bookmarkedQuestionIds, {'q1'});
+      progress = ProgressRules.toggleBookmark(progress, 'q2');
+      expect(progress.bookmarkedQuestionIds, {'q1', 'q2'});
+      progress = ProgressRules.toggleBookmark(progress, 'q1');
+      expect(progress.bookmarkedQuestionIds, {'q2'});
+    });
+
+    test('節の演習は、ブックマークと他の節の記録を変えない', () {
+      final base = const ExamProgress(bookmarkedQuestionIds: {'x'});
+      expect(practice(base, {0}).bookmarkedQuestionIds, {'x'});
     });
 
     test('復習の問題数は、間違えたままと復習時期の節の和集合（重なりは1回）', () {
@@ -301,7 +384,7 @@ void main() {
           'b': const SectionRecord(mastery: 1, reviewFrom: Day(2026, 12, 8)),
           'c': const SectionRecord(mastery: 1, reviewFrom: Day(2026, 12, 1)),
         },
-        wrongQuestionIds: const {'a#1', 'b#2', 'gone#1', 'c#1'},
+        wrongStreaks: const {'a#1': 0, 'b#2': 1, 'gone#1': 0, 'c#1': 0},
       );
       // a#1〜a#3 と b#2。消えた問題と複数選択は数えない。
       expect(ProgressRules.reviewQuestionCount(progress, questions, day), 4);

@@ -366,6 +366,17 @@ void main() {
       expect(find.text('67%'), findsOneWidget);
     });
 
+    testWidgets('確認の文言にブックマークが含まれる（日英）', (tester) async {
+      await pumpProfile(tester);
+      await openDialog(tester);
+      expect(find.textContaining('ブックマーク'), findsOneWidget);
+
+      await pumpProfile(tester, deviceLanguage: 'en');
+      await tester.tap(find.text('Delete study history'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('bookmarks'), findsOneWidget);
+    });
+
     testWidgets('確認する前には削除しない（ダイアログを出している間は残っている）', (tester) async {
       await pumpProfile(tester);
       await openDialog(tester);

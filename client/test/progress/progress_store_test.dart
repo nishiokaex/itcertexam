@@ -10,7 +10,8 @@ import 'fixtures.dart';
 
 const _a = ExamProgress(
   sections: {'s1': SectionRecord(mastery: 3, reviewFrom: Day(2026, 12, 8))},
-  wrongQuestionIds: {'q1'},
+  wrongStreaks: {'q1': 0},
+  bookmarkedQuestionIds: {'q2'},
   streak: StreakRecord(count: 2, lastDay: Day(2026, 12, 8)),
 );
 const _b = ExamProgress(sections: {'s1': SectionRecord(mastery: 1)});

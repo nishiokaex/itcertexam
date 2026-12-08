@@ -7,8 +7,9 @@ import 'progress_rules.dart';
 
 /// [ExamProgress] と保存用の JSON 文字列の変換。
 /// 版を上げるときは、[decode] に古い版から新しい版への変換を足す。
+/// 版1（`wrongQuestionIds`）は、各IDを連続正解0回として読む。
 abstract final class ProgressCodec {
-  static const version = 1;
+  static const version = 2;
 
   static String encode(ExamProgress progress) => jsonEncode({
     'version': version,
@@ -20,7 +21,11 @@ abstract final class ProgressCodec {
             'reviewFrom': from.toString(),
         },
     },
-    'wrongQuestionIds': progress.wrongQuestionIds.toList()..sort(),
+    'wrongStreaks': {
+      for (final id in progress.wrongStreaks.keys.toList()..sort())
+        id: progress.wrongStreaks[id],
+    },
+    'bookmarkedQuestionIds': progress.bookmarkedQuestionIds.toList()..sort(),
     'streak': {
       'count': progress.streak.count,
       if (progress.streak.lastDay case final day?) 'lastDay': day.toString(),
@@ -45,7 +50,9 @@ abstract final class ProgressCodec {
 
   static ExamProgress _parse(JsonMap json) {
     final found = readField<int>(json, 'version');
-    if (found != version) throw FormatException('Unsupported version: $found');
+    if (found != version && found != 1) {
+      throw FormatException('Unsupported version: $found');
+    }
     final sections = readField<JsonMap>(json, 'sections');
     final streak = readField<JsonMap>(json, 'streak');
     final count = readField<int>(streak, 'count');
@@ -55,10 +62,23 @@ abstract final class ProgressCodec {
         for (final MapEntry(:key, :value) in sections.entries)
           key: _parseSection(value),
       },
-      wrongQuestionIds: readList<String>(json, 'wrongQuestionIds').toSet(),
+      wrongStreaks: found == 1
+          ? {for (final id in readList<String>(json, 'wrongQuestionIds')) id: 0}
+          : _parseWrongStreaks(readField<JsonMap>(json, 'wrongStreaks')),
+      bookmarkedQuestionIds: found == 1
+          ? const {}
+          : readList<String>(json, 'bookmarkedQuestionIds').toSet(),
       streak: StreakRecord(count: count, lastDay: _readDay(streak, 'lastDay')),
     );
   }
+
+  static Map<String, int> _parseWrongStreaks(JsonMap json) => {
+    for (final MapEntry(:key, :value) in json.entries)
+      key: switch (value) {
+        final int n when 0 <= n && n < ProgressRules.wrongClearStreak => n,
+        _ => throw FormatException('Wrong streak out of range: $value'),
+      },
+  };
 
   static SectionRecord _parseSection(Object? value) {
     if (value is! JsonMap) throw const FormatException('Section not an object');

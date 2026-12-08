@@ -12,17 +12,17 @@ import '../widgets/practice/practice_top_bar.dart';
 import '../widgets/practice/question_view.dart';
 import '../widgets/practice/result_view.dart';
 
-/// 節の演習。出題・解説・結果を状態に応じて切り替える。
+/// 演習（節、間違えた問題、復習時期の節、ブックマーク）。出題・解説・結果を状態に応じて切り替える。
 class PracticeScreen extends ConsumerStatefulWidget {
-  const PracticeScreen({super.key, required this.sectionId});
+  const PracticeScreen({super.key, required this.target});
 
-  final String sectionId;
+  final PracticeTarget target;
 
-  static Route<void> route(String sectionId) =>
-      MaterialPageRoute(builder: (_) => PracticeScreen(sectionId: sectionId));
+  static Route<void> route(PracticeTarget target) =>
+      MaterialPageRoute(builder: (_) => PracticeScreen(target: target));
 
-  static Future<void> open(BuildContext context, String sectionId) =>
-      Navigator.of(context).push(route(sectionId));
+  static Future<void> open(BuildContext context, PracticeTarget target) =>
+      Navigator.of(context).push(route(target));
 
   @override
   ConsumerState<PracticeScreen> createState() => _PracticeScreenState();
@@ -33,7 +33,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   static const _maxSeed = 0x7fffffff;
 
   late final PracticeRequest _request = (
-    sectionId: widget.sectionId,
+    target: widget.target,
     seed: ref.read(practiceSeedProvider).nextInt(_maxSeed),
   );
 
@@ -99,12 +99,14 @@ class _Session extends ConsumerWidget {
     final (
       Object page,
       PracticeProgress progress,
+      String? bookmarkId,
       Widget body,
       Widget bottom,
     ) = switch (state) {
       Asking(:final items, :final done, :final current) => (
         done.length,
         (current: done.length + 1, total: items.length, answered: done.length),
+        current.question.id,
         QuestionView(
           item: current,
           resolve: resolve,
@@ -125,6 +127,7 @@ class _Session extends ConsumerWidget {
           total: items.length,
           answered: done.length + 1,
         ),
+        current.item.question.id,
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -146,6 +149,7 @@ class _Session extends ConsumerWidget {
           total: answers.length,
           answered: answers.length,
         ),
+        null,
         ResultView(result: s, resolve: resolve),
         Row(
           children: [
@@ -155,14 +159,19 @@ class _Session extends ConsumerWidget {
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
                 ),
-                child: Text(l10n.practiceBackHome),
+                child: Text(
+                  request.target is SectionTarget
+                      ? l10n.practiceBackHome
+                      : l10n.practiceBackReview,
+                ),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: FilledButton(
-                onPressed: () => Navigator.of(context)
-                    .pushReplacement(PracticeScreen.route(request.sectionId)),
+                onPressed: () =>
+                    Navigator.of(context)
+                        .pushReplacement(PracticeScreen.route(request.target)),
                 style: _wideButton,
                 child: Text(l10n.practiceRetry),
               ),
@@ -174,7 +183,11 @@ class _Session extends ConsumerWidget {
 
     return Column(
       children: [
-        PracticeTopBar(onClose: onClose, progress: progress),
+        PracticeTopBar(
+          onClose: onClose,
+          progress: progress,
+          bookmarkQuestionId: bookmarkId,
+        ),
         Expanded(
           child: SingleChildScrollView(
             // 次の問題と結果は先頭から見せる。

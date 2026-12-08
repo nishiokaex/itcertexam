@@ -3,17 +3,20 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/question.dart';
 import '../practice/practice_session.dart';
+import '../progress/day.dart';
+import '../progress/progress_rules.dart';
 import 'content_provider.dart';
 import 'progress_provider.dart';
 
 /// 1回の演習。種は画面を開くときに決めるので、再描画や言語切り替えで問題が変わらない。
-typedef PracticeRequest = ({String sectionId, int seed});
+typedef PracticeRequest = ({PracticeTarget target, int seed});
 
 /// 演習の種を作る乱数。テストでは種つきの Random に差し替える。
 final practiceSeedProvider = Provider<Random>((ref) => Random());
 
-/// 値が null なら、節の問題が0問。
+/// 値が null なら、対象の問題が0問。
 class PracticeNotifier extends AsyncNotifier<PracticeState?> {
   PracticeNotifier(this.request);
 
@@ -22,11 +25,28 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
   @override
   Future<PracticeState?> build() async {
     final content = await ref.watch(examContentProvider.future);
-    return startPractice(
-      content.questions,
-      sectionId: request.sectionId,
-      seed: request.seed,
-    );
+    // 演習中に記録が変わっても問題を引き直さないので、watch ではなく read。
+    final progress = await ref.read(progressProvider.future);
+    final today = Day.fromDateTime(ref.read(clockProvider)());
+    final single = [
+      for (final q in content.questions)
+        if (q.type == QuestionType.single) q,
+    ];
+    final questions = switch (request.target) {
+      SectionTarget(:final sectionId) => [
+        for (final q in single)
+          if (q.sectionId == sectionId) q,
+      ],
+      WrongTarget() => ProgressRules.wrongQuestions(progress, single),
+      DueTarget() => ProgressRules.dueQuestions(progress, single, today),
+      BookmarkTarget(:final questionId) => [
+        for (final q in single)
+          if (progress.bookmarkedQuestionIds.contains(q.id) &&
+              (questionId == null || q.id == questionId))
+            q,
+      ],
+    };
+    return startPractice(questions, seed: request.seed);
   }
 
   /// 出題中でなければ無視する（連打で2回進まない）。
@@ -42,11 +62,14 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
       final next = explaining.next();
       state = AsyncData(next);
       if (next case Finished(:final answers)) {
-        unawaited(
-          ref
-              .read(progressProvider.notifier)
-              .recordPractice(sectionId: request.sectionId, answers: answers),
-        );
+        final progress = ref.read(progressProvider.notifier);
+        unawaited(switch (request.target) {
+          SectionTarget(:final sectionId) => progress.recordPractice(
+            sectionId: sectionId,
+            answers: answers,
+          ),
+          _ => progress.recordReview(answers),
+        });
       }
     }
   }

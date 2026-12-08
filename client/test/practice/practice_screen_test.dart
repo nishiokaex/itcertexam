@@ -5,6 +5,7 @@ import 'package:itcertexam/data/question.dart';
 import 'package:itcertexam/l10n/app_localizations.dart';
 import 'package:itcertexam/providers/content_provider.dart';
 import 'package:itcertexam/providers/progress_provider.dart';
+import 'package:itcertexam/practice/practice_session.dart';
 import 'package:itcertexam/screens/practice_screen.dart';
 import 'package:itcertexam/theme/app_colors.dart';
 import 'package:itcertexam/widgets/home/continue_card.dart';
@@ -370,7 +371,7 @@ void main() {
             ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const PracticeScreen(sectionId: 'c0-s0'),
+          home: const PracticeScreen(target: SectionTarget('c0-s0')),
         ),
       ),
     );

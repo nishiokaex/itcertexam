@@ -34,9 +34,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navProfile => 'プロフィール';
 
   @override
-  String get comingSoon => '準備中';
-
-  @override
   String daysToExam(int days) {
     return '試験まで$days日';
   }
@@ -148,6 +145,57 @@ class AppLocalizationsJa extends AppLocalizations {
   String get practiceBackHome => 'ホームへ戻る';
 
   @override
+  String get practiceBackReview => '復習へ戻る';
+
+  @override
+  String get bookmarkAdd => 'ブックマークする';
+
+  @override
+  String get bookmarkRemove => 'ブックマークを外す';
+
+  @override
+  String get reviewTitle => '復習';
+
+  @override
+  String reviewTotal(int count) {
+    return '復習する問題 $count問';
+  }
+
+  @override
+  String get reviewWrongTitle => '間違えた問題';
+
+  @override
+  String get reviewWrongHint => '連続2回正解するまで残ります';
+
+  @override
+  String get reviewDueTitle => '復習時期の節';
+
+  @override
+  String get reviewDueHint => 'その節の演習で基準を満たすと解消します';
+
+  @override
+  String reviewCount(int count) {
+    return '$count問';
+  }
+
+  @override
+  String get reviewNone => 'なし';
+
+  @override
+  String get reviewSolve => '解く';
+
+  @override
+  String bookmarkHeading(int count) {
+    return 'ブックマーク（$count）';
+  }
+
+  @override
+  String get bookmarkSolveAll => 'まとめて解く';
+
+  @override
+  String get bookmarkEmpty => '問題画面の旗で、あとで解きたい問題を保存できます';
+
+  @override
   String get examToday => '試験は今日';
 
   @override
@@ -202,7 +250,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get historyDeleteBody =>
-      '習熟度、章バッジ、ストリーク、間違えた問題がすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。';
+      '習熟度、章バッジ、ストリーク、間違えた問題、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。';
 
   @override
   String get historyDeleteCancel => 'キャンセル';

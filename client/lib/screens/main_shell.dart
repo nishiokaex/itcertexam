@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/progress_provider.dart';
+import '../providers/review_provider.dart';
 import '../theme/app_colors.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
@@ -37,6 +38,7 @@ class _MainShellState extends ConsumerState<MainShell>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       ref.invalidate(progressSnapshotProvider);
+      ref.invalidate(reviewModelProvider);
     }
   }
 

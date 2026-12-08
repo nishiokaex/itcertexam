@@ -15,6 +15,7 @@ Future<void> pumpApp(WidgetTester tester, Locale device) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        emptyContent(),
         currentExamProvider.overrideWith((ref) async => examWith([1])),
         progressSnapshotProvider.overrideWith((ref) async => progressWith({})),
       ],

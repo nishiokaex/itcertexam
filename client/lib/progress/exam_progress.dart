@@ -20,11 +20,12 @@ class StreakRecord {
   final Day? lastDay;
 }
 
-/// 1試験の保存データ。不変で、更新は [ProgressRules.recordPractice] が新しい値を返す。
+/// 1試験の保存データ。不変で、更新は [ProgressRules] の関数が新しい値を返す。
 class ExamProgress {
   const ExamProgress({
     this.sections = const {},
-    this.wrongQuestionIds = const {},
+    this.wrongStreaks = const {},
+    this.bookmarkedQuestionIds = const {},
     this.streak = const StreakRecord(),
   });
 
@@ -32,6 +33,23 @@ class ExamProgress {
 
   /// キーは節ID。無ければ未学習。
   final Map<String, SectionRecord> sections;
-  final Set<String> wrongQuestionIds;
+
+  /// 間違えたままの問題のID → 直近の連続正解の回数。キーの集合が一覧。
+  final Map<String, int> wrongStreaks;
+
+  /// ブックマークした問題のID。試験データに無いIDも残す。
+  final Set<String> bookmarkedQuestionIds;
   final StreakRecord streak;
+
+  ExamProgress copyWith({
+    Map<String, int>? wrongStreaks,
+    Set<String>? bookmarkedQuestionIds,
+  }) => ExamProgress(
+    sections: sections,
+    wrongStreaks: wrongStreaks ?? this.wrongStreaks,
+    bookmarkedQuestionIds: bookmarkedQuestionIds ?? this.bookmarkedQuestionIds,
+    streak: streak,
+  );
+
+  Set<String> get wrongQuestionIds => wrongStreaks.keys.toSet();
 }

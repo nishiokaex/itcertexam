@@ -34,9 +34,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get comingSoon => 'Coming soon';
-
-  @override
   String daysToExam(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -167,6 +164,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get practiceBackHome => 'Back to home';
 
   @override
+  String get practiceBackReview => 'Back to review';
+
+  @override
+  String get bookmarkAdd => 'Add bookmark';
+
+  @override
+  String get bookmarkRemove => 'Remove bookmark';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String reviewTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions to review',
+      one: '1 question to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewWrongTitle => 'Missed questions';
+
+  @override
+  String get reviewWrongHint =>
+      'Stay until you answer correctly twice in a row';
+
+  @override
+  String get reviewDueTitle => 'Sections due for review';
+
+  @override
+  String get reviewDueHint =>
+      'Clears when you reach the pass mark in that section';
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewNone => 'None';
+
+  @override
+  String get reviewSolve => 'Practice';
+
+  @override
+  String bookmarkHeading(int count) {
+    return 'Bookmarks ($count)';
+  }
+
+  @override
+  String get bookmarkSolveAll => 'Practice all';
+
+  @override
+  String get bookmarkEmpty => 'Tap the flag on a question to save it for later';
+
+  @override
   String get examToday => 'Exam today';
 
   @override
@@ -221,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyDeleteBody =>
-      'Mastery, chapter badges, streak and missed questions will all go back to their initial state. Your exam date and language settings stay. This can\'t be undone.';
+      'Mastery, chapter badges, streak, missed questions and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can\'t be undone.';
 
   @override
   String get historyDeleteCancel => 'Cancel';

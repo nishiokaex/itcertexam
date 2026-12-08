@@ -25,7 +25,7 @@ final _content = ExamContent(
 
 int _seed = 0;
 PracticeRequest _request(String sectionId) =>
-    (sectionId: sectionId, seed: _seed++);
+    (target: SectionTarget(sectionId), seed: _seed++);
 
 /// 先頭の [wrong] 問を間違えながら結果まで進める。[stopAfter] 問解いたら、
 /// 次の問題を出したまま止める（途中で閉じた状態）。
@@ -232,6 +232,108 @@ void main() {
     );
     addTearDown(other.dispose);
     expect((await other.read(progressProvider.future)).sections, isEmpty);
+  });
+
+  group('ブックマーク', () {
+    Future<void> toggle(ProviderContainer c, String id) async {
+      await c.read(progressProvider.notifier).toggleBookmark(id);
+    }
+
+    test('付け外しでき、再起動後も残る', () async {
+      final container = appContainer(_content);
+      await toggle(container, 'c0-s0#1');
+      await toggle(container, 'c0-s0#2');
+      await toggle(container, 'c0-s0#1');
+      expect(
+        (await container.read(progressProvider.future)).bookmarkedQuestionIds,
+        {'c0-s0#2'},
+      );
+
+      final restarted = appContainer(_content);
+      expect(
+        (await restarted.read(progressProvider.future)).bookmarkedQuestionIds,
+        {'c0-s0#2'},
+      );
+    });
+
+    test('同じ回に始めた付け外しが互いを上書きしない', () async {
+      final container = appContainer(_content);
+      final notifier = container.read(progressProvider.notifier);
+      await Future.wait([
+        notifier.toggleBookmark('c0-s0#1'),
+        notifier.toggleBookmark('c0-s0#2'),
+      ]);
+      expect(
+        (await container.read(progressProvider.future)).bookmarkedQuestionIds,
+        {'c0-s0#1', 'c0-s0#2'},
+      );
+      final restarted = appContainer(_content);
+      expect(
+        (await restarted.read(progressProvider.future)).bookmarkedQuestionIds,
+        {'c0-s0#1', 'c0-s0#2'},
+      );
+    });
+
+    test('試験IDごとに分かれる', () async {
+      await toggle(appContainer(_content), 'c0-s0#1');
+      final other = ProviderContainer(
+        overrides: [
+          examContentProvider.overrideWith(
+            (ref) async => ExamContent(
+              exam: examWith([1], id: 'other'),
+              questions: const [],
+            ),
+          ),
+        ],
+      );
+      addTearDown(other.dispose);
+      expect(
+        (await other.read(progressProvider.future)).bookmarkedQuestionIds,
+        isEmpty,
+      );
+    });
+
+    test('演習を記録してもブックマークは変わらない', () async {
+      final container = appContainer(_content);
+      await toggle(container, 'c0-s1#1');
+      await _solve(container, 'c0-s0', wrong: 2);
+      expect(
+        (await container.read(progressProvider.future)).bookmarkedQuestionIds,
+        {'c0-s1#1'},
+      );
+    });
+
+    test('保存に失敗しても状態は更新され、次の保存で書き直される', () async {
+      final disk = _FailingSave();
+      SharedPreferencesAsyncPlatform.instance = disk;
+      final container = appContainer(_content);
+      await toggle(container, 'c0-s0#1');
+      expect(
+        (await container.read(progressProvider.future)).bookmarkedQuestionIds,
+        {'c0-s0#1'},
+      );
+
+      disk.failing = false;
+      await toggle(container, 'c0-s0#2');
+      final restored = await appContainer(_content)
+          .read(progressProvider.future);
+      expect(restored.bookmarkedQuestionIds, {'c0-s0#1', 'c0-s0#2'});
+    });
+
+    test('学習履歴の削除でブックマークも消える', () async {
+      final container = appContainer(_content);
+      await toggle(container, 'c0-s0#1');
+      await container.read(progressProvider.notifier).clear();
+      expect(
+        (await container.read(progressProvider.future)).bookmarkedQuestionIds,
+        isEmpty,
+      );
+      final restarted = appContainer(_content);
+      expect(
+        (await restarted.read(progressProvider.future)).bookmarkedQuestionIds,
+        isEmpty,
+      );
+    });
   });
 
   group('学習履歴の削除', () {

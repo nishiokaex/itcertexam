@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../home/home_model.dart';
 import '../../l10n/app_localizations.dart';
+import '../../practice/practice_session.dart';
 import '../../screens/practice_screen.dart';
 import '../../theme/app_colors.dart';
 
@@ -18,7 +19,8 @@ class ContinueCard extends StatelessWidget {
       color: AppColors.primary,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
-        onTap: () => PracticeScreen.open(context, entry.section.id),
+        onTap: () =>
+            PracticeScreen.open(context, SectionTarget(entry.section.id)),
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(16),

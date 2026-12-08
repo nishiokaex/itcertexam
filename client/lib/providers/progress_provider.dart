@@ -36,17 +36,10 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
   }
 
   /// メモリ上の状態を先に更新し、そのあと保存する。保存に失敗しても進める。
-  Future<void> recordPractice({
-    required String sectionId,
-    required List<Answer> answers,
-  }) async {
-    final current = await future;
-    final next = ProgressRules.recordPractice(
-      current,
-      sectionId: sectionId,
-      answers: answers,
-      today: Day.fromDateTime(ref.read(clockProvider)()),
-    );
+  Future<void> _update(ExamProgress Function(ExamProgress) change) async {
+    await future;
+    // await のあとの最新の状態から作る。同じ回に始まった更新が互いを上書きしない。
+    final next = change(state.requireValue);
     state = AsyncData(next);
     try {
       await _store.save(await _examId, next);
@@ -55,7 +48,26 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
     }
   }
 
-  /// 学習履歴を消して未学習に戻す。設定（試験日、言語）は消さない。
+  Future<void> recordPractice({
+    required String sectionId,
+    required List<Answer> answers,
+  }) => _update(
+    (current) => ProgressRules.recordPractice(
+      current,
+      sectionId: sectionId,
+      answers: answers,
+      today: Day.fromDateTime(ref.read(clockProvider)()),
+    ),
+  );
+
+  /// 復習の演習の結果。連続正解の回数だけ更新する。
+  Future<void> recordReview(List<Answer> answers) =>
+      _update((current) => ProgressRules.recordReview(current, answers));
+
+  Future<void> toggleBookmark(String questionId) =>
+      _update((current) => ProgressRules.toggleBookmark(current, questionId));
+
+  /// 学習履歴とブックマークを消して未学習に戻す。設定（試験日、言語）は消さない。
   /// 記録と同じく、メモリ上の状態を先に更新し、保存の削除に失敗しても進める。
   Future<void> clear() async {
     await future;

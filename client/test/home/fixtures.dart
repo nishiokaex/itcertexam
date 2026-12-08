@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:itcertexam/app.dart';
 import 'package:itcertexam/data/content_repository.dart';
 import 'package:itcertexam/data/exam.dart';
+import 'package:itcertexam/data/exam_content.dart';
+import 'package:itcertexam/providers/content_provider.dart';
 import 'package:itcertexam/data/localized_text.dart';
 import 'package:itcertexam/home/progress_snapshot.dart';
 import 'package:itcertexam/progress/day.dart';
@@ -38,6 +40,12 @@ String seededProgress(Exam exam, Day today) {
     ),
   );
 }
+
+/// 問題の無い試験データ。復習タブが試験データを読むので、ホームだけを差し替えるテストは
+/// これも渡す（実データの読み込みは testWidgets の中で終わらない）。
+Override emptyContent([Exam? exam]) => examContentProvider.overrideWith(
+  (ref) async => ExamContent(exam: exam ?? examWith([1]), questions: const []),
+);
 
 /// 固定の現在時刻。
 final fixedNow = DateTime(2026, 12, 8, 12);

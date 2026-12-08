@@ -146,12 +146,6 @@ abstract class AppLocalizations {
   /// **'プロフィール'**
   String get navProfile;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In ja, this message translates to:
-  /// **'準備中'**
-  String get comingSoon;
-
   /// No description provided for @daysToExam.
   ///
   /// In ja, this message translates to:
@@ -338,6 +332,96 @@ abstract class AppLocalizations {
   /// **'ホームへ戻る'**
   String get practiceBackHome;
 
+  /// No description provided for @practiceBackReview.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習へ戻る'**
+  String get practiceBackReview;
+
+  /// No description provided for @bookmarkAdd.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブックマークする'**
+  String get bookmarkAdd;
+
+  /// No description provided for @bookmarkRemove.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブックマークを外す'**
+  String get bookmarkRemove;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewTotal.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習する問題 {count}問'**
+  String reviewTotal(int count);
+
+  /// No description provided for @reviewWrongTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'間違えた問題'**
+  String get reviewWrongTitle;
+
+  /// No description provided for @reviewWrongHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'連続2回正解するまで残ります'**
+  String get reviewWrongHint;
+
+  /// No description provided for @reviewDueTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習時期の節'**
+  String get reviewDueTitle;
+
+  /// No description provided for @reviewDueHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'その節の演習で基準を満たすと解消します'**
+  String get reviewDueHint;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In ja, this message translates to:
+  /// **'{count}問'**
+  String reviewCount(int count);
+
+  /// No description provided for @reviewNone.
+  ///
+  /// In ja, this message translates to:
+  /// **'なし'**
+  String get reviewNone;
+
+  /// No description provided for @reviewSolve.
+  ///
+  /// In ja, this message translates to:
+  /// **'解く'**
+  String get reviewSolve;
+
+  /// No description provided for @bookmarkHeading.
+  ///
+  /// In ja, this message translates to:
+  /// **'ブックマーク（{count}）'**
+  String bookmarkHeading(int count);
+
+  /// No description provided for @bookmarkSolveAll.
+  ///
+  /// In ja, this message translates to:
+  /// **'まとめて解く'**
+  String get bookmarkSolveAll;
+
+  /// No description provided for @bookmarkEmpty.
+  ///
+  /// In ja, this message translates to:
+  /// **'問題画面の旗で、あとで解きたい問題を保存できます'**
+  String get bookmarkEmpty;
+
   /// No description provided for @examToday.
   ///
   /// In ja, this message translates to:
@@ -437,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyDeleteBody.
   ///
   /// In ja, this message translates to:
-  /// **'習熟度、章バッジ、ストリーク、間違えた問題がすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。'**
+  /// **'習熟度、章バッジ、ストリーク、間違えた問題、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。'**
   String get historyDeleteBody;
 
   /// No description provided for @historyDeleteCancel.

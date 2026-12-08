@@ -91,19 +91,70 @@ final class Finished extends PracticeState {
   int get percent => (correctCount * 100 / answers.length).round();
 }
 
-/// 節 [sectionId] の単一選択問題をシャッフルして先頭 [limit] 問を取り、
-/// 各問の選択肢もシャッフルする。問題が0問なら null。
+/// 演習の対象。値として等しければ同じ演習の要求になる。
+sealed class PracticeTarget {
+  const PracticeTarget();
+}
+
+/// 節の単一選択問題。結果は習熟度などに記録する。
+final class SectionTarget extends PracticeTarget {
+  const SectionTarget(this.sectionId);
+
+  final String sectionId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is SectionTarget && other.sectionId == sectionId;
+
+  @override
+  int get hashCode => Object.hash(SectionTarget, sectionId);
+}
+
+/// 間違えたままの問題。
+final class WrongTarget extends PracticeTarget {
+  const WrongTarget();
+
+  @override
+  bool operator ==(Object other) => other is WrongTarget;
+
+  @override
+  int get hashCode => (WrongTarget).hashCode;
+}
+
+/// 復習時期の節の問題。
+final class DueTarget extends PracticeTarget {
+  const DueTarget();
+
+  @override
+  bool operator ==(Object other) => other is DueTarget;
+
+  @override
+  int get hashCode => (DueTarget).hashCode;
+}
+
+/// ブックマークした問題。[questionId] があればその1問だけ。
+final class BookmarkTarget extends PracticeTarget {
+  const BookmarkTarget([this.questionId]);
+
+  final String? questionId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is BookmarkTarget && other.questionId == questionId;
+
+  @override
+  int get hashCode => Object.hash(BookmarkTarget, questionId);
+}
+
+/// [questions] をシャッフルして先頭 [limit] 問を取り、各問の選択肢もシャッフルする。
+/// 問題が0問なら null。
 Asking? startPractice(
   List<Question> questions, {
-  required String sectionId,
   required int seed,
   int limit = practiceQuestionLimit,
 }) {
   final random = Random(seed);
-  final picked = [
-    for (final q in questions)
-      if (q.sectionId == sectionId && q.type == QuestionType.single) q,
-  ]..shuffle(random);
+  final picked = [...questions]..shuffle(random);
   if (picked.isEmpty) return null;
   return Asking(
     items: [

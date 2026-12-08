@@ -30,6 +30,7 @@ final _progress = ProgressSnapshot(
 );
 
 final _fakeData = [
+  emptyContent(_exam),
   currentExamProvider.overrideWith((ref) async => _exam),
   progressSnapshotProvider.overrideWith((ref) async => _progress),
 ];
@@ -182,6 +183,7 @@ void main() {
     await pumpHome(
       tester,
       overrides: [
+        emptyContent(_exam),
         currentExamProvider.overrideWith((ref) async => _exam),
         progressSnapshotProvider.overrideWith((ref) async => progressWith({})),
       ],
@@ -202,6 +204,7 @@ void main() {
         tester,
         lang: lang,
         overrides: [
+          emptyContent(_exam),
           currentExamProvider.overrideWith((ref) async => _exam),
           progressSnapshotProvider.overrideWith(
             (ref) async => ProgressSnapshot(
@@ -250,7 +253,7 @@ void main() {
 
     await tester.tap(find.text('復習'));
     await tester.pumpAndSettle();
-    expect(find.text('準備中'), findsOneWidget);
+    expect(find.text('復習する問題 0問'), findsOneWidget);
     expect(find.text('3. 章2'), findsNothing);
 
     await tester.tap(find.text('ホーム'));
@@ -282,6 +285,7 @@ void main() {
     await pumpHome(
       tester,
       overrides: [
+        emptyContent(_exam),
         currentExamProvider.overrideWith((ref) async {
           if (calls++ == 0) throw Exception('load failed');
           return _exam;
