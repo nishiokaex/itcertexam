@@ -4181,6 +4181,487 @@
         "en": "AWS IoT Core connects IoT devices to other devices and to AWS cloud services. Devices communicate over protocols such as MQTT and HTTPS, and rules can send the data to other services."
       },
       "references": ["https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"]
+    },
+    {
+      "id": "q0118",
+      "sectionId": "pricing-models",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は Amazon EC2 で動くアプリの一部を、今後 AWS Lambda と AWS Fargate に移す予定である。インスタンスファミリーやリージョンも変わる可能性がある。一定の使用量を1年間約束して割引を受けたい。最も適した購入オプションはどれか。",
+        "en": "A company plans to move part of an application running on Amazon EC2 to AWS Lambda and AWS Fargate. The instance family and Region might also change. The company wants a discount in exchange for committing to a steady amount of usage for one year. Which purchasing option fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "EC2 Instance Savings Plans", "en": "EC2 Instance Savings Plans" },
+          "explanation": { "ja": "選んだリージョンの特定のインスタンスファミリーを約束するもので、ファミリーやリージョンを変えると割引が適用されない。Fargate と Lambda にも適用されない。", "en": "They commit you to a specific instance family in a chosen Region, so changing the family or Region loses the discount. They do not apply to Fargate or Lambda." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "スポットインスタンス", "en": "Spot Instances" },
+          "explanation": { "ja": "使われていない EC2 の容量を割引で使うもので、中断されることがある。使用量の約束と引き換えの割引ではない。", "en": "They use spare EC2 capacity at a discount and can be interrupted. They are not a discount in exchange for a usage commitment." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "オンデマンドインスタンス", "en": "On-Demand Instances" },
+          "explanation": { "ja": "約束なしで使った分だけ支払うもので、約束による割引は受けられない。", "en": "You pay for what you use without a commitment, so there is no commitment discount." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Compute Savings Plans", "en": "Compute Savings Plans" },
+          "explanation": { "ja": "正解。インスタンスファミリー、サイズ、リージョンに関係なく EC2 の使用に適用され、Fargate と Lambda の使用にも適用される。", "en": "Correct. They apply to EC2 usage regardless of instance family, size, or Region, and they also apply to Fargate and Lambda usage." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Compute Savings Plans は最も柔軟な Savings Plans で、インスタンスファミリー、サイズ、リージョン、OS などを変えても割引が続く。EC2 に加えて Fargate と Lambda の使用にも適用される。",
+        "en": "Compute Savings Plans are the most flexible Savings Plans. The discount continues even if you change instance family, size, Region, or operating system. They apply to Fargate and Lambda usage as well as EC2."
+      },
+      "references": ["https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"]
+    },
+    {
+      "id": "q0119",
+      "sectionId": "pricing-models",
+      "type": "single",
+      "question": {
+        "ja": "AWS のデータ転送の料金について、通常は料金がかからないものはどれか。",
+        "en": "Regarding AWS data transfer pricing, which of the following is normally free of charge?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "インターネットから AWS へのデータ転送（受信）", "en": "Data transferred into AWS from the internet (inbound)" },
+          "explanation": { "ja": "正解。ほとんどの場合、AWS への受信データ転送には料金がかからない。", "en": "Correct. In most cases, there is no charge for inbound data transfer into AWS." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS からインターネットへのデータ転送（送信）", "en": "Data transferred out of AWS to the internet (outbound)" },
+          "explanation": { "ja": "送信データ転送は料金の主な要素の1つで、毎月の無料枠を超えると課金される。", "en": "Outbound data transfer is one of the main cost drivers and is charged beyond the monthly free allowance." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "あるリージョンから別のリージョンへのデータ転送", "en": "Data transferred from one Region to another Region" },
+          "explanation": { "ja": "リージョン間のデータ転送には料金がかかる。", "en": "Data transfer between Regions is charged." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS から、他社のクラウドサービスへのデータ転送（送信）", "en": "Data transferred out of AWS to another company’s cloud service" },
+          "explanation": { "ja": "他社のクラウドサービスへの送信は、AWS から出ていくデータ転送（送信）なので、料金がかかる。", "en": "Sending data to another company’s cloud service is outbound data transfer out of AWS, so it is charged." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS の料金の主な要素は、コンピューティング、ストレージ、送信データ転送の3つである。ほとんどの場合、受信データ転送と、同じリージョン内の AWS サービス間のデータ転送には料金がかからない。",
+        "en": "The three main cost drivers on AWS are compute, storage, and outbound data transfer. In most cases, inbound data transfer and data transfer between AWS services in the same Region are free."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html"]
+    },
+    {
+      "id": "q0120",
+      "sectionId": "pricing-models",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、来週から始まる大型キャンペーンの期間中、特定のアベイラビリティーゾーンで必要な数の EC2 インスタンスを確実に起動できるようにしたい。長期の契約はしたくない。最も適したものはどれか。",
+        "en": "A company wants to be sure it can launch the EC2 instances it needs in a specific Availability Zone during a large campaign starting next week. It does not want a long-term contract. Which option fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "スポットインスタンス", "en": "Spot Instances" },
+          "explanation": { "ja": "使われていない容量を使うもので、中断されることがあり、容量は保証されない。", "en": "They use spare capacity, can be interrupted, and do not guarantee capacity." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "オンデマンドキャパシティ予約", "en": "On-Demand Capacity Reservations" },
+          "explanation": { "ja": "正解。特定のアベイラビリティーゾーンで任意の期間、容量を予約できる。すぐに使う予約には期間の約束がなく、いつでも取り消せる。", "en": "Correct. They reserve capacity in a specific Availability Zone for any duration. A reservation for immediate use has no term commitment and can be canceled at any time." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "3年契約の Compute Savings Plans", "en": "Compute Savings Plans with a 3-year term" },
+          "explanation": { "ja": "長期の使用量の約束で割引を受けるもので、容量の予約はしない。", "en": "They give a discount for a long-term usage commitment and do not reserve capacity." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "費用や使用量の予算を設定して通知を受けるサービスで、容量は予約しない。", "en": "It sets cost and usage budgets and sends alerts. It does not reserve capacity." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "オンデマンドキャパシティ予約は、特定のアベイラビリティーゾーンで EC2 の容量を確保する。割引のための仕組みではなく、必要なときに確実に起動するための仕組みである。",
+        "en": "On-Demand Capacity Reservations secure EC2 capacity in a specific Availability Zone. They are meant to make sure you can launch instances when needed, not to provide a discount."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"]
+    },
+    {
+      "id": "q0121",
+      "sectionId": "pricing-models",
+      "type": "single",
+      "question": {
+        "ja": "法令により10年間保存する必要があるが、ほとんど読み出さないデータがある。読み出すときは数十時間待ってもよい。Amazon S3 で保存の費用を最も安くできるストレージクラスはどれか。",
+        "en": "Some data must be kept for 10 years by law but is almost never read. When it is needed, waiting tens of hours is acceptable. Which Amazon S3 storage class gives the lowest storage cost?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "S3 Standard", "en": "S3 Standard" },
+          "explanation": { "ja": "頻繁にアクセスするデータ向けで、保存の料金はアーカイブ用のクラスより高い。", "en": "It is for frequently accessed data, and its storage price is higher than the archive classes." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "S3 Glacier Instant Retrieval", "en": "S3 Glacier Instant Retrieval" },
+          "explanation": { "ja": "ミリ秒で取り出せる長期保存用のクラスで、即時の取り出しが不要なら Deep Archive のほうが安い。", "en": "It is for long-term data that needs millisecond retrieval. If instant retrieval is not needed, Deep Archive costs less." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "S3 Glacier Deep Archive", "en": "S3 Glacier Deep Archive" },
+          "explanation": { "ja": "正解。AWS で最も安いストレージで、ほとんどアクセスしない長期保存のデータに向く。取り出しには通常12〜48時間かかる。", "en": "Correct. It is the lowest-cost storage in AWS and suits long-term data that is rarely accessed. Retrieval typically takes 12 to 48 hours." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "S3 Standard-IA", "en": "S3 Standard-IA" },
+          "explanation": { "ja": "アクセス頻度は低いがすぐに取り出したいデータ向けで、アーカイブ用のクラスより高い。", "en": "It is for infrequently accessed data that still needs fast access, and it costs more than the archive classes." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "S3 のストレージクラスは、アクセス頻度と取り出しにかかる時間によって保存の料金が変わる。ほとんど読み出さず、取り出しを待てるデータには、最も安い S3 Glacier Deep Archive が向く。",
+        "en": "S3 storage classes differ in storage price depending on access frequency and retrieval time. For data that is rarely read and can wait for retrieval, S3 Glacier Deep Archive, the cheapest class, is the best fit."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"]
+    },
+    {
+      "id": "q0122",
+      "sectionId": "billing-cost-management",
+      "type": "single",
+      "question": {
+        "ja": "EC2 インスタンスに「Project」というユーザー定義のタグを付けたが、AWS Cost Explorer でプロジェクトごとに費用を分けて表示できない。まず何をする必要があるか。",
+        "en": "You added a user-defined tag named \"Project\" to your EC2 instances, but you cannot break down costs by project in AWS Cost Explorer. What must you do first?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "プロジェクトごとに別の AWS リージョンを使う", "en": "Use a separate AWS Region for each project" },
+          "explanation": { "ja": "リージョンを分けてもタグによる費用の分類はできない。タグの有効化が必要である。", "en": "Splitting Regions does not enable cost grouping by tag. The tag must be activated." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Support にケースを作り、タグの集計を依頼する", "en": "Open an AWS Support case and ask AWS to total the tags" },
+          "explanation": { "ja": "タグの有効化は利用者自身がコンソールで行う。サポートに依頼する作業ではない。", "en": "You activate tags yourself in the console. It is not a task you ask AWS Support to do." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Pricing Calculator で見積もりを作り直す", "en": "Recreate the estimate in AWS Pricing Calculator" },
+          "explanation": { "ja": "使う前の費用を見積もるツールで、実際の費用をタグで分類する機能ではない。", "en": "It estimates costs before you use services. It does not group actual costs by tag." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "請求とコスト管理のコンソールで、そのタグをコスト配分タグとして有効にする", "en": "Activate the tag as a cost allocation tag in the Billing and Cost Management console" },
+          "explanation": { "ja": "正解。ユーザー定義のタグも AWS が生成するタグも、有効にしないと Cost Explorer やコスト配分レポートに表示されない。", "en": "Correct. Both user-defined and AWS-generated tags must be activated before they appear in Cost Explorer or on cost allocation reports." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "コスト配分タグを使うと、プロジェクトや部門ごとに費用を分けて追跡できる。タグは付けるだけでは足りず、コスト配分タグとして有効にした後に Cost Explorer やレポートで使えるようになる。",
+        "en": "Cost allocation tags let you track costs by project or department. Adding a tag is not enough. You must activate it as a cost allocation tag before you can use it in Cost Explorer and reports."
+      },
+      "references": ["https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"]
+    },
+    {
+      "id": "q0123",
+      "sectionId": "billing-cost-management",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は複数の AWS アカウントを AWS Organizations でまとめ、一括請求を使っている。一括請求の利点として正しいものはどれか。",
+        "en": "A company groups several AWS accounts with AWS Organizations and uses consolidated billing. Which statement correctly describes a benefit of consolidated billing?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "全アカウントの使用量を合算でき、ボリューム割引やリザーブドインスタンスの割引、Savings Plans を共有できる", "en": "Usage across all accounts is combined, so volume discounts, Reserved Instance discounts, and Savings Plans can be shared" },
+          "explanation": { "ja": "正解。使用量を合算することで、個別のアカウントより料金が安くなることがある。", "en": "Correct. Combining usage can make charges lower than with individual standalone accounts." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "一括請求を使うには、追加の月額料金がかかる", "en": "Consolidated billing requires an extra monthly fee" },
+          "explanation": { "ja": "一括請求は追加料金なしで使える。", "en": "Consolidated billing is offered at no additional cost." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "メンバーアカウントごとに別々の請求書が届き、それぞれが支払う", "en": "Each member account receives and pays its own separate bill" },
+          "explanation": { "ja": "管理アカウントがメンバーアカウントの料金をまとめて支払う。", "en": "The management account pays the charges of all member accounts." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "各アカウントの AWS の利用料が一律に半額になる", "en": "AWS charges for every account are cut in half" },
+          "explanation": { "ja": "一律の割引はない。割引は合算した使用量に応じて適用される。", "en": "There is no flat discount. Discounts depend on the combined usage." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "一括請求では、管理アカウントが組織全体の料金を1つの請求書で支払う。使用量を合算するので、ボリューム割引やリザーブドインスタンスの割引、Savings Plans を組織内で共有できる。",
+        "en": "With consolidated billing, the management account pays for the whole organization on one bill. Because usage is combined, volume discounts, Reserved Instance discounts, and Savings Plans can be shared within the organization."
+      },
+      "references": ["https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"]
+    },
+    {
+      "id": "q0124",
+      "sectionId": "billing-cost-management",
+      "type": "single",
+      "question": {
+        "ja": "過去数か月の AWS の費用がどのサービスで増えたかをグラフで分析し、今後の費用の予測も見たい。最も適したサービスはどれか。",
+        "en": "You want to analyze in charts which services drove your AWS costs up over the past several months, and also see a forecast of future costs. Which service fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "使う前の費用を見積もるツールで、実際の費用の推移は分析しない。", "en": "It estimates costs before you use services and does not analyze actual cost trends." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "正解。過去最大13か月の費用と使用量を表示し、今後18か月の費用を予測できる。", "en": "Correct. It shows costs and usage for up to the last 13 months and forecasts spending for the next 18 months." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "ベストプラクティスに照らして環境を点検し改善を勧めるもので、費用の推移をグラフで分析するサービスではない。", "en": "It checks your environment against best practices and recommends improvements. It is not for charting cost trends." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Health Dashboard", "en": "AWS Health Dashboard" },
+          "explanation": { "ja": "AWS のサービスやアカウントに影響するイベントを表示するもので、費用は扱わない。", "en": "It shows events that affect AWS services and your account. It does not deal with costs." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Cost Explorer は、費用と使用量をグラフで表示し、サービスや期間で絞り込んで傾向を分析できる。今後の費用の予測も表示する。",
+        "en": "AWS Cost Explorer charts your costs and usage, lets you filter by service and time period to analyze trends, and shows a forecast of future spending."
+      },
+      "references": ["https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"]
+    },
+    {
+      "id": "q0125",
+      "sectionId": "billing-cost-management",
+      "type": "single",
+      "question": {
+        "ja": "ある会社はオンプレミスのシステムを AWS に移すか検討している。まだ AWS で何も作っていない段階で、移した後の月額費用を見積もりたい。使うものはどれか。",
+        "en": "A company is considering moving an on-premises system to AWS. It has not built anything on AWS yet and wants to estimate the monthly cost after the move. What should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "すでに発生した費用と使用量を分析するもので、まだ使っていない構成の見積もりには向かない。", "en": "It analyzes costs and usage that have already occurred, so it does not suit estimating something not yet built." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "予算を設定して実績や予測が超えそうなときに通知するもので、新しい構成の見積もりは作らない。", "en": "It sets budgets and alerts you when actual or forecasted amounts may exceed them. It does not create estimates for a new design." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "正解。無料のウェブのツールで、作る前に構成をモデル化して費用を見積もれる。", "en": "Correct. It is a free web-based tool that lets you model a solution and estimate its cost before building it." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Cost and Usage Report", "en": "AWS Cost and Usage Report" },
+          "explanation": { "ja": "実際の費用と使用量の詳しいデータを出力するもので、使う前の見積もりには使えない。", "en": "It delivers detailed data about actual costs and usage, so it cannot estimate costs in advance." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS Pricing Calculator を使うと、サービスと構成を選んで、初期費用、月額、年額の見積もりを作れる。AWS を使い始める前の費用の計画に向いている。",
+        "en": "With AWS Pricing Calculator, you choose services and configurations and get an estimate of upfront, monthly, and annual costs. It suits planning costs before you start using AWS."
+      },
+      "references": ["https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"]
+    },
+    {
+      "id": "q0126",
+      "sectionId": "billing-cost-management",
+      "type": "single",
+      "question": {
+        "ja": "経理部門が、AWS の費用と使用量の最も詳しいデータを、時間単位やタグ単位で分けた形で自社の Amazon S3 バケットに定期的に受け取り、独自に分析したい。最も適したものはどれか。",
+        "en": "The finance team wants to regularly receive the most detailed AWS cost and usage data, broken down by hour or by tag, in its own Amazon S3 bucket for its own analysis. Which option fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "予算のしきい値で通知するもので、詳しい明細のデータを S3 に出力するサービスではない。", "en": "It alerts you at budget thresholds. It does not deliver detailed line-item data to S3." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "使う前の費用を見積もるツールで、実際の使用量のデータは出力しない。", "en": "It estimates costs before you use services and does not export actual usage data." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "ベストプラクティスに沿った改善を勧めるもので、請求の明細データは出力しない。", "en": "It recommends improvements based on best practices and does not export billing line-item data." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Cost and Usage Report（CUR）", "en": "AWS Cost and Usage Report (CUR)" },
+          "explanation": { "ja": "正解。最も包括的な費用と使用量のデータを含み、自社の S3 バケットに定期的に出力できる。", "en": "Correct. It contains the most comprehensive cost and usage data and is delivered regularly to an S3 bucket you own." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS Cost and Usage Report は、費用を時間、日、月ごと、製品やリソースごと、利用者が定義したタグごとに分けて、自社の S3 バケットに出力する。現在は AWS Data Exports から作成できる。",
+        "en": "AWS Cost and Usage Report breaks down costs by hour, day, or month, by product or resource, and by tags you define, and delivers the data to your S3 bucket. You can now create it through AWS Data Exports."
+      },
+      "references": ["https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"]
+    },
+    {
+      "id": "q0127",
+      "sectionId": "support-resources",
+      "type": "single",
+      "question": {
+        "ja": "有料のサポートプランに入っていない（ベーシックサポートだけの）AWS の利用者が使えるものはどれか。",
+        "en": "An AWS customer has only Basic Support and no paid support plan. Which of the following can the customer use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "アカウントと請求に関する質問への個別の回答", "en": "One-on-one responses to account and billing questions" },
+          "explanation": { "ja": "正解。ベーシックサポートはすべての利用者に含まれ、アカウントと請求の質問に24時間365日対応する。", "en": "Correct. Basic Support is included for all customers and covers account and billing questions 24x7." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "技術的な問題についての、クラウドサポートエンジニアへの24時間365日の電話による問い合わせ", "en": "24x7 phone access to Cloud Support Engineers for technical issues" },
+          "explanation": { "ja": "AWS Business Support+ 以上のプランで使える。", "en": "This is available with AWS Business Support+ and higher plans." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "専任のテクニカルアカウントマネージャー（TAM）", "en": "A designated Technical Account Manager (TAM)" },
+          "explanation": { "ja": "AWS Enterprise Support 以上のプランで提供される。", "en": "This is provided with AWS Enterprise Support and higher plans." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "500を超える AWS Trusted Advisor のチェック", "en": "More than 500 AWS Trusted Advisor checks" },
+          "explanation": { "ja": "AWS Business Support+ 以上のプランで使える。", "en": "This is available with AWS Business Support+ and higher plans." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "ベーシックサポートでは、アカウントと請求の質問への回答、サポートフォーラム、サービスのヘルスチェック、ドキュメントなどを使える。技術的な問い合わせや TAM などは有料のプランで提供される。",
+        "en": "Basic Support includes responses to account and billing questions, support forums, service health checks, and documentation. Technical support cases and features such as a TAM come with paid plans."
+      },
+      "references": ["https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"]
+    },
+    {
+      "id": "q0128",
+      "sectionId": "support-resources",
+      "type": "single",
+      "question": {
+        "ja": "自分の AWS アカウントのリソースに影響する、予定されたメンテナンスや障害などのイベントを確認したい。使うものはどれか。",
+        "en": "You want to see events, such as scheduled maintenance and outages, that affect resources in your own AWS account. What should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "アカウント内の API 呼び出しなどの操作を記録するサービスで、AWS 側のイベントを知らせるものではない。", "en": "It records actions such as API calls in your account. It does not tell you about AWS-side events." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Health Dashboard", "en": "AWS Health Dashboard" },
+          "explanation": { "ja": "正解。サインインすると、自分のアカウントに固有の進行中、最近、予定されたイベントを確認できる。", "en": "Correct. After you sign in, it shows open, recent, and scheduled events that are specific to your account." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "費用と使用量を分析するサービスで、メンテナンスや障害のイベントは扱わない。", "en": "It analyzes costs and usage and does not cover maintenance or outage events." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Marketplace", "en": "AWS Marketplace" },
+          "explanation": { "ja": "他社のソフトウェアなどを探して購入するカタログで、イベントの情報は提供しない。", "en": "It is a catalog for finding and buying third-party software and does not provide event information." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Health Dashboard は、AWS のサービスとアカウントに影響するイベントを表示する。公開のサービスの状態に加えて、サインインすれば自分のアカウントに固有のイベントを見られる。AWS Health API でプログラムから取得することもできる。",
+        "en": "AWS Health Dashboard shows events that affect AWS services and your account. Beyond public service status, signing in shows events specific to your account. You can also get them programmatically with the AWS Health API."
+      },
+      "references": ["https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html"]
+    },
+    {
+      "id": "q0129",
+      "sectionId": "support-resources",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、独立系ソフトウェアベンダー（ISV）のセキュリティ製品を探して購入し、AWS 上に導入したい。支払いも AWS の請求にまとめたい。使うものはどれか。",
+        "en": "A company wants to find and buy a security product from an independent software vendor (ISV), deploy it on AWS, and have the charges included in its AWS bill. What should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS re:Post", "en": "AWS re:Post" },
+          "explanation": { "ja": "AWS についての質問と回答のコミュニティで、ソフトウェアの購入には使わない。", "en": "It is a community for questions and answers about AWS and is not used to buy software." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "AWS のサービスの費用を見積もるツールで、ソフトウェアの購入はできない。", "en": "It estimates the cost of AWS services and cannot be used to buy software." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Marketplace", "en": "AWS Marketplace" },
+          "explanation": { "ja": "正解。他社のソフトウェア、データ、サービスを探して購入、導入、管理できるカタログで、料金は AWS の請求に表示される。", "en": "Correct. It is a catalog for finding, buying, deploying, and managing third-party software, data, and services, and the charges appear on your AWS bill." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Health Dashboard", "en": "AWS Health Dashboard" },
+          "explanation": { "ja": "AWS のサービスとアカウントに影響するイベントを表示するもので、ソフトウェアは扱わない。", "en": "It shows events that affect AWS services and your account and does not offer software." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS Marketplace には、ISV などの販売者がセキュリティ、ネットワーク、データベースなどの多くのソフトウェアを出品している。購入した製品の料金は AWS の請求にまとめられる。",
+        "en": "In AWS Marketplace, sellers such as ISVs list many software products in categories such as security, networking, and databases. Charges for purchased products are included in your AWS bill."
+      },
+      "references": ["https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html"]
+    },
+    {
+      "id": "q0130",
+      "sectionId": "support-resources",
+      "type": "single",
+      "question": {
+        "ja": "移行を担当するチームが、AWS の専門家がまとめた、移行やモダナイゼーションの計画のガイドと、実装の手順やコードを含むパターンを参照したい。最も適したリソースはどれか。",
+        "en": "A migration team wants guides for planning migration and modernization, and patterns with implementation steps and code, written by AWS experts. Which resource fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "AWS のコンプライアンスレポートや契約をダウンロードするサービスで、移行のガイドではない。", "en": "It is for downloading AWS compliance reports and agreements, not migration guides." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Health Dashboard", "en": "AWS Health Dashboard" },
+          "explanation": { "ja": "AWS のサービスとアカウントに影響するイベントを表示するもので、移行の手順は提供しない。", "en": "It shows events that affect AWS services and your account and does not provide migration steps." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "費用や使用量の予算を設定して通知を受けるサービスで、技術的なガイドは提供しない。", "en": "It sets cost and usage budgets and sends alerts. It does not provide technical guidance." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Prescriptive Guidance", "en": "AWS Prescriptive Guidance" },
+          "explanation": { "ja": "正解。AWS の技術の専門家による、ベストプラクティスに沿ったガイドと、実装の手順、アーキテクチャ、コードを含むパターンを提供する。", "en": "Correct. It provides guides on best practices and patterns with steps, architectures, and code, from AWS technology experts." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS Prescriptive Guidance は、クラウドの導入とモダナイゼーションを進めるための、AWS の専門家によるリソースである。計画と実装のガイドと、よくある移行や最適化の場面を実装するパターンがある。",
+        "en": "AWS Prescriptive Guidance offers resources from AWS experts to speed up cloud adoption and modernization. It includes planning and implementation guides and patterns for common migration and optimization scenarios."
+      },
+      "references": ["https://aws.amazon.com/prescriptive-guidance/"]
     }
   ]
 }
