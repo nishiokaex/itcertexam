@@ -8,7 +8,7 @@ void main() {
     expect(await ContentRepository().loadExamIds(), contains('aws-clf-c02'));
   });
 
-  test('CLF-C02 は4章・19節・12問で、各章3問', () async {
+  test('CLF-C02 は4章・19節で、章ごとの問題数が決まっている', () async {
     final content = await ContentRepository().loadExam('aws-clf-c02');
     final chapters = content.exam.chapters;
     expect(chapters.map((c) => c.id), [
@@ -18,14 +18,15 @@ void main() {
       'billing',
     ]);
     expect(chapters.map((c) => c.sections.length), [4, 4, 8, 3]);
-    expect(content.questions, hasLength(12));
 
-    for (final chapter in chapters) {
+    // 問題を書き足した章から、目標の問題数に更新する（未着手の章はサンプルの3問）。
+    final expectedCounts = [29, 3, 3, 3];
+    for (final (i, chapter) in chapters.indexed) {
       final sectionIds = {for (final s in chapter.sections) s.id};
       final count = content.questions
           .where((q) => sectionIds.contains(q.sectionId))
           .length;
-      expect(count, 3, reason: chapter.id);
+      expect(count, expectedCounts[i], reason: chapter.id);
     }
   });
 

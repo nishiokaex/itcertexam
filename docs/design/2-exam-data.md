@@ -118,7 +118,7 @@ client/assets/content/
 | `localized_text_test.dart` | 指定言語で返す。無ければフォールバック言語の順に返す。どれも無ければ `StateError` |
 | `models_test.dart` | 各 `fromJson` の正常系。`schemaVersion` 違い、必須キー欠落（入れ子を含む）、型違い、未知の `type` で、キー名入りの `FormatException` |
 | `content_repository_test.dart` | 偽の `AssetBundle` で、複数の問題ファイルの結合、フォルダ名と `id` の不一致、オブジェクトでない JSON |
-| `sample_content_test.dart` | 実アセットで、CLF-C02 が4章・19節・12問、各章3問。第2章の節の順番 |
+| `sample_content_test.dart` | 実アセットで、CLF-C02 が4章・19節、章ごとの問題数（問題作成が済んだ章は目標数、他はサンプルの3問）。第2章の節の順番 |
 | `content_validation_test.dart` | exams.json の全試験を実アセットから読み、data-design.md 6章の各項目を1項目ずつ検証する。加えて、配点の合計100、exams.json の `id` とフォルダ名と exam.json の `id` の一致、CLF-C02 の選択肢4件 |
 | `exam_validator_test.dart` | 正しいデータから1か所だけ壊し、各検証がそれを見つける。検証が何でも通してしまう状態を防ぐ |
 

@@ -171,7 +171,7 @@ void main() {
       }
     });
 
-    testWidgets('実データの1問の節を最後まで解ける', (tester) async {
+    testWidgets('実データのおすすめの節を最後まで解ける', (tester) async {
       final questions = _realContent.questions;
       await pumpHome(
         tester,
@@ -179,13 +179,18 @@ void main() {
       );
       await tester.tap(find.byType(ContinueCard));
       await tester.pumpAndSettle();
-      expect(find.text('1 / 1'), findsOneWidget);
-      await _answer(tester, correct: true, questions: questions);
-      expect(find.text('正解'), findsOneWidget);
-      expect(find.text('結果を見る'), findsOneWidget);
-      await _next(tester);
+      final counter = find.textContaining(RegExp(r'^1 / \d+$'));
+      expect(counter, findsOneWidget);
+      final total = int.parse(
+        (tester.widget<Text>(counter).data!).split(' / ').last,
+      );
+      for (var n = 1; n <= total; n++) {
+        await _answer(tester, correct: true, questions: questions);
+        expect(find.text('正解'), findsOneWidget);
+        await _next(tester);
+      }
       expect(find.text('100%'), findsOneWidget);
-      expect(find.text('1問中1問正解'), findsOneWidget);
+      expect(find.text('$total問中$total問正解'), findsOneWidget);
     });
   });
 

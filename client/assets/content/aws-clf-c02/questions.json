@@ -107,8 +107,8 @@
       ],
       "answerIds": ["a"],
       "explanation": {
-        "ja": "AWS はクラウドの利点の1つに「固定費を変動費に置き換える」を挙げている。使う前に設備へ投資するのではなく、使った分だけ支払う。",
-        "en": "AWS lists \"trade fixed expense for variable expense\" as an advantage of the cloud. Instead of investing in facilities before using them, you pay only for what you use."
+        "ja": "AWS はクラウドの利点の1つに「固定費を変動費に置き換える」を挙げている。データセンターやサーバーへの先行投資をせず、使った分だけ支払う従量課金になる。",
+        "en": "AWS lists \"trade fixed expense for variable expense\" as an advantage of the cloud. Instead of making up-front investments in data centers and servers, you use pay-as-you-go pricing and pay only for what you use."
       },
       "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
     },
@@ -147,10 +147,7 @@
         "ja": "AWS は、ルートユーザーを日常の作業に使わず、認証情報を守るよう強く推奨している。MFA の設定もその1つである。",
         "en": "AWS strongly recommends that you not use the root user for everyday tasks and that you safeguard its credentials, including with MFA."
       },
-      "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
-      ]
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html", "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"]
     },
     {
       "id": "q0005",
@@ -447,6 +444,968 @@
         "en": "Trusted Advisor inspects your AWS environment with checks grouped by category and recommends improvements based on best practices. The checks available depend on your support plan."
       },
       "references": ["https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"]
+    },
+    {
+      "id": "q0014",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "AWS の利用者が増えるほど、AWS 自身の調達や運用の効率が上がり、利用者に提供する従量課金の単価が下がることがある。これはクラウドのどの利点か。",
+        "en": "As more customers use AWS, AWS becomes more efficient in its purchasing and operations, and can lower the pay-as-you-go prices it offers. Which advantage of the cloud is this?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "キャパシティの推測が不要になること", "en": "Stopping guessing capacity" },
+          "explanation": { "ja": "必要な容量を事前に見積もらなくてよい利点であり、単価が下がる理由ではない。", "en": "This is about not having to estimate needed capacity in advance, not about why unit prices fall." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "データセンターの運用に費用をかけなくてよいこと", "en": "Stopping spending money on running and maintaining data centers" },
+          "explanation": { "ja": "自社でデータセンターを運用しなくてよい利点であり、AWS の価格が下がる仕組みを指すものではない。", "en": "This is about not operating your own data centers, not about the mechanism that lowers AWS prices." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "利用者が AWS のハードウェアを所有できること", "en": "Customers owning AWS hardware" },
+          "explanation": { "ja": "ハードウェアは AWS が所有・管理する。利用者が所有することはクラウドの利点ではない。", "en": "AWS owns and manages the hardware. Customer ownership of it is not a cloud advantage." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "規模の経済", "en": "Massive economies of scale" },
+          "explanation": { "ja": "正解。多数の利用者を集約することで、AWS は単価の低い従量課金を提供できる。", "en": "Correct. By aggregating usage from many customers, AWS can offer lower pay-as-you-go prices." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "数十万の利用者の利用量をまとめることで、AWS は高い規模の経済を得て、従量課金の単価を下げられる。",
+        "en": "By aggregating usage from a very large number of customers, AWS achieves higher economies of scale and can lower its pay-as-you-go prices."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0015",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "ゲーム会社が、新しい国の利用者向けに遅延を減らしたい。AWS クラウドの利点を使って、短時間で現地に近い場所へ展開するには、どの考え方が適切か。",
+        "en": "A game company wants to reduce latency for users in a new country. Which approach uses an AWS Cloud advantage to deploy close to those users within minutes?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "現地にデータセンターを建設する", "en": "Build a data center in that country" },
+          "explanation": { "ja": "建設には長い時間と大きな先行投資が必要であり、クラウドの利点と逆である。", "en": "Building takes a long time and a large upfront investment, which is the opposite of the cloud advantage." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "既存のサーバーの台数を物理的に増やす", "en": "Physically add more servers to the existing data center" },
+          "explanation": { "ja": "拠点が変わらないので遅延は減らず、調達にも時間がかかる。", "en": "The location stays the same, so latency does not improve, and procurement takes time." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "複数のリージョンにアプリケーションを数分で展開する", "en": "Deploy the application to multiple Regions within minutes" },
+          "explanation": { "ja": "正解。世界中のリージョンを使って、利用者に近い場所に短時間で展開できる。", "en": "Correct. You can use Regions around the world to deploy close to users in a short time." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "現地の通信事業者と長期契約を結んで回線を借りる", "en": "Sign a long-term contract with a local carrier for lines" },
+          "explanation": { "ja": "回線を借りても、アプリケーションが利用者の近くで動くようにはならない。契約にも時間がかかる。", "en": "Leasing lines does not put the application near users, and the contract takes time." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS は「数分で世界展開」を利点に挙げている。複数のリージョンへ展開すれば、世界中の利用者に低い遅延で提供できる。",
+        "en": "AWS lists \"go global in minutes\" as an advantage. Deploying to multiple Regions lets you serve users around the world with lower latency."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0016",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "開発チームが新しい機能を試すため、テスト環境が必要になった。従来は機器の調達に数週間かかっていた。クラウドで速度と俊敏性が上がるとは、具体的にどういうことか。",
+        "en": "A development team needs a test environment to try a new feature. Procuring equipment used to take weeks. What does increased speed and agility in the cloud mean in practice?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "必要なリソースを数分で用意でき、試行の費用と時間が小さくなる", "en": "Resources can be provisioned in minutes, which lowers the cost and time of experimenting" },
+          "explanation": { "ja": "正解。リソースを素早く用意できるため、新しいアイデアを低い費用で試せる。", "en": "Correct. Resources are available quickly, so new ideas can be tried at low cost." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "すべてのアプリケーションが自動的に高速化される", "en": "Every application automatically becomes faster" },
+          "explanation": { "ja": "リソースを素早く用意できる利点であり、アプリケーションが自動的に高速になるわけではない。", "en": "The advantage is quick provisioning. Applications do not become faster automatically." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "開発者がコードを書く必要がなくなる", "en": "Developers no longer need to write code" },
+          "explanation": { "ja": "クラウドを使ってもコードは必要である。", "en": "You still need to write code when using the cloud." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "新しいリソースの利用には、事前の長期契約が必須になる", "en": "New resources require a long-term contract in advance" },
+          "explanation": { "ja": "AWS は従量課金が基本で、長期契約は必須ではない。", "en": "AWS is mainly pay-as-you-go, and a long-term contract is not required." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS では、新しいリソースを数クリックで数分のうちに用意できる。試行のコストが下がるので、組織の俊敏性が上がる。",
+        "en": "On AWS, you can provision new resources in minutes with a few clicks. Lower cost of experimentation increases organizational agility."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0017",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、サーバー室の電源、冷却、物理的な保守に人手をかけており、本来の事業に集中できていない。クラウドへ移行すると得られる利点はどれか。",
+        "en": "A company spends staff effort on power, cooling, and physical maintenance in its server room and cannot focus on its core business. Which benefit does moving to the cloud provide?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "設備の電源と冷却を、利用者が AWS のデータセンターで管理できる", "en": "Customers manage power and cooling in AWS data centers" },
+          "explanation": { "ja": "データセンターの物理的な管理は AWS の責任であり、利用者が行うものではない。", "en": "Physical management of data centers is AWS's responsibility, not the customer's." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "データセンターの運用と保守に費用や人手をかけず、事業に集中できる", "en": "The company can stop spending on running and maintaining data centers and focus on its business" },
+          "explanation": { "ja": "正解。物理的な設備の運用は AWS が担うので、利用者は自社の事業に集中できる。", "en": "Correct. AWS operates the physical facilities, so customers can focus on their own business." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "物理的な保守が不要になる代わりに、すべての運用を AWS に任せる", "en": "All operations are handed over to AWS in exchange for no physical maintenance" },
+          "explanation": { "ja": "クラウドでも、利用者はデータの管理やアクセス権の設定などの運用責任を持つ。", "en": "Even in the cloud, customers remain responsible for operations such as data and access management." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "サーバー室の面積が大きいほど、課金が安くなる", "en": "Billing becomes cheaper the larger the server room is" },
+          "explanation": { "ja": "AWS の料金は、利用者のサーバー室の面積とは関係がない。", "en": "AWS pricing has nothing to do with the size of the customer's server room." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS は「データセンターの運用と保守にお金をかけなくてよい」を利点に挙げている。利用者は IT のインフラではなく、顧客に価値を届ける事業に集中できる。",
+        "en": "AWS lists \"stop spending money running and maintaining data centers\" as an advantage. Customers can focus on their own projects that serve customers rather than on IT infrastructure."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0018",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "ECサイトが、日中は多くのアクセスを受けるが、深夜はほとんどアクセスがない。需要の増減に合わせて、リソースを自動で増やしたり減らしたりして、使わない分の費用を抑えるクラウドの特性を何と呼ぶか。",
+        "en": "An e-commerce site gets heavy traffic during the day and almost none at night. What is the cloud characteristic of automatically adding and removing resources to match demand, so that you avoid paying for unused capacity?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "伸縮性（エラスティシティ）", "en": "Elasticity" },
+          "explanation": { "ja": "正解。需要に応じてリソースを自動的に増減でき、使わない分の費用を抑えられる。", "en": "Correct. Resources can be added or removed automatically with demand, avoiding cost for unused capacity." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "冗長性", "en": "Redundancy" },
+          "explanation": { "ja": "同じ機能を複製して障害に備えることであり、需要に合わせた増減とは異なる。", "en": "This means duplicating components to guard against failures, not adjusting to demand." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "可搬性", "en": "Portability" },
+          "explanation": { "ja": "ワークロードを別の環境へ移せることであり、需要に合わせてリソースを増減することではない。", "en": "This means being able to move workloads to another environment, not scaling resources with demand." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "固定容量", "en": "Fixed capacity" },
+          "explanation": { "ja": "需要が変わっても容量が変わらない状態で、夜間に使わない分の費用が無駄になる。", "en": "Capacity stays the same regardless of demand, so you pay for unused capacity at night." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "伸縮性（エラスティシティ）とは、需要に応じてリソースを自動で増減する能力である。たとえば Amazon EC2 Auto Scaling で実現できる。",
+        "en": "Elasticity is the ability to automatically increase or decrease resources according to demand. For example, Amazon EC2 Auto Scaling can provide it."
+      },
+      "references": ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"]
+    },
+    {
+      "id": "q0019",
+      "sectionId": "cloud-benefits",
+      "type": "single",
+      "question": {
+        "ja": "医療情報を扱う会社が、1つのデータセンターの障害でサービス全体が止まらないようにしたい。AWS クラウドの特性を使って可用性を高める方法はどれか。",
+        "en": "A company that handles medical information wants a failure in one data center to not stop its whole service. Which way uses an AWS Cloud characteristic to improve availability?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "すべてのリソースを1つのアベイラビリティーゾーンに集める", "en": "Put all resources in a single Availability Zone" },
+          "explanation": { "ja": "1つのゾーンに障害が起きると、サービス全体が止まる。", "en": "If that one zone fails, the entire service stops." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "データを暗号化して保存する", "en": "Encrypt the data at rest" },
+          "explanation": { "ja": "暗号化はデータの機密性を守る手段であり、拠点の障害への備えにはならない。", "en": "Encryption protects confidentiality and does not protect against a facility failure." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "複数のアベイラビリティーゾーンにまたがってリソースを配置する", "en": "Place resources across multiple Availability Zones" },
+          "explanation": { "ja": "正解。ゾーンは物理的に離れた別の拠点なので、1つに障害が起きても他のゾーンで稼働を続けられる。", "en": "Correct. Availability Zones are physically separate, so if one fails the workload can continue in others." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "リソースの停止時間を減らすため、バックアップを取らない", "en": "Skip backups to reduce downtime" },
+          "explanation": { "ja": "バックアップを取らないと、障害時にデータを失うおそれがあり、可用性も高まらない。", "en": "Without backups you risk data loss on failure, and availability does not improve." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS のリージョンは複数のアベイラビリティーゾーンで構成される。ゾーンをまたいで配置すれば、1つの拠点の障害に耐えるシステムを作れる。",
+        "en": "An AWS Region consists of multiple Availability Zones. Placing resources across zones lets you build systems that tolerate the failure of a single location."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"]
+    },
+    {
+      "id": "q0020",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "AWS Well-Architected フレームワークで、クラウドワークロードが環境に与える影響を減らすことを扱う柱はどれか。",
+        "en": "Which pillar of the AWS Well-Architected Framework covers reducing the environmental impact of running cloud workloads?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "セキュリティ", "en": "Security" },
+          "explanation": { "ja": "データやシステムを守ることを扱い、環境への影響は扱わない。", "en": "This covers protecting data and systems, not environmental impact." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "運用上の優秀性", "en": "Operational excellence" },
+          "explanation": { "ja": "システムを運用・監視して継続的に改善することを扱う。", "en": "This covers running and monitoring systems and continually improving them." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "信頼性", "en": "Reliability" },
+          "explanation": { "ja": "障害からの復旧や需要に応じた容量確保を扱う。", "en": "This covers recovering from failures and acquiring capacity to meet demand." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "持続可能性", "en": "Sustainability" },
+          "explanation": { "ja": "正解。エネルギー使用量の削減など、環境への影響を最小限にすることを扱う。", "en": "Correct. It covers minimizing environmental impact, such as reducing energy consumption." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Well-Architected フレームワークの柱は、運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性の6つである。環境への影響は持続可能性の柱が扱う。",
+        "en": "The pillars of the Well-Architected Framework are operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Environmental impact is covered by the sustainability pillar."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"]
+    },
+    {
+      "id": "q0021",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "AWS Well-Architected フレームワークの「運用上の優秀性」の柱で扱う内容として、最も適切なものはどれか。",
+        "en": "Which of the following is covered by the operational excellence pillar of the AWS Well-Architected Framework?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "ワークロードを使う最小の費用を調べること", "en": "Finding the lowest cost to run workloads" },
+          "explanation": { "ja": "費用を最適にすることはコスト最適化の柱が扱う。", "en": "Optimizing cost is covered by the cost optimization pillar." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "データを保護し、権限を管理すること", "en": "Protecting data and managing permissions" },
+          "explanation": { "ja": "データの保護と権限の管理はセキュリティの柱が扱う。", "en": "Data protection and permission management belong to the security pillar." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "利用者に近い場所へ展開して遅延を減らすこと", "en": "Reducing latency by deploying close to users" },
+          "explanation": { "ja": "効率的なリソースの選択と遅延の改善は、主にパフォーマンス効率の柱が扱う。", "en": "Choosing resources efficiently and improving latency are mainly covered by the performance efficiency pillar." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "ワークロードを運用・監視し、手順を継続的に改善すること", "en": "Running and monitoring workloads and continually improving processes and procedures" },
+          "explanation": { "ja": "正解。運用の手順を整え、運用から得た学びで継続的に改善することを扱う。", "en": "Correct. It covers establishing operating procedures and improving continually from what operations teach you." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "運用上の優秀性の柱は、ワークロードを運用・監視してビジネス価値を届け、運用の手順を継続的に改善する能力を扱う。",
+        "en": "The operational excellence pillar covers running and monitoring workloads to deliver business value and continually improving supporting processes and procedures."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html"]
+    },
+    {
+      "id": "q0022",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "自社のワークロードの設計を、AWS のベストプラクティスに照らして評価し、改善点を確認したい。AWS が提供するどのツールが適切か。",
+        "en": "A company wants to review its workload design against AWS best practices and identify areas for improvement. Which AWS-provided tool is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "費用や使用量の予算を設定し、超過を通知するサービスであり、設計の評価はしない。", "en": "This sets cost and usage budgets and sends alerts. It does not review designs." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon CloudWatch", "en": "Amazon CloudWatch" },
+          "explanation": { "ja": "メトリクスやログを監視するサービスであり、設計をベストプラクティスに照らして評価するものではない。", "en": "This monitors metrics and logs. It does not review designs against best practices." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Well-Architected Tool", "en": "AWS Well-Architected Tool" },
+          "explanation": { "ja": "正解。質問に答えてワークロードを評価し、改善点と推奨事項を確認できる。", "en": "Correct. You answer questions to review a workload and see improvement areas and recommendations." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS CloudFormation", "en": "AWS CloudFormation" },
+          "explanation": { "ja": "テンプレートでリソースを作成・管理するサービスであり、設計の評価はしない。", "en": "This creates and manages resources from templates. It does not review designs." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS Well-Architected Tool は、Well-Architected フレームワークに沿ってワークロードを見直し、改善の指針を得るためのサービスである。",
+        "en": "AWS Well-Architected Tool helps you review workloads against the Well-Architected Framework and get guidance for improvement."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/userguide/"]
+    },
+    {
+      "id": "q0023",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "注文を受け付ける部分と、在庫を更新する部分を、メッセージキュー（Amazon SQS）で分離する設計にした。この設計で得られる利点はどれか。",
+        "en": "An application separates the part that receives orders from the part that updates inventory by using a message queue (Amazon SQS). What is the benefit of this design?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "一方の部分に障害や遅れがあっても、もう一方への影響を小さくできる", "en": "A failure or slowdown in one part has less impact on the other part" },
+          "explanation": { "ja": "正解。疎結合にすることで、各部分を独立して変更・拡張でき、障害の波及も抑えられる。", "en": "Correct. Loose coupling lets each part change and scale independently and limits the spread of failures." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "2つの部分が常に同時に処理を完了する", "en": "Both parts always complete their processing at the same time" },
+          "explanation": { "ja": "キューを挟むと、処理は非同期になり、同時に完了するとは限らない。", "en": "With a queue, processing is asynchronous and does not necessarily finish at the same time." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "2つの部分の結合が強くなり、一方を変更すると他方も必ず変更が必要になる", "en": "The two parts become more tightly coupled, so changing one always requires changing the other" },
+          "explanation": { "ja": "キューによる分離は結合を弱める。強くするものではない。", "en": "Decoupling with a queue weakens coupling, not strengthens it." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "アプリケーションのコードがすべて不要になる", "en": "All application code becomes unnecessary" },
+          "explanation": { "ja": "キューはメッセージを受け渡すもので、アプリケーションのコードは引き続き必要である。", "en": "A queue passes messages. Application code is still needed." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "コンポーネントをキューなどで疎結合にすると、一部の障害や負荷が全体に波及しにくくなり、各コンポーネントを独立して拡張できる。",
+        "en": "Loosely coupling components with something like a queue keeps a failure or load in one part from spreading to the whole, and lets each component scale independently."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"]
+    },
+    {
+      "id": "q0024",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "AWS Well-Architected フレームワークの信頼性の柱に沿って設計するとき、「障害を前提に設計する」考え方として最も適切なものはどれか。",
+        "en": "When designing along the reliability pillar of the AWS Well-Architected Framework, which is the best example of designing with failure in mind?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "障害は起きないものとして、1台の高性能なサーバーに集約する", "en": "Assume failures never happen and consolidate onto one high-performance server" },
+          "explanation": { "ja": "1台に集約すると、その1台が単一障害点になる。", "en": "One server becomes a single point of failure." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "単一障害点をなくし、障害が起きても自動で復旧するようにする", "en": "Remove single points of failure and automatically recover when a failure occurs" },
+          "explanation": { "ja": "正解。障害が起きるものとして、冗長化と自動復旧を組み込む。", "en": "Correct. Assume failures will happen and build in redundancy and automatic recovery." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "障害が起きたときだけ、担当者が手作業で復旧する", "en": "Have staff recover manually only when a failure occurs" },
+          "explanation": { "ja": "手作業の復旧は遅く、ミスも起きやすい。自動復旧が推奨される。", "en": "Manual recovery is slow and error-prone. Automatic recovery is recommended." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "復旧手順をテストせず、障害が起きたときに初めて確認する", "en": "Never test recovery procedures and check them only when a failure occurs" },
+          "explanation": { "ja": "復旧手順は事前にテストしておくことが推奨される。", "en": "Recovery procedures should be tested in advance." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "信頼性の柱では、障害を前提に、冗長化や自動復旧、復旧手順のテストを行って、障害から回復できるワークロードにする。",
+        "en": "The reliability pillar recommends assuming failures will occur and using redundancy, automatic recovery, and tested recovery procedures to build workloads that recover."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html", "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html"]
+    },
+    {
+      "id": "q0025",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "AWS Well-Architected フレームワークのセキュリティの柱で推奨される、権限の考え方はどれか。",
+        "en": "Which approach to permissions is recommended by the security pillar of the AWS Well-Architected Framework?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "管理を簡単にするため、全員に管理者権限を付与する", "en": "Grant administrator permissions to everyone for easier management" },
+          "explanation": { "ja": "必要以上の権限は、誤操作や侵害の被害を大きくする。", "en": "Excess permissions increase the damage from mistakes or compromise." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "1つの共有アカウントを全員で使う", "en": "Have everyone share a single account" },
+          "explanation": { "ja": "共有アカウントでは、誰が操作したかを追跡できず、権限も分けられない。", "en": "A shared account makes it impossible to trace who did what or to separate permissions." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "業務に必要な最小限の権限だけを付与する", "en": "Grant only the minimum permissions needed to do the job" },
+          "explanation": { "ja": "正解。最小権限の原則であり、誤操作や侵害時の影響を小さくする。", "en": "Correct. This is the principle of least privilege, which limits the impact of mistakes or compromise." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "権限は一度付与したら見直さない", "en": "Never review permissions once granted" },
+          "explanation": { "ja": "権限は継続的に見直し、不要なものは外すことが推奨される。", "en": "Permissions should be reviewed regularly and unneeded ones removed." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "セキュリティの柱では、強力なアイデンティティ基盤を持ち、最小権限の原則を適用することが推奨される。",
+        "en": "The security pillar recommends a strong identity foundation and applying the principle of least privilege."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"]
+    },
+    {
+      "id": "q0026",
+      "sectionId": "design-principles",
+      "type": "single",
+      "question": {
+        "ja": "トラフィックの増加に備えて、同じ構成のサーバーを複数台に増やして負荷を分散する設計を何と呼ぶか。",
+        "en": "What is it called when you prepare for growing traffic by adding more servers of the same configuration and distributing the load across them?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "垂直スケーリング（スケールアップ）", "en": "Vertical scaling (scaling up)" },
+          "explanation": { "ja": "1台のサーバーの性能（CPU やメモリ）を大きくすることであり、台数を増やすことではない。", "en": "This increases the power (CPU, memory) of a single server rather than the number of servers." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "水平スケーリング（スケールアウト）", "en": "Horizontal scaling (scaling out)" },
+          "explanation": { "ja": "正解。同じ構成のリソースの数を増やして、負荷を分散し、処理能力と可用性を高める。", "en": "Correct. You add more resources of the same type to spread the load and increase capacity and availability." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "ダウンスケーリング", "en": "Downscaling" },
+          "explanation": { "ja": "需要の減少に合わせてリソースを減らすことである。", "en": "This reduces resources as demand decreases." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "リージョンの移行", "en": "Region migration" },
+          "explanation": { "ja": "ワークロードを別のリージョンへ移すことであり、台数を増やして負荷を分散することではない。", "en": "This moves a workload to another Region and is not about adding servers to spread load." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "水平スケーリングは、リソースの数を増やして負荷を分散する方法で、クラウドの設計で推奨される。Elastic Load Balancing や Auto Scaling と組み合わせて使われる。",
+        "en": "Horizontal scaling adds more resources to spread load, and is recommended in cloud design. It is often combined with Elastic Load Balancing and Auto Scaling."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html"]
+    },
+    {
+      "id": "q0027",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社が AWS への移行を進めるにあたり、従業員のスキル向上、組織の変革、人材の採用や育成を計画したい。AWS Cloud Adoption Framework（AWS CAF）のどの観点が最も関係が深いか。",
+        "en": "A company is moving to AWS and wants to plan skills development, organizational change, and hiring and training of staff. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) is most relevant?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "ガバナンス（Governance）", "en": "Governance" },
+          "explanation": { "ja": "ガバナンスの観点は、クラウド投資の管理、リスクの把握、ポートフォリオの管理などを扱う。人材育成が中心ではない。", "en": "The Governance perspective covers managing cloud investments, understanding risk, and managing the portfolio. People development is not its focus." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "プラットフォーム（Platform）", "en": "Platform" },
+          "explanation": { "ja": "プラットフォームの観点は、クラウド環境のアーキテクチャやインフラの設計・構築を扱う。", "en": "The Platform perspective covers designing and building the cloud architecture and infrastructure." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "セキュリティ（Security）", "en": "Security" },
+          "explanation": { "ja": "セキュリティの観点は、データやワークロードの機密性、完全性、可用性の確保を扱う。人材育成が中心ではない。", "en": "The Security perspective covers ensuring the confidentiality, integrity, and availability of data and workloads. People development is not its focus." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "ピープル（People）", "en": "People" },
+          "explanation": { "ja": "正解。ピープルの観点は、組織の変革、スキルの向上、人材の育成など、人と組織の準備を扱う。", "en": "Correct. The People perspective covers organizational change, skills development, and preparing people and the organization." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS CAF には、ビジネス、ピープル、ガバナンス、プラットフォーム、セキュリティ、オペレーションの6つの観点がある。人と組織の変革やスキルを扱うのはピープルの観点である。",
+        "en": "AWS CAF has six perspectives: Business, People, Governance, Platform, Security, and Operations. The People perspective covers the transformation of people and the organization, and their skills."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html", "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/people-perspective.html"]
+    },
+    {
+      "id": "q0028",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、自社で運用している顧客管理システムを、アプリケーションを維持せずに、サブスクリプション型の SaaS 製品に切り替えて移行することにした。この移行戦略はどれか。",
+        "en": "A company decides to stop maintaining its self-managed customer management system and move to a subscription-based SaaS product instead. Which migration strategy is this?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "リパーチェス（Repurchase）", "en": "Repurchase" },
+          "explanation": { "ja": "正解。リパーチェスは、既存のアプリケーションを別の製品、たとえば SaaS に置き換える戦略である。", "en": "Correct. Repurchase replaces an existing application with a different product, such as a SaaS offering." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "リホスト（Rehost）", "en": "Rehost" },
+          "explanation": { "ja": "リホストは、アプリケーションをほとんど変更せずにそのままクラウドへ移す戦略である。SaaS への切り替えではない。", "en": "Rehost moves an application to the cloud largely unchanged. It is not a switch to SaaS." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "リタイア（Retire）", "en": "Retire" },
+          "explanation": { "ja": "リタイアは、不要になったアプリケーションを廃止する戦略である。代わりの製品へ切り替えるわけではない。", "en": "Retire decommissions applications that are no longer needed. It does not replace them with another product." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "リテイン（Retain）", "en": "Retain" },
+          "explanation": { "ja": "リテインは、移行せずに現在の環境にアプリケーションを残す戦略である。", "en": "Retain keeps the application in its current environment without migrating it." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "移行の7つの戦略（7 R）のうち、既存アプリケーションを SaaS など別の製品に置き換えるのがリパーチェスである。",
+        "en": "Among the seven migration strategies (the 7 Rs), Repurchase means replacing an existing application with a different product, such as SaaS."
+      },
+      "references": ["https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"]
+    },
+    {
+      "id": "q0029",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、オンプレミスの大規模なモノリシックアプリケーションを、クラウドのメリットを最大限に生かすため、サーバーレスのマイクロサービスとして設計し直して移行したい。この移行戦略はどれか。",
+        "en": "A company wants to migrate a large on-premises monolithic application by redesigning it as serverless microservices to take full advantage of the cloud. Which migration strategy is this?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "リホスト（Rehost）", "en": "Rehost" },
+          "explanation": { "ja": "リホストは、アプリケーションの構造を変えずにそのまま移す戦略である。設計し直すものではない。", "en": "Rehost moves the application as it is without changing its structure. It does not redesign it." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "リロケート（Relocate）", "en": "Relocate" },
+          "explanation": { "ja": "リロケートは、VMware Cloud on AWS などへ、アプリケーションを変更せずにインフラ単位で移す戦略である。設計し直すものではない。", "en": "Relocate moves infrastructure, for example to VMware Cloud on AWS, without changing the applications. It does not redesign them." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "リタイア（Retire）", "en": "Retire" },
+          "explanation": { "ja": "リタイアは、不要なアプリケーションを廃止する戦略である。移行して使い続けるものではない。", "en": "Retire decommissions applications that are no longer needed. The application would not be migrated and kept in use." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "リファクタリング（Refactor）", "en": "Refactor" },
+          "explanation": { "ja": "正解。リファクタリングは、クラウドネイティブな構成になるようにアプリケーションの設計を変更して移す戦略である。", "en": "Correct. Refactor changes the design of the application so that it becomes cloud-native." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "アプリケーションをサーバーレスやマイクロサービスなど、クラウドネイティブな構成に設計し直す移行戦略はリファクタリングである。",
+        "en": "Refactor is the migration strategy that redesigns an application into a cloud-native architecture, such as serverless or microservices."
+      },
+      "references": ["https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"]
+    },
+    {
+      "id": "q0030",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、オンプレミスで自己管理しているデータベースを、アプリケーションの大きな書き換えはせずに、AWS のマネージドデータベースサービス（Amazon RDS）へ移したい。クラウドの利点の一部を得るために、この一部だけの最適化を行う移行戦略はどれか。",
+        "en": "A company wants to move a self-managed on-premises database to a managed AWS database service (Amazon RDS) without major application rewrites. Which migration strategy makes this partial optimization to gain some cloud benefits?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "リプラットフォーム（Replatform）", "en": "Replatform" },
+          "explanation": { "ja": "正解。リプラットフォームは、アプリケーションの中核は変えずに、データベースをマネージドサービスへ移すなど、クラウドの利点を得るための一部の最適化を加えて移行する戦略である。", "en": "Correct. Replatform migrates a workload with some optimization to gain cloud benefits, such as moving a database to a managed service, without changing the core of the application." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "リタイア（Retire）", "en": "Retire" },
+          "explanation": { "ja": "リタイアは、不要になったアプリケーションを廃止する戦略である。データベースを移行するものではない。", "en": "Retire decommissions applications that are no longer needed. It does not migrate the database." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "リテイン（Retain）", "en": "Retain" },
+          "explanation": { "ja": "リテインは、今は移行せず、現在の環境に残す戦略である。マネージドサービスへ移すものではない。", "en": "Retain keeps the application in its current environment for now. It does not move it to a managed service." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "リパーチェス（Repurchase）", "en": "Repurchase" },
+          "explanation": { "ja": "リパーチェスは、別の製品（SaaS など）に切り替える戦略である。自己管理のデータベースを Amazon RDS へ移すものではない。", "en": "Repurchase switches to a different product, such as SaaS. It does not move a self-managed database to Amazon RDS." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "リプラットフォームは、アプリケーションの中核を変えずに一部だけを最適化して移行する戦略で、自己管理のデータベースを Amazon RDS へ移す例が代表的である。",
+        "en": "Replatform is the strategy that migrates with partial optimization without changing the core of the application. A typical example is moving a self-managed database to Amazon RDS."
+      },
+      "references": ["https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"]
+    },
+    {
+      "id": "q0031",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、稼働中のオンプレミスのデータベースを、できるだけ停止時間を短くして AWS へ移行したい。移行中もソースデータベースは使い続ける。使うサービスはどれか。",
+        "en": "A company wants to migrate a running on-premises database to AWS with as little downtime as possible. The source database must stay in use during the migration. Which service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "Artifact は、AWS のコンプライアンスレポートを提供するサービスである。データベースの移行には使わない。", "en": "Artifact provides AWS compliance reports. It is not used to migrate databases." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "Trusted Advisor は、コストやセキュリティなどのベストプラクティスに沿った推奨事項を示すサービスである。データを移行しない。", "en": "Trusted Advisor gives recommendations based on best practices for areas such as cost and security. It does not migrate data." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Database Migration Service（AWS DMS）", "en": "AWS Database Migration Service (AWS DMS)" },
+          "explanation": { "ja": "正解。AWS DMS は、ソースデータベースを稼働させたままデータを移行し、継続的にレプリケーションできる。ダウンタイムを最小限にできる。", "en": "Correct. AWS DMS migrates data while the source database remains operational and can replicate changes continuously, minimizing downtime." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "Budgets は、コストや使用量の予算を設定して通知するサービスである。データを移行しない。", "en": "Budgets sets cost and usage budgets and sends alerts. It does not migrate data." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS DMS は、データベースを最小限のダウンタイムで AWS へ移行できるサービスで、ソースを稼働させたまま移行できる。",
+        "en": "AWS DMS migrates databases to AWS with minimal downtime, and the source database stays operational during the migration."
+      },
+      "references": ["https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"]
+    },
+    {
+      "id": "q0032",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、オンプレミスの物理サーバーや仮想マシンを、アプリケーションを変更せずに Amazon EC2 へ移したい。サーバーをクラウドへ複製して切り替えを自動化するために使うサービスはどれか。",
+        "en": "A company wants to move its on-premises physical servers and virtual machines to Amazon EC2 without changing the applications. Which service replicates the servers to the cloud and automates the cutover?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "AWS Config は、リソースの構成を記録し評価するサービスである。サーバーの移行には使わない。", "en": "AWS Config records and evaluates resource configurations. It is not used to migrate servers." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Application Migration Service", "en": "AWS Application Migration Service" },
+          "explanation": { "ja": "正解。このサービスは、サーバーを AWS に継続的に複製し、変更をほとんど加えずに EC2 へ切り替える（リホスト）ことができる。", "en": "Correct. This service continuously replicates servers to AWS and cuts them over to EC2 with minimal changes (rehosting)." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "Amazon Inspector は、脆弱性を検出するサービスである。サーバーを移行するものではない。", "en": "Amazon Inspector detects vulnerabilities. It does not migrate servers." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "Cost Explorer は、コストと使用量を可視化して分析するサービスである。サーバーを移行しない。", "en": "Cost Explorer visualizes and analyzes costs and usage. It does not migrate servers." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Application Migration Service は、オンプレミスのサーバーを AWS へ複製し、リホスト（リフト＆シフト）による移行を簡素化する。",
+        "en": "AWS Application Migration Service replicates on-premises servers to AWS and simplifies rehost (lift-and-shift) migrations."
+      },
+      "references": ["https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"]
+    },
+    {
+      "id": "q0033",
+      "sectionId": "migration",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、AWS への移行後に、ワークロードの正常性と可用性を保ち、取り決めたサービスレベルでクラウドのサービスを提供し続けたい。監視、インシデント管理、変更管理にあたるのは、AWS Cloud Adoption Framework（AWS CAF）のどの視点か。",
+        "en": "After migrating to AWS, a company wants to keep its workloads healthy and available and keep delivering cloud services at the agreed service level. Monitoring, incident management, and change management belong to which perspective of the AWS Cloud Adoption Framework (AWS CAF)?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "ビジネス（Business）", "en": "Business" },
+          "explanation": { "ja": "ビジネスの視点は、クラウドの投資が事業の成果につながるようにするもので、運用の正常性と可用性を扱う視点ではない。", "en": "The Business perspective ensures that cloud investments produce business outcomes. It is not the perspective for operational health and availability." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "ピープル（People）", "en": "People" },
+          "explanation": { "ja": "ピープルの視点は、人材のスキルや組織の変革を扱う。運用の正常性と可用性を扱う視点ではない。", "en": "The People perspective covers skills and organizational change. It is not the perspective for operational health and availability." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "ガバナンス（Governance）", "en": "Governance" },
+          "explanation": { "ja": "ガバナンスの視点は、クラウドの取り組みの管理とリスクの低減を扱う。運用の正常性と可用性を扱う視点ではない。", "en": "The Governance perspective covers managing cloud initiatives and reducing risk. It is not the perspective for operational health and availability." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "オペレーション（Operations）", "en": "Operations" },
+          "explanation": { "ja": "正解。オペレーションの視点は、事業の関係者と取り決めたレベルでクラウドのサービスを提供することに焦点を当て、正常性と可用性を扱う。", "en": "Correct. The Operations perspective focuses on delivering cloud services at the level agreed with business stakeholders, covering health and availability." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS CAF のオペレーションの視点は、取り決めたレベルでクラウドのサービスを提供し続けることに焦点を当て、正常性と可用性を扱う。",
+        "en": "The Operations perspective of the AWS CAF focuses on delivering cloud services at an agreed level and covers health and availability."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-caf-operations-perspective/aws-caf-operations-perspective.html"]
+    },
+    {
+      "id": "q0035",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、新しいアーキテクチャを AWS に構築する前に、使う予定のサービスと構成から月額費用の見積もりを作りたい。使うツールはどれか。",
+        "en": "Before building a new architecture on AWS, a company wants to create a monthly cost estimate from the services and configuration it plans to use. Which tool should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "CloudTrail は API 呼び出しを記録するサービスである。費用の見積もりには使わない。", "en": "CloudTrail records API calls. It is not used to estimate costs." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "Artifact は、コンプライアンスレポートを提供するサービスである。費用の見積もりには使わない。", "en": "Artifact provides compliance reports. It is not used to estimate costs." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "正解。使う予定のサービスと構成を入力して、利用前に費用を見積もれる。", "en": "Correct. You enter the services and configuration you plan to use and estimate costs before using them." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "Amazon Inspector は、脆弱性を検出するサービスである。費用の見積もりには使わない。", "en": "Amazon Inspector detects vulnerabilities. It is not used to estimate costs." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS Pricing Calculator は、AWS のサービスの構成から利用前に費用を見積もるためのツールである。",
+        "en": "AWS Pricing Calculator is a tool for estimating the cost of an AWS configuration before you use it."
+      },
+      "references": ["https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"]
+    },
+    {
+      "id": "q0036",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "AWS はクラウドの利点の1つとして「規模の経済」を挙げている。この利点により、利用者にどのようなメリットがあるか。",
+        "en": "AWS lists \"benefit from massive economies of scale\" as one advantage of the cloud. What benefit does this give customers?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "利用者が増えるほど、1社あたりの支払い額が必ず上がる", "en": "The more customers there are, the more each customer is always charged." },
+          "explanation": { "ja": "多数の利用者の使用量が集約されるため、AWS はスケールメリットを得て料金を下げられる。利用者が増えて料金が上がるわけではない。", "en": "Because the usage of many customers is aggregated, AWS achieves economies of scale and can lower prices. Prices do not rise as customers increase." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "多数の利用者の使用量が集約され、AWS が従量課金の料金を下げやすくなる", "en": "The usage of many customers is aggregated, which allows AWS to lower its pay-as-you-go prices." },
+          "explanation": { "ja": "正解。何十万もの利用者の使用量を集約することで規模の経済が働き、利用者は低い従量課金の料金を利用できる。", "en": "Correct. By aggregating the usage of a very large number of customers, AWS achieves economies of scale, and customers get lower pay-as-you-go prices." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "利用者は、自社のデータセンターを AWS の規模まで増設しなければならない", "en": "Customers must expand their own data centers to the scale of AWS." },
+          "explanation": { "ja": "クラウドでは AWS が設備を持つため、利用者がデータセンターを増設する必要はない。", "en": "In the cloud, AWS owns the facilities, so customers do not need to expand their own data centers." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "利用者ごとに専用のハードウェアを購入する必要がある", "en": "Each customer must buy its own dedicated hardware." },
+          "explanation": { "ja": "ハードウェアは AWS が所有して共有利用の形で提供する。利用者がハードウェアを購入する必要はない。", "en": "AWS owns the hardware and provides it for shared use. Customers do not need to buy hardware." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "規模の経済により、AWS は多数の利用者の使用量を集約して調達と運用のコストを下げ、その分を低い従量課金の料金として利用者に還元できる。",
+        "en": "Through economies of scale, AWS aggregates the usage of many customers, lowers its procurement and operating costs, and passes the savings on as lower pay-as-you-go prices."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"]
+    },
+    {
+      "id": "q0037",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、Amazon EC2 インスタンスを必要以上に大きなサイズで動かしており、CPU とメモリの使用率が常に低い。費用を下げるために取るべき最も適切な行動はどれか。",
+        "en": "A company runs Amazon EC2 instances that are larger than needed, and CPU and memory utilization is consistently low. What is the most appropriate action to reduce costs?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "さらに大きなインスタンスサイズに変更する", "en": "Change to an even larger instance size" },
+          "explanation": { "ja": "大きくすると、使っていない容量が増えて費用も上がる。", "en": "A larger size increases unused capacity and raises costs." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "インスタンスの台数を増やす", "en": "Increase the number of instances" },
+          "explanation": { "ja": "台数を増やすと、使われない容量がさらに増え、費用も上がる。", "en": "More instances add even more unused capacity and raise costs." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "使用率の確認をやめて、現在のサイズを維持する", "en": "Stop checking utilization and keep the current size" },
+          "explanation": { "ja": "過剰な容量への支払いが続くため、費用は下がらない。", "en": "The company would keep paying for excess capacity, so costs would not go down." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "使用状況に合わせて、より小さいインスタンスサイズに変更する（ライトサイジング）", "en": "Change to a smaller instance size that matches the actual usage (right-sizing)" },
+          "explanation": { "ja": "正解。実際の使用量に合うサイズに変更すると、使っていない容量への支払いを減らせる。", "en": "Correct. Choosing a size that matches actual usage reduces payment for unused capacity." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "使用率が低いなら、ワークロードに合うサイズへ変更するライトサイジングで費用を最適化できる。AWS Compute Optimizer などで推奨を確認できる。",
+        "en": "When utilization is low, right-sizing to match the workload optimizes costs. You can check recommendations with tools such as AWS Compute Optimizer."
+      },
+      "references": ["https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"]
+    },
+    {
+      "id": "q0038",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、EC2 上に自分で構築したデータベースの、パッチ適用やバックアップなどの運用作業に多くの人手を使っている。運用にかかる費用を減らすため、AWS のどの特徴を生かすのが最も適切か。",
+        "en": "A company spends a lot of staff time on operational tasks such as patching and backing up a database it built itself on EC2. Which AWS characteristic is the most appropriate way to reduce operational costs?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "すべての運用作業を、手作業で行う体制に変更する", "en": "Switch to doing all operational tasks manually" },
+          "explanation": { "ja": "手作業を増やすと、人手による費用が増える。", "en": "More manual work increases staffing costs." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon RDS などのマネージドサービスを使う", "en": "Use a managed service such as Amazon RDS" },
+          "explanation": { "ja": "正解。RDS はパッチ適用やバックアップなどを AWS が支援・自動化するため、運用の負担と費用を減らせる。", "en": "Correct. RDS automates tasks such as patching and backups, which reduces operational effort and cost." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "データセンターを自社で新設する", "en": "Build a new data center of its own" },
+          "explanation": { "ja": "自社で設備を持つと、運用すべき範囲と費用が増える。", "en": "Owning facilities increases the scope of operations and costs." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "データベースを使わないようにする", "en": "Stop using a database" },
+          "explanation": { "ja": "アプリケーションにデータベースが必要な場合は、使わないという選択はできない。運用費を下げる方法にならない。", "en": "If the application needs a database, not using one is not an option, and it is not a way to reduce operational cost." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "マネージドサービスを使うと、パッチ適用やバックアップなどの運用作業を AWS に任せられ、運用にかかる人手と費用を減らせる。",
+        "en": "Managed services let AWS handle operational tasks such as patching and backups, which reduces the staff time and cost of operations."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"]
+    },
+    {
+      "id": "q0039",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、Windows Server のライセンスを別に購入せず、EC2 インスタンスの利用料にライセンス料を含めて、使った時間だけ支払いたい。これを可能にする方法はどれか。",
+        "en": "A company does not want to purchase Windows Server licenses separately. It wants the license fee included in the EC2 instance charge and to pay only for the time used. Which option makes this possible?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "ライセンスを永久に無料で使える", "en": "The license is free to use permanently" },
+          "explanation": { "ja": "Windows Server のライセンス料は、無料ではなく利用料に含まれる。", "en": "The Windows Server license fee is not free. It is included in the usage charge." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon S3 にライセンスファイルを保存する", "en": "Store a license file in Amazon S3" },
+          "explanation": { "ja": "S3 にファイルを保存しても、ライセンスを得られるわけではない。", "en": "Storing a file in S3 does not provide a license." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "ライセンス込み（License Included）の Windows Server 用 EC2 インスタンスを使う", "en": "Use EC2 instances for Windows Server with License Included" },
+          "explanation": { "ja": "正解。ライセンス込みのインスタンスでは、ライセンス料が利用料に含まれ、使った分だけ支払う。", "en": "Correct. With License Included instances, the license fee is part of the usage charge and you pay for what you use." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Budgets を設定する", "en": "Set up AWS Budgets" },
+          "explanation": { "ja": "Budgets は費用の予算管理のためのサービスで、ライセンスを提供しない。", "en": "Budgets manages cost budgets and does not provide licenses." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS では、ライセンス込みのインスタンスを選べば、ライセンスを別に購入せず従量課金で利用できる。既存のライセンスを持ち込むこともできる。",
+        "en": "On AWS, choosing License Included instances lets you use licensed software on a pay-as-you-go basis without buying licenses separately. You can also bring your own existing licenses."
+      },
+      "references": ["https://aws.amazon.com/windows/faq/"]
+    },
+    {
+      "id": "q0040",
+      "sectionId": "cloud-economics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、AWS の環境の構築と変更を自動化することで得られる利点を説明したい。自動化の利点として正しいものはどれか。",
+        "en": "A company wants to explain the benefits of automating the building and changing of its AWS environments. Which statement correctly describes a benefit of automation?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "繰り返し行う作業を手作業で進めるより、運用の工数と人為的な誤りが減る", "en": "Compared with doing repetitive tasks by hand, operational effort and human error decrease." },
+          "explanation": { "ja": "正解。作業をスクリプトやテンプレートで自動化すると、同じ手順を一貫して繰り返せるため、工数と誤りが減る。", "en": "Correct. Automating work with scripts or templates lets you repeat the same steps consistently, which reduces effort and errors." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "作業のたびに担当者が手順を最初から考えるため、環境ごとの設定が一定になる", "en": "Because staff work out the steps from scratch each time, settings become uniform across environments." },
+          "explanation": { "ja": "手作業で毎回手順を考えると、環境ごとにばらつきが出やすい。一定になるのは手順を自動化した場合である。", "en": "Working out steps by hand each time tends to create differences between environments. Uniform settings come from automating the steps." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "自動化すると、AWS の利用料金は必ず無料になる", "en": "Automation always makes AWS usage free of charge." },
+          "explanation": { "ja": "自動化しても、使ったリソースの料金は発生する。無料になるわけではない。", "en": "Automation does not make AWS usage free. You still pay for the resources you use." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "自動化すると、責任共有モデルで利用者の責任がなくなる", "en": "Automation removes the customer’s responsibilities under the shared responsibility model." },
+          "explanation": { "ja": "自動化の有無に関係なく、責任共有モデルでの利用者の責任は残る。", "en": "The customer’s responsibilities under the shared responsibility model remain regardless of automation." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "インフラの構築や変更をコードやテンプレートで自動化すると、同じ手順を繰り返し正確に実行でき、運用の工数と人為的な誤りを減らせる。AWS CloudFormation はその代表例である。",
+        "en": "Automating the building and changing of infrastructure with code or templates lets you run the same steps repeatedly and accurately, reducing operational effort and human error. AWS CloudFormation is a typical example."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"]
     }
   ]
 }
