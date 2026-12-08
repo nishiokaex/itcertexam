@@ -5,6 +5,7 @@
   "languageLabel": "言語",
   "languageJa": "日本語",
   "languageEn": "English",
+  "languageSystem": "端末設定",
   "navHome": "ホーム",
   "navReview": "復習",
   "navProfile": "プロフィール",
@@ -56,5 +57,28 @@
   "practiceYourAnswer": "あなたの答え",
   "practiceCorrectAnswer": "正解",
   "practiceRetry": "もう一度",
-  "practiceBackHome": "ホームへ戻る"
+  "practiceBackHome": "ホームへ戻る",
+  "examToday": "試験は今日",
+  "profileExamDate": "試験日",
+  "examDateNotSet": "未設定",
+  "examDateSet": "設定する",
+  "examDateChange": "変更",
+  "examDateClear": "試験日を消す",
+  "examDatePassed": "試験日を過ぎました",
+  "examDatePickerHelp": "試験日を選ぶ",
+  "examDateValue": "{date}",
+  "@examDateValue": {
+    "placeholders": {"date": {"type": "DateTime", "format": "yMMMMd"}}
+  },
+  "profileBadges": "章バッジ",
+  "badgeEarned": "獲得済み",
+  "badgeNotEarned": "未獲得",
+  "profileSettings": "設定",
+  "historyDelete": "学習履歴の削除",
+  "historyDeleteHint": "習熟度、バッジ、ストリークを消します",
+  "historyDeleteTitle": "学習履歴を削除しますか？",
+  "historyDeleteBody": "習熟度、章バッジ、ストリーク、間違えた問題がすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。",
+  "historyDeleteCancel": "キャンセル",
+  "historyDeleteConfirm": "削除する",
+  "historyDeleted": "学習履歴を削除しました"
 }

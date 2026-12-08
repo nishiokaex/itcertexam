@@ -6,9 +6,12 @@ import 'package:itcertexam/progress/day.dart';
 import 'package:itcertexam/providers/practice_provider.dart';
 import 'package:itcertexam/providers/progress_provider.dart';
 import 'package:itcertexam/providers/content_provider.dart';
+import 'package:itcertexam/providers/settings_provider.dart';
+import 'package:itcertexam/settings/app_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:shared_preferences_platform_interface/types.dart';
 
 import '../home/fixtures.dart';
 import '../practice/fixtures.dart';
@@ -230,4 +233,79 @@ void main() {
     addTearDown(other.dispose);
     expect((await other.read(progressProvider.future)).sections, isEmpty);
   });
+
+  group('学習履歴の削除', () {
+    test('未学習に戻り、保存も消え、再起動後も戻らない。試験日と言語は残る', () async {
+      final container = appContainer(
+        _content,
+        clock: () => DateTime(2026, 12, 8),
+      );
+      container.listen(progressSnapshotProvider, (_, _) {});
+      await container.read(settingsProvider.future);
+      await container
+          .read(settingsProvider.notifier)
+          .setExamDate('test', const Day(2026, 12, 26));
+      await container
+          .read(settingsProvider.notifier)
+          .setLanguage(AppLanguage.en);
+      await _solve(container, 'c0-s0');
+      await _solve(container, 'c0-s1', wrong: 3);
+      var snapshot = await container.read(progressSnapshotProvider.future);
+      expect((snapshot.streak, snapshot.sections['c0-s0']!.mastery), (1, 1));
+      expect(snapshot.reviewQuestionCount, 3);
+
+      await container.read(progressProvider.notifier).clear();
+      await Future<void>.delayed(Duration.zero);
+
+      final progress = await container.read(progressProvider.future);
+      expect(progress.sections, isEmpty);
+      expect(progress.wrongQuestionIds, isEmpty);
+      expect(progress.streak.count, 0);
+      snapshot = await container.read(progressSnapshotProvider.future);
+      expect(snapshot.streak, 0);
+      expect(snapshot.sections, isEmpty);
+      expect(snapshot.reviewQuestionCount, 0);
+      expect(snapshot.daysToExam, 18);
+      expect(
+        await SharedPreferencesAsync().getString('itcertexam.progress.test'),
+        isNull,
+      );
+
+      final restarted = appContainer(_content);
+      expect((await restarted.read(progressProvider.future)).sections, isEmpty);
+      final settings = await restarted.read(settingsProvider.future);
+      expect(settings.language, AppLanguage.en);
+      expect(settings.examDates['test'], const Day(2026, 12, 26));
+    });
+
+    test('削除のあとも演習を記録できる', () async {
+      final container = appContainer(_content);
+      await _solve(container, 'c0-s0');
+      await container.read(progressProvider.notifier).clear();
+      await _solve(container, 'c0-s1');
+      final restarted = appContainer(_content);
+      final restored = await restarted.read(progressProvider.future);
+      expect(restored.sections.keys, {'c0-s1'});
+    });
+
+    test('保存の削除に失敗しても、画面の状態は未学習に戻る', () async {
+      final disk = _FailingRemove();
+      SharedPreferencesAsyncPlatform.instance = disk;
+      final container = appContainer(_content);
+      await _solve(container, 'c0-s0');
+      await container.read(progressProvider.notifier).clear();
+      expect((await container.read(progressProvider.future)).sections, isEmpty);
+    });
+  });
+}
+
+/// 削除だけ失敗する保存先。
+base class _FailingRemove extends InMemorySharedPreferencesAsync {
+  _FailingRemove() : super.empty();
+
+  @override
+  Future<bool> clear(
+    ClearPreferencesParameters parameters,
+    SharedPreferencesOptions options,
+  ) => throw Exception('disk full');
 }

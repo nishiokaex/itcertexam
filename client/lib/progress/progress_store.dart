@@ -24,4 +24,6 @@ class ProgressStore {
 
   Future<void> save(String examId, ExamProgress progress) =>
       _preferences.setString(keyFor(examId), ProgressCodec.encode(progress));
+
+  Future<void> remove(String examId) => _preferences.remove(keyFor(examId));
 }

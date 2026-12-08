@@ -125,13 +125,21 @@ abstract final class ProgressRules {
       )
       .length;
 
+  /// 試験日までの日数。試験日が今日なら0。未設定と、過ぎた試験日は null。
+  static int? daysToExam(Day? examDate, Day today) {
+    if (examDate == null) return null;
+    final days = today.daysUntil(examDate);
+    return days < 0 ? null : days;
+  }
+
   /// ホーム用の入力。試験データに無い節の記録は無視する。
   static ProgressSnapshot snapshot(
     ExamProgress progress,
     Exam exam,
     List<Question> questions,
-    Day today,
-  ) => ProgressSnapshot(
+    Day today, {
+    Day? examDate,
+  }) => ProgressSnapshot(
     sections: {
       for (final chapter in exam.chapters)
         for (final section in chapter.sections)
@@ -142,7 +150,7 @@ abstract final class ProgressRules {
             ),
     },
     streak: activeStreak(progress.streak, today),
-    daysToExam: null,
+    daysToExam: daysToExam(examDate, today),
     reviewQuestionCount: reviewQuestionCount(progress, questions, today),
   );
 }

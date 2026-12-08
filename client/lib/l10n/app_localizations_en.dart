@@ -22,6 +22,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEn => 'English';
 
   @override
+  String get languageSystem => 'Device language';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -162,4 +165,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get practiceBackHome => 'Back to home';
+
+  @override
+  String get examToday => 'Exam today';
+
+  @override
+  String get profileExamDate => 'Exam date';
+
+  @override
+  String get examDateNotSet => 'Not set';
+
+  @override
+  String get examDateSet => 'Set';
+
+  @override
+  String get examDateChange => 'Change';
+
+  @override
+  String get examDateClear => 'Clear exam date';
+
+  @override
+  String get examDatePassed => 'Exam date has passed';
+
+  @override
+  String get examDatePickerHelp => 'Select exam date';
+
+  @override
+  String examDateValue(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get profileBadges => 'Chapter badges';
+
+  @override
+  String get badgeEarned => 'Earned';
+
+  @override
+  String get badgeNotEarned => 'Not earned';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get historyDelete => 'Delete study history';
+
+  @override
+  String get historyDeleteHint => 'Clears mastery, badges and streak';
+
+  @override
+  String get historyDeleteTitle => 'Delete study history?';
+
+  @override
+  String get historyDeleteBody =>
+      'Mastery, chapter badges, streak and missed questions will all go back to their initial state. Your exam date and language settings stay. This can\'t be undone.';
+
+  @override
+  String get historyDeleteCancel => 'Cancel';
+
+  @override
+  String get historyDeleteConfirm => 'Delete';
+
+  @override
+  String get historyDeleted => 'Study history deleted';
 }

@@ -122,6 +122,12 @@ abstract class AppLocalizations {
   /// **'English'**
   String get languageEn;
 
+  /// No description provided for @languageSystem.
+  ///
+  /// In ja, this message translates to:
+  /// **'端末設定'**
+  String get languageSystem;
+
   /// No description provided for @navHome.
   ///
   /// In ja, this message translates to:
@@ -331,6 +337,126 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'ホームへ戻る'**
   String get practiceBackHome;
+
+  /// No description provided for @examToday.
+  ///
+  /// In ja, this message translates to:
+  /// **'試験は今日'**
+  String get examToday;
+
+  /// No description provided for @profileExamDate.
+  ///
+  /// In ja, this message translates to:
+  /// **'試験日'**
+  String get profileExamDate;
+
+  /// No description provided for @examDateNotSet.
+  ///
+  /// In ja, this message translates to:
+  /// **'未設定'**
+  String get examDateNotSet;
+
+  /// No description provided for @examDateSet.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定する'**
+  String get examDateSet;
+
+  /// No description provided for @examDateChange.
+  ///
+  /// In ja, this message translates to:
+  /// **'変更'**
+  String get examDateChange;
+
+  /// No description provided for @examDateClear.
+  ///
+  /// In ja, this message translates to:
+  /// **'試験日を消す'**
+  String get examDateClear;
+
+  /// No description provided for @examDatePassed.
+  ///
+  /// In ja, this message translates to:
+  /// **'試験日を過ぎました'**
+  String get examDatePassed;
+
+  /// No description provided for @examDatePickerHelp.
+  ///
+  /// In ja, this message translates to:
+  /// **'試験日を選ぶ'**
+  String get examDatePickerHelp;
+
+  /// No description provided for @examDateValue.
+  ///
+  /// In ja, this message translates to:
+  /// **'{date}'**
+  String examDateValue(DateTime date);
+
+  /// No description provided for @profileBadges.
+  ///
+  /// In ja, this message translates to:
+  /// **'章バッジ'**
+  String get profileBadges;
+
+  /// No description provided for @badgeEarned.
+  ///
+  /// In ja, this message translates to:
+  /// **'獲得済み'**
+  String get badgeEarned;
+
+  /// No description provided for @badgeNotEarned.
+  ///
+  /// In ja, this message translates to:
+  /// **'未獲得'**
+  String get badgeNotEarned;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In ja, this message translates to:
+  /// **'設定'**
+  String get profileSettings;
+
+  /// No description provided for @historyDelete.
+  ///
+  /// In ja, this message translates to:
+  /// **'学習履歴の削除'**
+  String get historyDelete;
+
+  /// No description provided for @historyDeleteHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'習熟度、バッジ、ストリークを消します'**
+  String get historyDeleteHint;
+
+  /// No description provided for @historyDeleteTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'学習履歴を削除しますか？'**
+  String get historyDeleteTitle;
+
+  /// No description provided for @historyDeleteBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'習熟度、章バッジ、ストリーク、間違えた問題がすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。'**
+  String get historyDeleteBody;
+
+  /// No description provided for @historyDeleteCancel.
+  ///
+  /// In ja, this message translates to:
+  /// **'キャンセル'**
+  String get historyDeleteCancel;
+
+  /// No description provided for @historyDeleteConfirm.
+  ///
+  /// In ja, this message translates to:
+  /// **'削除する'**
+  String get historyDeleteConfirm;
+
+  /// No description provided for @historyDeleted.
+  ///
+  /// In ja, this message translates to:
+  /// **'学習履歴を削除しました'**
+  String get historyDeleted;
 }
 
 class _AppLocalizationsDelegate

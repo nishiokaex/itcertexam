@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
 import 'providers/locale_provider.dart';
+import 'providers/settings_provider.dart';
 import 'screens/main_shell.dart';
 import 'theme/app_colors.dart';
 
@@ -47,6 +48,11 @@ class App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 設定を読み終えるまでは何も描かず、別の言語を一瞬出さない。
+    final settings = ref.watch(settingsProvider);
+    if (settings.isLoading && !settings.hasValue) {
+      return const ColoredBox(color: AppColors.background);
+    }
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: _theme,

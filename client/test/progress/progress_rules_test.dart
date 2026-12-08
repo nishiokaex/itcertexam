@@ -336,4 +336,44 @@ void main() {
       expect(snapshot.daysToExam, isNull);
     });
   });
+
+  group('試験までの日数', () {
+    int? days(Day? examDate, Day today) =>
+        ProgressRules.daysToExam(examDate, today);
+
+    test('試験日が今日なら0、明日なら1、過ぎていれば無し', () {
+      expect(days(const Day(2026, 12, 8), day), 0);
+      expect(days(const Day(2026, 12, 9), day), 1);
+      expect(days(const Day(2026, 12, 7), day), isNull);
+      expect(days(const Day(2020, 1, 1), day), isNull);
+    });
+
+    test('試験日が未設定なら無し', () => expect(days(null, day), isNull));
+
+    test('月またぎ、年またぎ、うるう日をまたいで暦の日数を数える', () {
+      expect(days(const Day(2026, 3, 1), const Day(2026, 2, 27)), 2);
+      expect(days(const Day(2028, 3, 1), const Day(2028, 2, 27)), 3);
+      expect(days(const Day(2027, 1, 2), const Day(2026, 12, 31)), 2);
+      expect(days(const Day(2027, 12, 8), day), 365);
+    });
+
+    test('夏時間の日をまたいでもずれない', () {
+      expect(days(const Day(2026, 3, 9), const Day(2026, 3, 8)), 1);
+      expect(days(const Day(2026, 11, 2), const Day(2026, 11, 1)), 1);
+    });
+
+    test('ホーム用の入力に試験日までの日数が入る', () {
+      int? snapshotDays(Day? examDate) => ProgressRules.snapshot(
+        ExamProgress.empty,
+        examWith([1]),
+        const [],
+        day,
+        examDate: examDate,
+      ).daysToExam;
+      expect(snapshotDays(const Day(2026, 12, 26)), 18);
+      expect(snapshotDays(day), 0);
+      expect(snapshotDays(const Day(2026, 12, 1)), isNull);
+      expect(snapshotDays(null), isNull);
+    });
+  });
 }

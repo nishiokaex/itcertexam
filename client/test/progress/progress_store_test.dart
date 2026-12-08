@@ -51,6 +51,19 @@ void main() {
     expect(encoded(await _launch().load('exam-a')), encoded(_b));
   });
 
+  test('削除すると再起動後も未学習で、ほかの試験は残る', () async {
+    await _launch().save('exam-a', _a);
+    await _launch().save('exam-b', _b);
+    await _launch().remove('exam-a');
+    expect((await _launch().load('exam-a')).sections, isEmpty);
+    expect(encoded(await _launch().load('exam-b')), encoded(_b));
+  });
+
+  test('保存が無いものを削除しても投げない', () async {
+    await _launch().remove('never-saved');
+    expect((await _launch().load('never-saved')).sections, isEmpty);
+  });
+
   test('壊れたデータでも読めて、次の保存で直る', () async {
     useInMemoryPreferences(saved: {'exam-a': '{"version": 1, broken'});
     expect((await _launch().load('exam-a')).sections, isEmpty);

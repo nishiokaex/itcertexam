@@ -195,6 +195,38 @@ void main() {
     expect(find.textContaining('試験まで'), findsNothing);
   });
 
+  testWidgets('試験日が今日なら「試験は今日」、明日なら「試験まで1日」', (tester) async {
+    Future<void> pumpWithDays(int days, {String lang = 'ja'}) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pumpHome(
+        tester,
+        lang: lang,
+        overrides: [
+          currentExamProvider.overrideWith((ref) async => _exam),
+          progressSnapshotProvider.overrideWith(
+            (ref) async => ProgressSnapshot(
+              sections: const {},
+              streak: 0,
+              daysToExam: days,
+              reviewQuestionCount: 0,
+            ),
+          ),
+        ],
+      );
+    }
+
+    await pumpWithDays(0);
+    expect(find.text('試験は今日'), findsOneWidget);
+    expect(find.textContaining('試験まで'), findsNothing);
+    await pumpWithDays(1);
+    expect(find.text('試験まで1日'), findsOneWidget);
+    await pumpWithDays(0, lang: 'en');
+    expect(find.text('Exam today'), findsOneWidget);
+    expect(find.textContaining('days to exam'), findsNothing);
+    await pumpWithDays(1, lang: 'en');
+    expect(find.text('1 day to exam'), findsOneWidget);
+  });
+
   testWidgets('英語では英語の文言だけを出す', (tester) async {
     await pumpHome(tester, overrides: _fakeData, lang: 'en');
     for (final text in [

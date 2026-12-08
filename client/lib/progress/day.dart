@@ -26,6 +26,9 @@ class Day implements Comparable<Day> {
   final int month;
   final int day;
 
+  /// 端末の暦の0時。表示と日付選択に使う。
+  DateTime toDateTime() => DateTime(year, month, day);
+
   DateTime get _utc => DateTime.utc(year, month, day);
 
   /// [other] までの日数。UTC の暦で数えるので、夏時間の日もずれない。

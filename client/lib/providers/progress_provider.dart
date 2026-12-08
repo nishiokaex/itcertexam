@@ -11,6 +11,7 @@ import '../progress/exam_progress.dart';
 import '../progress/progress_rules.dart';
 import '../progress/progress_store.dart';
 import 'content_provider.dart';
+import 'settings_provider.dart';
 
 /// 端末の保存先。テストでは差し替える。
 final sharedPreferencesProvider = Provider<SharedPreferencesAsync>(
@@ -53,6 +54,18 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
       debugPrint('学習データを保存できなかった: $e');
     }
   }
+
+  /// 学習履歴を消して未学習に戻す。設定（試験日、言語）は消さない。
+  /// 記録と同じく、メモリ上の状態を先に更新し、保存の削除に失敗しても進める。
+  Future<void> clear() async {
+    await future;
+    state = const AsyncData(ExamProgress.empty);
+    try {
+      await _store.remove(await _examId);
+    } catch (e) {
+      debugPrint('学習データを削除できなかった: $e');
+    }
+  }
 }
 
 final progressProvider = AsyncNotifierProvider<ProgressNotifier, ExamProgress>(
@@ -63,11 +76,13 @@ final progressProvider = AsyncNotifierProvider<ProgressNotifier, ExamProgress>(
 final progressSnapshotProvider = FutureProvider<ProgressSnapshot>((ref) async {
   final content = await ref.watch(examContentProvider.future);
   final progress = await ref.watch(progressProvider.future);
+  final examDate = await ref.watch(examDateProvider.future);
   final today = Day.fromDateTime(ref.watch(clockProvider)());
   return ProgressRules.snapshot(
     progress,
     content.exam,
     content.questions,
     today,
+    examDate: examDate,
   );
 });

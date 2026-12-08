@@ -21,7 +21,7 @@ class ProgressSnapshot {
   final Map<String, SectionProgress> sections;
   final int streak;
 
-  /// null なら試験までの日数を出さない。
+  /// 試験日が今日なら0。null なら試験までの日数を出さない。
   final int? daysToExam;
 
   /// 続きからの「＋復習N問」。

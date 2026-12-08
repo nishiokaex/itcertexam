@@ -28,7 +28,7 @@ class HomeHeader extends StatelessWidget {
               ),
               if (model.daysToExam case final days?)
                 Text(
-                  l10n.daysToExam(days),
+                  days == 0 ? l10n.examToday : l10n.daysToExam(days),
                   style: const TextStyle(
                     fontSize: 14,
                     color: AppColors.textSecondary,

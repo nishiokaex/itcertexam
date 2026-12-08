@@ -2,7 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../providers/locale_provider.dart';
+import '../../providers/settings_provider.dart';
+import '../../settings/app_settings.dart';
 import '../../theme/app_colors.dart';
 
 /// もう一方の言語の名前を出し、タップでアプリの表示言語をその言語に変える。
@@ -13,10 +14,10 @@ class LanguageSwitch extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final (target, label) = Localizations.localeOf(context).languageCode == 'ja'
-        ? ('en', l10n.languageEn)
-        : ('ja', l10n.languageJa);
+        ? (AppLanguage.en, l10n.languageEn)
+        : (AppLanguage.ja, l10n.languageJa);
     return TextButton.icon(
-      onPressed: () => ref.read(localeProvider.notifier).set(Locale(target)),
+      onPressed: () => ref.read(settingsProvider.notifier).setLanguage(target),
       style: TextButton.styleFrom(
         minimumSize: const Size(44, 44),
         foregroundColor: AppColors.primary,

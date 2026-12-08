@@ -22,6 +22,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get languageEn => 'English';
 
   @override
+  String get languageSystem => '端末設定';
+
+  @override
   String get navHome => 'ホーム';
 
   @override
@@ -143,4 +146,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get practiceBackHome => 'ホームへ戻る';
+
+  @override
+  String get examToday => '試験は今日';
+
+  @override
+  String get profileExamDate => '試験日';
+
+  @override
+  String get examDateNotSet => '未設定';
+
+  @override
+  String get examDateSet => '設定する';
+
+  @override
+  String get examDateChange => '変更';
+
+  @override
+  String get examDateClear => '試験日を消す';
+
+  @override
+  String get examDatePassed => '試験日を過ぎました';
+
+  @override
+  String get examDatePickerHelp => '試験日を選ぶ';
+
+  @override
+  String examDateValue(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get profileBadges => '章バッジ';
+
+  @override
+  String get badgeEarned => '獲得済み';
+
+  @override
+  String get badgeNotEarned => '未獲得';
+
+  @override
+  String get profileSettings => '設定';
+
+  @override
+  String get historyDelete => '学習履歴の削除';
+
+  @override
+  String get historyDeleteHint => '習熟度、バッジ、ストリークを消します';
+
+  @override
+  String get historyDeleteTitle => '学習履歴を削除しますか？';
+
+  @override
+  String get historyDeleteBody =>
+      '習熟度、章バッジ、ストリーク、間違えた問題がすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。';
+
+  @override
+  String get historyDeleteCancel => 'キャンセル';
+
+  @override
+  String get historyDeleteConfirm => '削除する';
+
+  @override
+  String get historyDeleted => '学習履歴を削除しました';
 }

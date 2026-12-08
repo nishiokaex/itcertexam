@@ -6,8 +6,10 @@ import 'package:itcertexam/providers/home_provider.dart';
 import 'package:itcertexam/providers/progress_provider.dart';
 
 import 'home/fixtures.dart';
+import 'preferences.dart';
 
 Future<void> pumpApp(WidgetTester tester, Locale device) async {
+  useInMemoryPreferences();
   tester.platformDispatcher.localesTestValue = [device];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   await tester.pumpWidget(
