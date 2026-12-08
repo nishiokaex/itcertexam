@@ -1406,6 +1406,1338 @@
         "en": "Automating the building and changing of infrastructure with code or templates lets you run the same steps repeatedly and accurately, reducing operational effort and human error. AWS CloudFormation is a typical example."
       },
       "references": ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"]
+    },
+    {
+      "id": "q0041",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "開発者が、特定の Amazon S3 バケットにあるオブジェクトを読み取るだけでよい。最小権限の原則に沿った権限の与え方はどれか。",
+        "en": "A developer only needs to read objects in one specific Amazon S3 bucket. Which way of granting permissions follows the principle of least privilege?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "そのバケットのオブジェクトを読み取る操作だけを許可するポリシーを付ける", "en": "Attach a policy that allows only reading objects in that bucket." },
+          "explanation": { "ja": "正解。作業に必要な操作と対象のリソースだけを許可している。", "en": "Correct. It allows only the actions and the resource that the task requires." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AdministratorAccess ポリシーを付け、作業が終わったら外す", "en": "Attach the AdministratorAccess policy and remove it when the work is done." },
+          "explanation": { "ja": "管理者権限は、必要な範囲を大きく超える。一時的でも最小権限にはならない。", "en": "Administrator permissions go far beyond what is needed. Granting them temporarily is still not least privilege." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "すべての S3 バケットに対するすべての操作を許可するポリシーを付ける", "en": "Attach a policy that allows all actions on all S3 buckets." },
+          "explanation": { "ja": "書き込みや削除、ほかのバケットへのアクセスまで許可してしまい、必要以上の権限になる。", "en": "This also allows writing, deleting, and access to other buckets, which is more than needed." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "ルートユーザーのサインイン情報を渡して作業してもらう", "en": "Give the developer the root user's sign-in credentials." },
+          "explanation": { "ja": "ルートユーザーはアカウントのすべての権限を持ち、認証情報は共有しない。", "en": "The root user has full access to the account, and its credentials must not be shared." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "最小権限の原則では、作業に必要な操作を、必要なリソースに対してだけ許可する。AWS は IAM のベストプラクティスとしてこれを推奨している。",
+        "en": "The principle of least privilege means allowing only the actions needed for a task, on only the resources it needs. AWS recommends this as an IAM best practice."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"]
+    },
+    {
+      "id": "q0042",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "経理部の10人の IAM ユーザーに同じ権限を与えたい。人の異動があっても権限を管理しやすくする方法として、最も適したものはどれか。",
+        "en": "A company wants to give the same permissions to 10 IAM users in its accounting department, in a way that stays easy to manage when people join or leave. Which approach is most appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "経理用の IAM グループにポリシーを付け、10人のユーザーをグループに追加する", "en": "Attach a policy to an IAM group for accounting and add the 10 users to the group." },
+          "explanation": { "ja": "正解。グループの権限はメンバー全員に適用され、異動時はグループへの追加や削除だけで済む。", "en": "Correct. The group's permissions apply to every member, and changes only require adding users to or removing them from the group." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "IAM ユーザーを1つだけ作り、10人でサインイン情報を共有する", "en": "Create a single IAM user and have all 10 people share its sign-in credentials." },
+          "explanation": { "ja": "認証情報の共有は推奨されない。誰が操作したかも区別できなくなる。", "en": "Sharing credentials is not recommended, and it becomes impossible to tell who performed an action." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "10人のユーザーを VPC のセキュリティグループに追加する", "en": "Add the 10 users to a VPC security group." },
+          "explanation": { "ja": "セキュリティグループはインスタンスなどへの通信を制御する仮想ファイアウォールで、IAM ユーザーは追加できない。", "en": "A security group is a virtual firewall that controls traffic to resources such as instances. IAM users cannot be added to it." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "10人の IAM ユーザーを AWS Organizations の組織単位（OU）に追加する", "en": "Add the 10 IAM users to an organizational unit (OU) in AWS Organizations." },
+          "explanation": { "ja": "OU にまとめるのは AWS アカウントで、IAM ユーザーではない。", "en": "OUs group AWS accounts, not IAM users." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "IAM グループは IAM ユーザーの集まりで、グループに付けたポリシーの権限がメンバー全員に与えられる。同じ職務のユーザーの権限をまとめて管理できる。",
+        "en": "An IAM group is a collection of IAM users, and a policy attached to the group gives its permissions to every member. This lets you manage permissions for users with the same job function together."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"]
+    },
+    {
+      "id": "q0043",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 インスタンスで動くアプリケーションが、Amazon DynamoDB のテーブルにデータを書き込む。AWS の認証情報の扱いとして、AWS が推奨する方法はどれか。",
+        "en": "An application running on an Amazon EC2 instance writes data to an Amazon DynamoDB table. Which way of handling AWS credentials does AWS recommend?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "IAM ユーザーのアクセスキーをアプリケーションのソースコードに直接書く", "en": "Write an IAM user's access keys directly into the application's source code." },
+          "explanation": { "ja": "長期の認証情報をコードに書くと、漏えいの危険が大きい。", "en": "Putting long-term credentials in code creates a high risk of leaking them." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "必要な権限を持つ IAM ロールをインスタンスに関連付ける", "en": "Associate an IAM role with the required permissions with the instance." },
+          "explanation": { "ja": "正解。ロールが一時的な認証情報を提供するため、長期の認証情報をインスタンスに置かなくてよい。", "en": "Correct. The role supplies temporary credentials, so no long-term credentials need to be stored on the instance." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "ルートユーザーのアクセスキーを作り、インスタンスの環境変数に設定する", "en": "Create access keys for the root user and set them as environment variables on the instance." },
+          "explanation": { "ja": "ルートユーザーのアクセスキーは作らないことが推奨され、アプリケーションに使うものでもない。", "en": "AWS recommends not creating root user access keys, and they are not meant for applications." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "IAM ユーザーのアクセスキーを、インスタンスのユーザーデータに書いておく", "en": "Store an IAM user's access keys in the instance's user data." },
+          "explanation": { "ja": "ユーザーデータに長期の認証情報を置くことになり、漏えいの危険がある。", "en": "This still stores long-term credentials on the instance and risks exposing them." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "EC2 上のアプリケーションには IAM ロールを使う。ロールは自動で更新される一時的な認証情報を提供するので、アクセスキーを配布したり保管したりする必要がない。",
+        "en": "Use an IAM role for applications on EC2. The role provides temporary credentials that are rotated automatically, so there is no need to distribute or store access keys."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html"]
+    },
+    {
+      "id": "q0044",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "開発用の AWS アカウントにいるユーザーが、本番用の別の AWS アカウントのリソースを操作する必要がある。本番アカウントに IAM ユーザーを作らずにアクセスさせる方法はどれか。",
+        "en": "Users in a development AWS account need to work with resources in a separate production AWS account. How can they get access without creating IAM users in the production account?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "本番アカウントのルートユーザーのパスワードを開発者に伝える", "en": "Tell the developers the password of the production account's root user." },
+          "explanation": { "ja": "ルートユーザーの認証情報は共有しない。すべての権限を与えることにもなる。", "en": "Root user credentials must not be shared, and this would grant full access." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "2つのアカウントの VPC をピアリング接続する", "en": "Connect the VPCs of the two accounts with VPC peering." },
+          "explanation": { "ja": "VPC ピアリングはネットワークをつなぐ機能で、IAM の権限は与えない。", "en": "VPC peering connects networks. It does not grant IAM permissions." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "本番アカウントに IAM ロールを作り、開発アカウントのユーザーが引き受けられるよう信頼関係を設定する", "en": "Create an IAM role in the production account and configure its trust so that the development account's users can assume it." },
+          "explanation": { "ja": "正解。ユーザーはロールを引き受けて、一時的な認証情報で本番アカウントのリソースを操作できる。", "en": "Correct. Users assume the role and work with the production resources using temporary credentials." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "本番アカウントの IAM グループに、開発アカウントの IAM ユーザーを追加する", "en": "Add the development account's IAM users to an IAM group in the production account." },
+          "explanation": { "ja": "IAM グループに入れられるのは、同じアカウントの IAM ユーザーだけである。", "en": "An IAM group can contain only IAM users from its own account." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "アカウントをまたぐアクセスには IAM ロールを使う。アクセスされる側のアカウントでロールを作り、信頼する相手のアカウントを指定すると、相手のユーザーはロールを引き受けて一時的に操作できる。",
+        "en": "Use IAM roles for cross-account access. You create a role in the account being accessed and specify the trusted account. Users in that account can then assume the role and act with temporary credentials."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html", "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"]
+    },
+    {
+      "id": "q0045",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "社員は社内の ID プロバイダーのアカウントを持っている。そのアカウントを使い、複数の AWS アカウントと業務用のアプリケーションに一元的にサインインさせたい。使うサービスはどれか。",
+        "en": "Employees already have accounts in the company's identity provider. The company wants them to use those accounts to sign in centrally to multiple AWS accounts and business applications. Which service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Secrets Manager", "en": "AWS Secrets Manager" },
+          "explanation": { "ja": "パスワードや API キーなどのシークレットを保管し、ローテーションするサービスである。", "en": "It stores and rotates secrets such as passwords and API keys." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Key Management Service（AWS KMS）", "en": "AWS Key Management Service (AWS KMS)" },
+          "explanation": { "ja": "データの暗号化に使う鍵を作成し、管理するサービスである。", "en": "It creates and manages keys used to encrypt data." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Cognito", "en": "Amazon Cognito" },
+          "explanation": { "ja": "自社のウェブアプリやモバイルアプリの利用者向けにサインイン機能を提供するサービスで、従業員を複数の AWS アカウントにサインインさせるためのものではない。", "en": "It provides sign-in for users of your own web and mobile apps. It is not for signing employees in to multiple AWS accounts." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS IAM Identity Center", "en": "AWS IAM Identity Center" },
+          "explanation": { "ja": "正解。既存の ID プロバイダーとつなぎ、従業員に複数の AWS アカウントとアプリケーションへのアクセスを与えられる。", "en": "Correct. It connects to an existing identity provider and gives the workforce access to multiple AWS accounts and applications." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "IAM Identity Center は、従業員を AWS アカウントやアプリケーションにつなぐサービスである。既存の ID プロバイダーのユーザーとグループを同期して使える（フェデレーション）。",
+        "en": "IAM Identity Center connects workforce users to AWS accounts and applications. It can synchronize users and groups from an existing identity provider (federation)."
+      },
+      "references": ["https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"]
+    },
+    {
+      "id": "q0046",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "アプリケーションが使うデータベースのパスワードを、ソースコードに書かずに安全に保管し、定期的に自動でローテーションしたい。使うサービスはどれか。",
+        "en": "A company wants to store the database password used by its application securely, without writing it in the source code, and rotate it automatically on a schedule. Which service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Secrets Manager", "en": "AWS Secrets Manager" },
+          "explanation": { "ja": "正解。データベースの認証情報などのシークレットを保管し、自動でローテーションできる。", "en": "Correct. It stores secrets such as database credentials and can rotate them automatically." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Certificate Manager（ACM）", "en": "AWS Certificate Manager (ACM)" },
+          "explanation": { "ja": "SSL/TLS 証明書を発行し、管理するサービスである。", "en": "It issues and manages SSL/TLS certificates." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "IAM のアカウントパスワードポリシー", "en": "The IAM account password policy" },
+          "explanation": { "ja": "IAM ユーザーのパスワードの条件を決める設定で、データベースのパスワードは保管しない。", "en": "It sets requirements for IAM users' passwords. It does not store database passwords." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "リソースの設定とその変化を記録し、評価するサービスである。", "en": "It records and evaluates resource configurations and their changes." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "Secrets Manager は、データベースの認証情報や API キーなどのシークレットを保管し、取得とローテーションを管理する。認証情報をコードに直接書く必要がなくなる。",
+        "en": "Secrets Manager stores secrets such as database credentials and API keys and manages their retrieval and rotation. You no longer need to hard-code credentials."
+      },
+      "references": ["https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html", "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"]
+    },
+    {
+      "id": "q0047",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "AWS Organizations に属していない単独の AWS アカウントで、ルートユーザーでサインインしないと実行できない作業はどれか。",
+        "en": "In a standalone AWS account that is not part of AWS Organizations, which task can be performed only by signing in as the root user?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "IAM ユーザーを作成する", "en": "Create an IAM user" },
+          "explanation": { "ja": "必要な権限を持つ IAM ユーザーやロールでも実行できる。", "en": "An IAM user or role with the required permissions can do this." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS アカウントを閉鎖する", "en": "Close the AWS account" },
+          "explanation": { "ja": "正解。Organizations に属さない単独のアカウントを閉鎖するには、ルートユーザーの認証情報が必要である。", "en": "Correct. Closing a standalone account that is not part of Organizations requires root user credentials." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon EC2 インスタンスを起動する", "en": "Launch an Amazon EC2 instance" },
+          "explanation": { "ja": "必要な権限を持つ IAM の ID で実行できる。", "en": "An IAM identity with the required permissions can do this." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon S3 バケットを作成する", "en": "Create an Amazon S3 bucket" },
+          "explanation": { "ja": "必要な権限を持つ IAM の ID で実行できる。", "en": "An IAM identity with the required permissions can do this." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "一部の作業はルートユーザーでしか行えない。単独アカウントの閉鎖や、ルートユーザーのメールアドレスとパスワードの変更などがある。それ以外の日常の作業は IAM の ID で行う。",
+        "en": "Some tasks can be performed only by the root user, such as closing a standalone account or changing the root user's email address and password. Use IAM identities for other everyday tasks."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"]
+    },
+    {
+      "id": "q0048",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "IAM ユーザーのパスワードに最小文字数や記号の使用を義務付け、一定期間ごとに変更させたい。使う機能はどれか。",
+        "en": "A company wants to require a minimum length and symbols in IAM users' passwords, and make users change them periodically. Which feature should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "各 IAM ユーザーに多要素認証（MFA）を設定する", "en": "Set up multi-factor authentication (MFA) for each IAM user." },
+          "explanation": { "ja": "MFA は認証の要素を増やすもので、パスワードの文字数や変更期間は決められない。", "en": "MFA adds an authentication factor. It does not set password length or rotation periods." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS CloudTrail を有効にする", "en": "Turn on AWS CloudTrail." },
+          "explanation": { "ja": "CloudTrail は API の呼び出しなどの操作を記録するサービスで、パスワードの条件は決めない。", "en": "CloudTrail records activity such as API calls. It does not set password rules." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "IAM のアカウントパスワードポリシーを設定する", "en": "Set the IAM account password policy." },
+          "explanation": { "ja": "正解。パスワードの複雑さの条件と、変更が必要になるまでの期間を指定できる。", "en": "Correct. It lets you specify complexity requirements and mandatory rotation periods for passwords." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "IAM ロールの信頼ポリシーに条件を書く", "en": "Add conditions to an IAM role's trust policy." },
+          "explanation": { "ja": "信頼ポリシーは、誰がそのロールを引き受けられるかを決めるもので、IAM ユーザーのパスワードとは関係がない。", "en": "A trust policy defines who can assume the role. It has nothing to do with IAM users' passwords." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "アカウントにパスワードポリシーを設定すると、IAM ユーザーのパスワードの複雑さと変更期間を指定できる。設定しない場合は、AWS の既定のポリシーが適用される。",
+        "en": "Setting a password policy on the account lets you specify complexity requirements and rotation periods for IAM users' passwords. If you do not set one, the default AWS password policy applies."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html"]
+    },
+    {
+      "id": "q0049",
+      "sectionId": "iam",
+      "type": "single",
+      "question": {
+        "ja": "IAM のカスタマー管理ポリシーの説明として正しいものはどれか。",
+        "en": "Which statement correctly describes an IAM customer managed policy?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS が作成して管理し、利用者は内容を変更できない", "en": "AWS creates and manages it, and customers cannot change its contents." },
+          "explanation": { "ja": "これは AWS 管理ポリシーの説明である。", "en": "This describes an AWS managed policy." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "1つの ID だけに埋め込まれ、その ID と1対1の関係を持つ", "en": "It is embedded in a single identity and has a one-to-one relationship with it." },
+          "explanation": { "ja": "これはインラインポリシーの説明である。", "en": "This describes an inline policy." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "インスタンスへの通信を許可するルールで、インスタンスに関連付ける", "en": "It is a set of rules that allows traffic to instances and is associated with them." },
+          "explanation": { "ja": "これはセキュリティグループの説明で、IAM ポリシーではない。", "en": "This describes a security group, not an IAM policy." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "利用者が自分のアカウントで作成して管理し、複数のユーザー、グループ、ロールに付けられる", "en": "Customers create and manage it in their own account, and it can be attached to multiple users, groups, and roles." },
+          "explanation": { "ja": "正解。用途に合わせて作成と更新ができ、更新するとポリシーを付けたすべての ID に反映される。", "en": "Correct. You create and update it for your own use cases, and updates apply to every identity it is attached to." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "IAM のポリシーには、AWS 管理ポリシー、カスタマー管理ポリシー、インラインポリシーがある。カスタマー管理ポリシーは利用者が作る独立したポリシーで、必要な権限だけを細かく定義して複数の ID で使える。",
+        "en": "IAM policies include AWS managed policies, customer managed policies, and inline policies. A customer managed policy is a standalone policy you create, so you can define exactly the permissions you need and reuse it across identities."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"]
+    },
+    {
+      "id": "q0050",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "責任共有モデルで、AWS の責任になるものはどれか。",
+        "en": "Under the shared responsibility model, which task is the responsibility of AWS?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "寿命を迎えたストレージ機器を安全に廃棄する", "en": "Securely decommissioning storage devices that reach the end of their life" },
+          "explanation": { "ja": "正解。データセンターの機器は AWS が管理し、顧客データを保存した媒体は安全に廃棄してから AWS の管理下を離れる。", "en": "Correct. AWS manages data center hardware, and media that stored customer data does not leave AWS control until it is securely decommissioned." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon S3 に保存するデータを分類する", "en": "Classifying the data stored in Amazon S3" },
+          "explanation": { "ja": "自分のデータや資産の分類は利用者の責任である。", "en": "Classifying your own data and assets is the customer's responsibility." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "IAM ユーザーに与える権限を決める", "en": "Deciding what permissions to give IAM users" },
+          "explanation": { "ja": "IAM を使って適切な権限を与えるのは利用者の責任である。", "en": "Using IAM to apply the appropriate permissions is the customer's responsibility." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "自社のアプリケーションのコードの脆弱性を直す", "en": "Fixing vulnerabilities in the company's own application code" },
+          "explanation": { "ja": "利用者が作って AWS 上で動かすアプリケーションは、利用者が管理する。", "en": "Applications that customers build and run on AWS are managed by the customer." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS は、クラウドを動かすハードウェア、ソフトウェア、ネットワーク、施設を守る責任を持つ（クラウドのセキュリティ）。機器の廃棄もその一部である。",
+        "en": "AWS is responsible for protecting the hardware, software, networking, and facilities that run the cloud (security of the cloud). Decommissioning hardware is part of this."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/", "https://aws.amazon.com/trust-center/data-center/our-controls/"]
+    },
+    {
+      "id": "q0051",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 上で自社で管理していたデータベースを、Amazon RDS に移した。この移行で、利用者から AWS の責任に移る作業はどれか。",
+        "en": "A company moved a database it managed itself on Amazon EC2 to Amazon RDS. Which task shifts from the customer to AWS with this move?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "データベースに保存するデータの管理", "en": "Managing the data stored in the database" },
+          "explanation": { "ja": "データの管理は、どのサービスを使っても利用者の責任である。", "en": "Managing data remains the customer's responsibility regardless of the service." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "データベースが動く OS とデータベースエンジンへの修正パッチの適用", "en": "Applying corrective (bug-fix and security) patches to the operating system and database engine that run the database" },
+          "explanation": { "ja": "正解。RDS では、基盤の OS とデータベースエンジンの修正パッチの適用を、AWS がメンテナンスとして行う。", "en": "Correct. With RDS, AWS applies corrective patches to the underlying operating system and database engine as maintenance." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "データベースにアクセスできる IAM の ID の権限設定", "en": "Configuring permissions for the IAM identities that can access the database" },
+          "explanation": { "ja": "IAM の権限を設定するのは引き続き利用者である。", "en": "The customer still configures IAM permissions." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "データベースへの通信を許可するセキュリティグループのルール設定", "en": "Setting security group rules that allow traffic to the database" },
+          "explanation": { "ja": "セキュリティグループの設定は、RDS でも利用者が行う。", "en": "The customer configures security groups with RDS as well." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "マネージドサービスを使うほど、AWS が受け持つ範囲が広がる。RDS では OS やデータベースエンジンの修正パッチの適用を AWS が行うが、データやアクセスの管理は利用者に残る。",
+        "en": "The more managed the service, the more AWS takes on. With RDS, AWS applies corrective patches to the operating system and database engine, but managing data and access stays with the customer."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html", "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html"]
+    },
+    {
+      "id": "q0052",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "AWS Lambda を使うとき、責任共有モデルで利用者の責任になるものはどれか。",
+        "en": "When using AWS Lambda, which task is the customer's responsibility under the shared responsibility model?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "関数を動かすサーバーの物理的な保守", "en": "Physical maintenance of the servers that run the functions" },
+          "explanation": { "ja": "サーバーなどのハードウェアは AWS が管理する。", "en": "AWS manages hardware such as servers." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "関数の実行環境を支える仮想化の基盤の保守", "en": "Maintaining the virtualization layer behind the execution environment" },
+          "explanation": { "ja": "仮想化の基盤はクラウドを動かすインフラの一部で、AWS が保守する。", "en": "The virtualization layer is part of the infrastructure that runs the cloud, and AWS maintains it." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "関数のコードと、関数に与える権限の管理", "en": "Managing the function code and the permissions given to the function" },
+          "explanation": { "ja": "正解。利用者は自分のコードと、IAM で関数に与える権限に責任を持つ。", "en": "Correct. The customer is responsible for their own code and the IAM permissions given to the function." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "関数を動かすサーバーのホスト OS の更新", "en": "Updating the host operating system of the servers that run the functions" },
+          "explanation": { "ja": "Lambda では、サーバーとその OS を AWS が管理する。", "en": "With Lambda, AWS manages the servers and their operating systems." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Lambda のようなサーバーレスのサービスでは、サーバーや OS の管理は AWS が受け持つ。利用者は、コード、データ、アクセス権限の管理に責任を持つ。",
+        "en": "With a serverless service such as Lambda, AWS manages the servers and operating systems. The customer is responsible for their code, data, and access permissions."
+      },
+      "references": ["https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html", "https://aws.amazon.com/compliance/shared-responsibility-model/"]
+    },
+    {
+      "id": "q0053",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "責任共有モデルで、AWS と利用者がそれぞれの立場で実施する共有の統制（Shared Controls）の例はどれか。",
+        "en": "Under the shared responsibility model, which is an example of a shared control that AWS and the customer each implement in their own context?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "物理的および環境的な統制", "en": "Physical and environmental controls" },
+          "explanation": { "ja": "利用者が AWS から完全に引き継ぐ統制（継承される統制）の例である。", "en": "This is an inherited control, which the customer fully inherits from AWS." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "データセンターへの入館の管理", "en": "Controlling entry to the data centers" },
+          "explanation": { "ja": "データセンターの物理的なセキュリティは AWS だけの責任である。", "en": "Physical security of the data centers is solely the responsibility of AWS." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "データセンターの電源設備の冗長化", "en": "Making data center power systems redundant" },
+          "explanation": { "ja": "施設の電源設備は AWS が設計し、運用する。", "en": "AWS designs and operates the facilities' power systems." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "意識向上とトレーニング", "en": "Awareness and training" },
+          "explanation": { "ja": "正解。AWS は自社の従業員を、利用者は自社の従業員をトレーニングする。", "en": "Correct. AWS trains its own employees, and the customer must train its own employees." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "共有の統制は、インフラ層と利用者の層の両方に、別々の立場で適用される。例として、パッチ管理、構成管理、意識向上とトレーニングがある。",
+        "en": "Shared controls apply to both the infrastructure layer and the customer layer, in separate contexts. Examples are patch management, configuration management, and awareness and training."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+    },
+    {
+      "id": "q0054",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "Amazon S3 バケットのデータが誤ってインターネットに公開されないようにしたい。責任共有モデルで、この設定に責任を持つのは誰か。",
+        "en": "A company wants to make sure the data in its Amazon S3 buckets is not accidentally exposed to the internet. Under the shared responsibility model, who is responsible for this configuration?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "利用者。バケットポリシーやパブリックアクセスのブロックなどを設定する", "en": "The customer, by configuring settings such as bucket policies and Block Public Access." },
+          "explanation": { "ja": "正解。データへのアクセス権限の管理は、利用者の責任である。", "en": "Correct. Managing access permissions to data is the customer's responsibility." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS。S3 はマネージドサービスなので、アクセスの設定も AWS が行う", "en": "AWS, because S3 is a managed service, so AWS also configures access." },
+          "explanation": { "ja": "S3 では AWS がインフラを運用するが、誰がデータにアクセスできるかの設定は利用者が行う。", "en": "AWS operates the infrastructure for S3, but the customer configures who can access the data." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS のサポートチーム。利用者の依頼を受けて公開範囲を決める", "en": "The AWS Support team, which decides the access scope at the customer's request." },
+          "explanation": { "ja": "AWS サポートは利用者の代わりにデータの公開範囲を決めない。", "en": "AWS Support does not decide data access on the customer's behalf." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS と利用者の両方。どちらかが設定すればよい", "en": "Both AWS and the customer; either one can configure it." },
+          "explanation": { "ja": "アクセスの設定は共有の責任ではなく、利用者が行う。", "en": "Access configuration is not a shared task. The customer performs it." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "S3 のような抽象化されたサービスでも、データの管理と、IAM やバケットの設定による適切な権限の付与は利用者の責任である。",
+        "en": "Even with abstracted services such as S3, managing data and applying appropriate permissions through IAM and bucket settings are the customer's responsibility."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"]
+    },
+    {
+      "id": "q0055",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 インスタンスで Web サーバーを動かしている。インスタンスに届く通信を必要なポートだけに制限する設定は、責任共有モデルで誰の責任か。",
+        "en": "A company runs a web server on an Amazon EC2 instance. Under the shared responsibility model, who is responsible for configuring the instance to accept traffic only on the required ports?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS。ネットワークはクラウドのインフラの一部だから", "en": "AWS, because the network is part of the cloud infrastructure." },
+          "explanation": { "ja": "AWS はネットワークのインフラを守るが、インスタンスへの通信を許可するルールは利用者が決める。", "en": "AWS protects the network infrastructure, but the customer decides which traffic is allowed to the instance." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "利用者。セキュリティグループのルールを設定する", "en": "The customer, by configuring the security group rules." },
+          "explanation": { "ja": "正解。EC2 では、AWS が提供するファイアウォールであるセキュリティグループの設定は利用者が行う。", "en": "Correct. With EC2, the customer configures the security group, the firewall that AWS provides." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS。セキュリティグループは AWS が提供する機能だから", "en": "AWS, because security groups are a feature that AWS provides." },
+          "explanation": { "ja": "機能は AWS が提供するが、そのルールの設定は利用者の責任である。", "en": "AWS provides the feature, but configuring its rules is the customer's responsibility." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS。インスタンスの起動時に、必要なポートを自動で判断して設定する", "en": "AWS, which automatically determines and configures the required ports when the instance launches." },
+          "explanation": { "ja": "AWS は利用者のアプリケーションが使うポートを判断しない。許可するポートは利用者が設定する。", "en": "AWS does not determine which ports a customer's application uses. The customer configures the allowed ports." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "EC2 のような IaaS では、利用者はゲスト OS やアプリケーションに加えて、各インスタンスのセキュリティグループの設定にも責任を持つ。",
+        "en": "With IaaS such as EC2, the customer is responsible for the guest operating system and applications, and also for configuring the security group of each instance."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html"]
+    },
+    {
+      "id": "q0056",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "責任共有モデルにおける利用者の責任の説明として、正しいものはどれか。",
+        "en": "Which statement about the customer's responsibilities under the shared responsibility model is correct?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "どの AWS サービスを使っても、利用者の責任の範囲は同じである", "en": "The scope of the customer's responsibility is the same for every AWS service." },
+          "explanation": { "ja": "利用者の責任は、選ぶサービスによって変わる。", "en": "The customer's responsibility changes depending on the services chosen." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS のサービスを使えば、セキュリティとコンプライアンスの責任はすべて AWS に移る", "en": "Using AWS services moves all responsibility for security and compliance to AWS." },
+          "explanation": { "ja": "利用者には、データや権限の管理など、クラウドの中のセキュリティの責任が残る。", "en": "The customer keeps responsibility for security in the cloud, such as managing data and permissions." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "選ぶサービスによって変わり、管理が抽象化されたサービスほど利用者の作業は少なくなる", "en": "It varies by the services chosen, and the more abstracted the service, the less work the customer has." },
+          "explanation": { "ja": "正解。EC2 のような IaaS では利用者の設定作業が多く、S3 のような抽象化されたサービスでは AWS が OS やプラットフォームを運用する。", "en": "Correct. IaaS such as EC2 requires more configuration by the customer, while for abstracted services such as S3, AWS operates the operating system and platform." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "利用者は、AWS のデータセンターの物理的なセキュリティも一部受け持つ", "en": "The customer also takes on part of the physical security of AWS data centers." },
+          "explanation": { "ja": "データセンターの物理的なセキュリティは AWS の責任である。", "en": "Physical security of the data centers is the responsibility of AWS." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "利用者の責任は、使うサービスや、サービスを自社の環境にどう組み込むか、適用される法令などによって変わる。サービスを選ぶときは、自分が何を受け持つかを確かめる。",
+        "en": "The customer's responsibility depends on the services used, how they are integrated into the customer's environment, and applicable laws and regulations. When choosing services, check what you are responsible for."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+    },
+    {
+      "id": "q0057",
+      "sectionId": "shared-responsibility",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 インスタンスにつなぐ Amazon EBS ボリュームに機密データを保存する。保存時の暗号化について、責任共有モデルで正しいものはどれか。",
+        "en": "A company stores sensitive data on Amazon EBS volumes attached to its Amazon EC2 instances. Under the shared responsibility model, which statement about encryption at rest is correct?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "暗号化はインフラの一部なので、AWS がデータの機密度を判断して設定する", "en": "Encryption is part of the infrastructure, so AWS judges the data's sensitivity and configures it." },
+          "explanation": { "ja": "AWS は利用者のデータの機密度を判断しない。データの分類と暗号化の方法は利用者が決める。", "en": "AWS does not judge the sensitivity of customer data. The customer classifies data and decides how to encrypt it." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "EBS では暗号化を利用できないので、責任は誰にもない", "en": "EBS does not support encryption, so no one is responsible." },
+          "explanation": { "ja": "EBS はボリュームの暗号化に対応している。", "en": "EBS supports volume encryption." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "データセンターが物理的に守られているので、暗号化を考える必要はない", "en": "Because the data centers are physically protected, encryption does not need to be considered." },
+          "explanation": { "ja": "物理的なセキュリティは AWS の責任だが、データの保護方法を決めるのは利用者である。", "en": "Physical security is the responsibility of AWS, but the customer decides how to protect its data." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "暗号化を使うかどうかを決めて設定するのは、利用者の責任である", "en": "Deciding whether to use encryption and configuring it is the customer's responsibility." },
+          "explanation": { "ja": "正解。AWS は暗号化の機能を提供し、利用者はデータの暗号化の方法を選んで設定する。", "en": "Correct. AWS provides encryption features, and the customer chooses and configures how its data is encrypted." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "利用者は、暗号化の選択を含めて自分のデータを管理する責任を持つ。EBS では、ボリュームの暗号化を有効にするかどうかを利用者が設定する。",
+        "en": "The customer is responsible for managing its data, including encryption options. With EBS, the customer configures whether volume encryption is turned on."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/", "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"]
+    },
+    {
+      "id": "q0058",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "保管中のデータの暗号化（encryption at rest）に当たるものはどれか。",
+        "en": "Which is an example of encryption at rest?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS KMS のキーで Amazon EBS ボリュームを暗号化する", "en": "Encrypting an Amazon EBS volume with an AWS KMS key" },
+          "explanation": { "ja": "正解。ディスクに保存されるデータを暗号化する。", "en": "Correct. It encrypts the data stored on the volume." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "クライアントとウェブサーバーの間の通信を TLS で保護する", "en": "Protecting traffic between clients and a web server with TLS" },
+          "explanation": { "ja": "通信経路上のデータを守る転送中の暗号化であり、保管中の暗号化ではない。", "en": "This protects data in transit, not data at rest." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "IAM ユーザーのパスワードに複雑さの要件を設ける", "en": "Setting complexity requirements for IAM user passwords" },
+          "explanation": { "ja": "認証情報の強度を高める設定で、データの暗号化ではない。", "en": "It strengthens credentials and does not encrypt data." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "VPN 接続でオンプレミスと VPC をつなぐ", "en": "Connecting on-premises and a VPC with a VPN connection" },
+          "explanation": { "ja": "通信経路を暗号化する転送中の保護であり、保管中の暗号化ではない。", "en": "It protects data in transit over the network, not data at rest." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "保管中の暗号化は、ストレージに書き込まれたデータを暗号化する仕組みで、AWS KMS のキーで EBS ボリュームや S3 オブジェクトなどを暗号化できる。TLS や VPN は転送中の暗号化である。",
+        "en": "Encryption at rest encrypts data written to storage. You can use AWS KMS keys to encrypt resources such as EBS volumes and S3 objects. TLS and VPN protect data in transit."
+      },
+      "references": ["https://docs.aws.amazon.com/kms/latest/developerguide/overview.html", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"]
+    },
+    {
+      "id": "q0059",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "ブラウザとウェブアプリケーションの間の通信を暗号化（encryption in transit）したい。適切な対応はどれか。",
+        "en": "You want to encrypt traffic between browsers and a web application (encryption in transit). Which action is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "EBS ボリュームを AWS KMS のキーで暗号化する", "en": "Encrypt the EBS volume with an AWS KMS key" },
+          "explanation": { "ja": "ボリューム上のデータを守る保管中の暗号化で、ブラウザとの通信は暗号化されない。", "en": "It protects data at rest on the volume and does not encrypt traffic from browsers." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "ロードバランサーで HTTPS を有効にし、AWS Certificate Manager（ACM）の証明書を使う", "en": "Enable HTTPS on the load balancer and use an AWS Certificate Manager (ACM) certificate" },
+          "explanation": { "ja": "正解。TLS 証明書を使って HTTPS で通信を暗号化する。", "en": "Correct. It encrypts traffic with HTTPS by using a TLS certificate." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon S3 バケットでサーバー側の暗号化を有効にする", "en": "Enable server-side encryption on an Amazon S3 bucket" },
+          "explanation": { "ja": "保存されるオブジェクトを守る保管中の暗号化で、通信は暗号化されない。", "en": "It protects stored objects at rest and does not encrypt traffic." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon RDS のストレージ暗号化を有効にする", "en": "Enable storage encryption on Amazon RDS" },
+          "explanation": { "ja": "データベースのストレージ上のデータを守る保管中の暗号化で、ブラウザとの通信は対象外。", "en": "It protects database storage at rest and does not cover browser traffic." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "転送中の暗号化は、通信経路上のデータを TLS などで守る。ロードバランサーで HTTPS を有効にし、ACM の証明書を使うと実現できる。ほかの選択肢は保管中の暗号化である。",
+        "en": "Encryption in transit protects data on the network with TLS or similar. You can enable HTTPS on the load balancer with an ACM certificate. The other options are encryption at rest."
+      },
+      "references": ["https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html", "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"]
+    },
+    {
+      "id": "q0060",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "昨日、あるセキュリティグループが変更された。いつ、どのユーザーが、どの API 呼び出しで変更したかを調べたい。使うサービスはどれか。",
+        "en": "A security group was changed yesterday. You want to find out when it happened, which user did it, and which API call was used. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "ワークロードのソフトウェアの脆弱性を調べるサービス。", "en": "It scans workloads for software vulnerabilities." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Budgets", "en": "AWS Budgets" },
+          "explanation": { "ja": "コストや使用量の予算を設定して通知するサービス。", "en": "It sets cost and usage budgets and sends alerts." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "正解。アカウント内の API 呼び出しや操作を、誰がいつ行ったかを含めて記録する。", "en": "Correct. It records API calls and actions in your account, including who made them and when." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Route 53", "en": "Amazon Route 53" },
+          "explanation": { "ja": "DNS のサービスで、操作の記録には使わない。", "en": "It is a DNS service and is not used to record actions." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS CloudTrail はアカウント内の API 呼び出しと操作を記録するので、変更の日時、実行者、API 名を追跡できる。監査や調査に使うログの記録先として基本になる。",
+        "en": "AWS CloudTrail records API calls and actions in your account, so you can trace the time, the caller, and the API of a change. It is the basic source of logs for audits and investigations."
+      },
+      "references": ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"]
+    },
+    {
+      "id": "q0061",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "社内のルールで、すべての Amazon S3 バケットで暗号化を有効にする必要がある。リソースの設定を継続的に記録し、このルールに沿っているかを評価したい。使うサービスはどれか。",
+        "en": "Company policy requires encryption on all Amazon S3 buckets. You want to continuously record resource configurations and evaluate whether they follow this rule. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "API 呼び出しや操作を記録するサービスで、設定をルールで評価する用途ではない。", "en": "It records API calls and actions and is not used to evaluate configurations against rules." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Macie", "en": "Amazon Macie" },
+          "explanation": { "ja": "S3 内の機密データを検出して保護するサービスで、リソースの設定履歴は記録しない。", "en": "It discovers sensitive data in S3 and does not record resource configuration history." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Shield", "en": "AWS Shield" },
+          "explanation": { "ja": "DDoS 攻撃からの保護を提供するサービス。", "en": "It provides protection against DDoS attacks." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "正解。リソースの設定と変更を記録し、ルールに沿っているかを評価する。", "en": "Correct. It records resource configurations and changes and evaluates them against rules." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS Config はリソースの設定と変更の履歴を記録し、Config ルールで継続的に評価する。ルールに沿わないリソースを見つけて、ガバナンスやコンプライアンスの確認に使える。",
+        "en": "AWS Config records the configuration history of resources and continuously evaluates them with Config rules. It helps you find noncompliant resources for governance and compliance checks."
+      },
+      "references": ["https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"]
+    },
+    {
+      "id": "q0062",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 インスタンスの CPU 使用率を監視し、しきい値を超えたら通知したい。使うサービスはどれか。",
+        "en": "You want to monitor the CPU utilization of Amazon EC2 instances and send a notification when it exceeds a threshold. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon CloudWatch", "en": "Amazon CloudWatch" },
+          "explanation": { "ja": "正解。メトリクスを収集し、アラームでしきい値を超えたときに通知できる。", "en": "Correct. It collects metrics and can send a notification through an alarm when a threshold is exceeded." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "リソースの設定と変更を記録し、ルールに沿っているかを評価するサービス。", "en": "It records resource configurations and changes and evaluates them against rules." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "アカウント内の API 呼び出しや操作を記録するサービス。", "en": "It records API calls and actions made in your account." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Key Management Service（AWS KMS）", "en": "AWS Key Management Service (AWS KMS)" },
+          "explanation": { "ja": "暗号化キーを作成・管理するサービス。", "en": "It creates and manages encryption keys." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "Amazon CloudWatch はメトリクスやログを収集して監視するサービスで、アラームを設定するとしきい値を超えたときに通知できる。",
+        "en": "Amazon CloudWatch collects and monitors metrics and logs. You can set an alarm to send a notification when a threshold is exceeded."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html", "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"]
+    },
+    {
+      "id": "q0063",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "医療情報を扱うワークロードのために、AWS と事業提携契約（BAA）を結びたい。契約の内容を確認し、オンラインで締結できる場所はどれか。",
+        "en": "For a workload that handles health information, you want to enter into a Business Associate Addendum (BAA) with AWS. Where can you review and accept the agreement online?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "アカウントの状態を確認して改善を提案するツールで、契約は扱わない。", "en": "It checks your account and recommends improvements, and does not handle agreements." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "正解。AWS Artifact の契約（Agreements）機能で、BAA などの契約を確認して締結できる。", "en": "Correct. Its Agreements feature lets you review and accept agreements such as the BAA." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "コストと使用量を可視化・分析するサービス。", "en": "It visualizes and analyzes cost and usage." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Organizations", "en": "AWS Organizations" },
+          "explanation": { "ja": "複数のアカウントを一元管理するサービスで、BAA の締結の場ではない。", "en": "It manages multiple accounts centrally and is not where you accept a BAA." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Artifact では、コンプライアンスのレポートのほか、BAA のような AWS との契約を確認し、オンラインで締結できる。",
+        "en": "In addition to compliance reports, AWS Artifact lets you review and accept agreements with AWS, such as the BAA, online."
+      },
+      "references": ["https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html"]
+    },
+    {
+      "id": "q0064",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "法令により、顧客のデータを特定の国の中に保管する必要がある。AWS のデータの所在地に関する説明として正しいものはどれか。",
+        "en": "A regulation requires you to keep customer data within a specific country. Which statement about data location on AWS is correct?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS が可用性のために、データを自動的にすべてのリージョンに複製する", "en": "AWS automatically replicates data to all Regions for availability" },
+          "explanation": { "ja": "自動的に全リージョンへ複製されることはない。複製は利用者が設定した場合に行われる。", "en": "Data is not automatically replicated to all Regions. Replication happens when you configure it." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon CloudFront を使えば、データの保管場所が自動的に利用者の国になる", "en": "Using Amazon CloudFront automatically makes the storage location the user's country" },
+          "explanation": { "ja": "CloudFront はコンテンツをエッジロケーションにキャッシュするもので、オリジンデータの保管リージョンを決めない。", "en": "CloudFront caches content at edge locations and does not decide the Region where origin data is stored." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "利用者が選んだリージョンにデータが保管され、利用者が指示しない限り AWS はリージョン間でデータを移動しない", "en": "Data is stored in the Region you choose, and AWS does not move it between Regions unless you direct it to" },
+          "explanation": { "ja": "正解。利用者がリージョンを選び、データはそのリージョンに保管される。", "en": "Correct. You choose the Region, and your data stays in that Region." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS アカウントを作成した国のリージョンにだけデータを置ける", "en": "Data can be placed only in the Region of the country where the AWS account was created" },
+          "explanation": { "ja": "アカウントを作成した国に関係なく、利用できるリージョンから選べる。", "en": "You can choose from available Regions regardless of the country where the account was created." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "データの保管場所は利用者がリージョンを選んで決める。データ主権や各国の法令の要件があるときは、要件を満たす国のリージョンを選ぶ。",
+        "en": "You decide where data is stored by choosing a Region. When data sovereignty or national regulations apply, choose a Region in a country that meets the requirements."
+      },
+      "references": ["https://aws.amazon.com/compliance/data-privacy-faq/"]
+    },
+    {
+      "id": "q0065",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "PCI DSS などのコンプライアンスプログラムへの対応が必要なワークロードを AWS で構築する。サービスの選定で注意すべき点はどれか。",
+        "en": "You are building a workload on AWS that must meet a compliance program such as PCI DSS. What should you be careful about when choosing services?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "すべての AWS サービスは全コンプライアンスプログラムの対象なので、確認は不要である", "en": "All AWS services are in scope for every compliance program, so no check is needed" },
+          "explanation": { "ja": "サービスごとに対象のプログラムは異なる。", "en": "The programs that apply differ by service." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "リージョンを選べば、そのリージョンの全サービスが自動的に全プログラムの対象になる", "en": "Choosing a Region automatically puts all its services in scope for every program" },
+          "explanation": { "ja": "リージョンを選んでも、すべてのサービスが対象になるわけではない。", "en": "Choosing a Region does not put every service in scope." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "IAM ユーザーを作成すれば、サービスの対象範囲の確認は不要になる", "en": "Creating an IAM user removes the need to check service scope" },
+          "explanation": { "ja": "IAM ユーザーの作成は、サービスがプログラムの対象かどうかとは関係がない。", "en": "Creating an IAM user has nothing to do with whether a service is in scope for a program." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "コンプライアンスの要件はサービスごとに異なるため、使うサービスが対象範囲に含まれているかを確認する", "en": "Compliance requirements vary among services, so check that the services you use are in scope" },
+          "explanation": { "ja": "正解。対象のプログラムはサービスごとに異なるため、使うサービスが対象範囲に含まれているかの確認が必要である。", "en": "Correct. The applicable programs differ by service, so you must confirm that the services you use are in scope." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "コンプライアンスプログラムの対象かどうかは、サービスごとに異なる。AWS が公開している対象範囲のサービス一覧で、使うサービスが含まれているかを確認する。",
+        "en": "Whether a service is covered by a compliance program varies among services. Check AWS's list of services in scope to confirm that the services you plan to use are included."
+      },
+      "references": ["https://aws.amazon.com/compliance/services-in-scope/", "https://aws.amazon.com/compliance/programs/"]
+    },
+    {
+      "id": "q0066",
+      "sectionId": "compliance",
+      "type": "single",
+      "question": {
+        "ja": "アカウント内のすべての IAM ユーザーについて、パスワードやアクセスキーの経過日数と MFA の有効状況を一覧にしたレポートを入手したい。どれを使うか。",
+        "en": "You want a report that lists, for all IAM users in the account, the age of passwords and access keys and whether MFA is enabled. Which should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "IAM 認証情報レポート", "en": "IAM credential report" },
+          "explanation": { "ja": "正解。アカウント内の全ユーザーについて、パスワード、アクセスキー、MFA などの認証情報の状態を一覧にした CSV を生成する。", "en": "Correct. It generates a CSV that lists the status of credentials, such as passwords, access keys, and MFA, for all users in the account." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Cost and Usage Report", "en": "AWS Cost and Usage Report" },
+          "explanation": { "ja": "コストと使用量の詳細なデータを提供するレポートで、認証情報の状態は含まない。", "en": "It provides detailed cost and usage data and does not include credential status." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon VPC フローログ", "en": "Amazon VPC Flow Logs" },
+          "explanation": { "ja": "VPC のネットワークインターフェイスを流れる IP トラフィックの情報を記録する。", "en": "They capture information about IP traffic going to and from network interfaces in a VPC." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon S3 インベントリレポート", "en": "Amazon S3 Inventory report" },
+          "explanation": { "ja": "S3 バケット内のオブジェクトの一覧を出力するもので、IAM ユーザーの情報は含まない。", "en": "It outputs a list of objects in an S3 bucket and does not include IAM user information." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "IAM 認証情報レポートは、アカウント内のすべての IAM ユーザーと、パスワード、アクセスキー、MFA などの認証情報の状態を一覧にした CSV で、監査に使える。",
+        "en": "The IAM credential report is a CSV that lists all IAM users in the account and the status of their credentials, such as passwords, access keys, and MFA. It is useful for audits."
+      },
+      "references": ["https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"]
+    },
+    {
+      "id": "q0067",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "CloudTrail のログ、VPC フローログ、DNS ログなどを継続的に分析し、不審な動作や侵害の可能性がある兆候を検出したい。使うサービスはどれか。",
+        "en": "You want to continuously analyze sources such as CloudTrail logs, VPC Flow Logs, and DNS logs to detect suspicious activity and signs of possible compromise. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Shield", "en": "AWS Shield" },
+          "explanation": { "ja": "DDoS 攻撃からの保護を提供するサービス。", "en": "It provides protection against DDoS attacks." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon GuardDuty", "en": "Amazon GuardDuty" },
+          "explanation": { "ja": "正解。各種ログを分析して脅威を継続的に検出する、脅威検出サービス。", "en": "Correct. It is a threat detection service that continuously analyzes logs to detect threats." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Secrets Manager", "en": "AWS Secrets Manager" },
+          "explanation": { "ja": "データベースの認証情報などのシークレットを保管・ローテーションするサービス。", "en": "It stores and rotates secrets such as database credentials." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Firewall Manager", "en": "AWS Firewall Manager" },
+          "explanation": { "ja": "複数のアカウントのファイアウォールのルールを一元管理するサービス。", "en": "It centrally manages firewall rules across multiple accounts." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "Amazon GuardDuty は、CloudTrail のイベントログ、VPC フローログ、DNS ログなどを分析して、不審な動作や脅威を継続的に検出する。",
+        "en": "Amazon GuardDuty analyzes sources such as CloudTrail event logs, VPC Flow Logs, and DNS logs to continuously detect suspicious activity and threats."
+      },
+      "references": ["https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"]
+    },
+    {
+      "id": "q0068",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2 インスタンスやコンテナイメージにあるソフトウェアの脆弱性と、意図しないネットワークの露出を自動でスキャンしたい。使うサービスはどれか。",
+        "en": "You want to automatically scan Amazon EC2 instances and container images for software vulnerabilities and unintended network exposure. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Macie", "en": "Amazon Macie" },
+          "explanation": { "ja": "Amazon S3 内の機密データを検出するサービス。", "en": "It discovers sensitive data in Amazon S3." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS WAF", "en": "AWS WAF" },
+          "explanation": { "ja": "ウェブリクエストを検査して不正なリクエストをブロックするサービス。", "en": "It inspects web requests and blocks malicious ones." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "正解。EC2 インスタンス、コンテナイメージ、Lambda 関数のソフトウェアの脆弱性や意図しないネットワークの露出を自動でスキャンする。", "en": "Correct. It automatically scans EC2 instances, container images, and Lambda functions for software vulnerabilities and unintended network exposure." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "リソースの設定と変更を記録し、ルールに沿っているかを評価するサービス。", "en": "It records resource configurations and changes and evaluates them against rules." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Amazon Inspector は、EC2 インスタンス、コンテナイメージ、Lambda 関数を自動でスキャンし、ソフトウェアの脆弱性や意図しないネットワークの露出を見つける。",
+        "en": "Amazon Inspector automatically scans EC2 instances, container images, and Lambda functions to find software vulnerabilities and unintended network exposure."
+      },
+      "references": ["https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"]
+    },
+    {
+      "id": "q0069",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "複数のアカウントで、GuardDuty や Inspector などのセキュリティ検出結果を 1 か所に集約し、セキュリティのベストプラクティスの基準に沿っているかも確認したい。使うサービスはどれか。",
+        "en": "Across multiple accounts, you want to aggregate security findings from services such as GuardDuty and Inspector in one place and also check against security best practice standards. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "AWS のコンプライアンスレポートをダウンロードし、契約を確認できるサービス。", "en": "It provides compliance reports for download and lets you review agreements." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "アカウントの状態を確認して改善を推奨するサービスで、他サービスの検出結果の集約が主目的ではない。", "en": "It checks your account and gives recommendations, and its main purpose is not to aggregate findings from other services." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Shield", "en": "AWS Shield" },
+          "explanation": { "ja": "DDoS 攻撃からの保護を提供するサービス。", "en": "It provides protection against DDoS attacks." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Security Hub", "en": "AWS Security Hub" },
+          "explanation": { "ja": "正解。各サービスの検出結果を集約し、セキュリティ基準に照らしてチェックする。", "en": "Correct. It aggregates findings from services and checks your environment against security standards." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS Security Hub は、GuardDuty や Inspector などの検出結果を集約し、セキュリティのベストプラクティスの基準に対するチェックも自動で行う。",
+        "en": "AWS Security Hub aggregates findings from services such as GuardDuty and Inspector and automatically checks your environment against security best practice standards."
+      },
+      "references": ["https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"]
+    },
+    {
+      "id": "q0070",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "公開しているウェブサイトに、大量のトラフィックを送りつけてサービスを妨害しようとする DDoS 攻撃が心配だ。このリスクを軽減する AWS のサービスはどれか。",
+        "en": "You are worried about DDoS attacks that flood your public website with traffic to disrupt the service. Which AWS service helps reduce this risk?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Shield", "en": "AWS Shield" },
+          "explanation": { "ja": "正解。DDoS 攻撃からアプリケーションを保護するマネージドサービス。", "en": "Correct. It is a managed service that protects applications from DDoS attacks." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "リソースの設定と変更を記録し、ルールに沿っているかを評価するサービス。", "en": "It records resource configurations and changes and evaluates them against rules." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Key Management Service（AWS KMS）", "en": "AWS Key Management Service (AWS KMS)" },
+          "explanation": { "ja": "暗号化キーを作成・管理するサービス。", "en": "It creates and manages encryption keys." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Macie", "en": "Amazon Macie" },
+          "explanation": { "ja": "Amazon S3 内の機密データを検出するサービス。", "en": "It discovers sensitive data in Amazon S3." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS Shield は DDoS 攻撃から保護するマネージドサービスである。Shield Standard はすべての AWS のお客様に追加料金なしで提供され、より高度な保護には Shield Advanced がある。",
+        "en": "AWS Shield is a managed service that protects applications from DDoS attacks. Shield Standard is available to all AWS customers at no additional charge, and Shield Advanced offers more protection."
+      },
+      "references": ["https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html", "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"]
+    },
+    {
+      "id": "q0071",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "Application Load Balancer の前段で、SQL インジェクションなどの攻撃的なウェブリクエストや、特定の IP アドレスからの過剰なリクエストをブロックしたい。使うサービスはどれか。",
+        "en": "In front of an Application Load Balancer, you want to block malicious web requests such as SQL injection and excessive requests from specific IP addresses. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "ワークロードのソフトウェアの脆弱性を調べるサービスで、リクエストをブロックしない。", "en": "It scans workloads for software vulnerabilities and does not block requests." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS WAF", "en": "AWS WAF" },
+          "explanation": { "ja": "正解。ウェブリクエストをルールで検査し、SQL インジェクションや過剰なリクエストなどをブロックできる。", "en": "Correct. It inspects web requests with rules and can block threats such as SQL injection and excessive requests." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "アカウント内の API 呼び出しや操作を記録するサービスで、リクエストをブロックしない。", "en": "It records API calls and actions in your account and does not block requests." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "アカウントの状態を確認して改善を推奨するサービスで、リクエストをブロックしない。", "en": "It checks your account and gives recommendations and does not block requests." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS WAF はウェブアプリケーションファイアウォールで、ルールに基づいて HTTP/HTTPS リクエストを検査し、SQL インジェクションや IP アドレスごとの過剰なリクエストなどをブロックできる。ALB、CloudFront、API Gateway などに関連付けて使う。",
+        "en": "AWS WAF is a web application firewall that inspects HTTP and HTTPS requests with rules and can block threats such as SQL injection and excessive requests per IP address. You attach it to resources such as an ALB, CloudFront, or API Gateway."
+      },
+      "references": ["https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"]
+    },
+    {
+      "id": "q0072",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "AWS Organizations で管理する多数のアカウントに、AWS WAF のルールとセキュリティグループのポリシーを一元的に設定し、新しいアカウントにも自動で適用したい。使うサービスはどれか。",
+        "en": "In many accounts managed with AWS Organizations, you want to centrally configure AWS WAF rules and security group policies and have them applied automatically to new accounts. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon GuardDuty", "en": "Amazon GuardDuty" },
+          "explanation": { "ja": "脅威を継続的に検出するサービスで、ファイアウォールのルールを配布するものではない。", "en": "It continuously detects threats and does not distribute firewall rules." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Secrets Manager", "en": "AWS Secrets Manager" },
+          "explanation": { "ja": "シークレットを保管・ローテーションするサービス。", "en": "It stores and rotates secrets." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Firewall Manager", "en": "AWS Firewall Manager" },
+          "explanation": { "ja": "正解。AWS WAF のルールやセキュリティグループのポリシーなどを、複数のアカウントにまたがって一元管理・適用する。", "en": "Correct. It centrally manages and applies policies such as AWS WAF rules and security groups across multiple accounts." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Detective", "en": "Amazon Detective" },
+          "explanation": { "ja": "セキュリティ調査のために、ログデータから関連を可視化するサービス。", "en": "It visualizes relationships in log data to support security investigations." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS Firewall Manager は、AWS Organizations と連携して、WAF のルールやセキュリティグループなどのポリシーを複数のアカウントに一元的に設定し、新しいアカウントやリソースにも適用できる。",
+        "en": "AWS Firewall Manager works with AWS Organizations to centrally configure policies such as WAF rules and security groups across multiple accounts and apply them to new accounts and resources."
+      },
+      "references": ["https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"]
+    },
+    {
+      "id": "q0073",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "アカウント内の設定を確認し、セキュリティグループで特定のポートが無制限に開放されているなどの問題を、ベストプラクティスに基づいて指摘してほしい。使うサービスはどれか。",
+        "en": "You want to check your account configuration and be told, based on best practices, about issues such as security groups that leave specific ports open to the world. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Artifact", "en": "AWS Artifact" },
+          "explanation": { "ja": "AWS のコンプライアンスレポートをダウンロードできるサービスで、自分のアカウントの設定は確認しない。", "en": "It provides compliance reports for download and does not check your account configuration." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon CloudFront", "en": "Amazon CloudFront" },
+          "explanation": { "ja": "コンテンツを配信するコンテンツ配信ネットワークのサービス。", "en": "It is a content delivery network service that delivers content." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Direct Connect", "en": "AWS Direct Connect" },
+          "explanation": { "ja": "オンプレミスと AWS を専用線で接続するサービス。", "en": "It connects on-premises to AWS over a dedicated connection." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Trusted Advisor", "en": "AWS Trusted Advisor" },
+          "explanation": { "ja": "正解。セキュリティを含むカテゴリでアカウントを確認し、ベストプラクティスに基づく推奨事項を示す。", "en": "Correct. It checks your account across categories including security and gives recommendations based on best practices." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS Trusted Advisor は、コスト最適化、パフォーマンス、セキュリティなどのカテゴリでアカウントを確認し、セキュリティグループの開放ポートのような問題を推奨事項として示す。",
+        "en": "AWS Trusted Advisor checks your account across categories such as cost optimization, performance, and security, and reports issues such as open security group ports as recommendations."
+      },
+      "references": ["https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html", "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html"]
+    },
+    {
+      "id": "q0074",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "AWS が提供するサービスに加えて、サードパーティのベンダーが提供するセキュリティ製品をすぐに検討・購入して AWS 上で使い始めたい。探す場所はどれか。",
+        "en": "In addition to services provided by AWS, you want to quickly find, buy, and start using security products from third-party vendors on AWS. Where should you look?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Marketplace", "en": "AWS Marketplace" },
+          "explanation": { "ja": "正解。サードパーティが提供するソフトウェアやセキュリティ製品を検索し、購入して利用を始められるデジタルカタログ。", "en": "Correct. It is a digital catalog where you can find, buy, and start using software and security products from third parties." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Config", "en": "AWS Config" },
+          "explanation": { "ja": "リソースの設定を記録・評価するサービスで、ソフトウェアの購入の場ではない。", "en": "It records and evaluates resource configurations and is not a place to buy software." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Organizations", "en": "AWS Organizations" },
+          "explanation": { "ja": "複数のアカウントを一元管理するサービスで、製品の購入の場ではない。", "en": "It manages multiple accounts centrally and is not a place to buy products." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "API 呼び出しを記録するサービスで、製品の購入の場ではない。", "en": "It records API calls and is not a place to buy products." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS Marketplace は、サードパーティのベンダーが提供するソフトウェアやセキュリティ製品を探して購入し、AWS 上で使い始められるデジタルカタログである。",
+        "en": "AWS Marketplace is a digital catalog where you can find and buy software and security products from third-party vendors and start using them on AWS."
+      },
+      "references": ["https://aws.amazon.com/marketplace", "https://aws.amazon.com/security/"]
+    },
+    {
+      "id": "q0075",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "AWS のセキュリティに関する新しい発表、ベストプラクティスの解説、セキュリティの最新情報を、AWS の公式な情報源で読みたい。どれを見るか。",
+        "en": "You want to read new security announcements, best practice explanations, and the latest security news from an official AWS source. What should you read?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Pricing Calculator", "en": "AWS Pricing Calculator" },
+          "explanation": { "ja": "利用料金の見積もりを作成するツールで、セキュリティの情報源ではない。", "en": "It creates cost estimates and is not a source of security information." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Security Blog", "en": "AWS Security Blog" },
+          "explanation": { "ja": "正解。AWS のセキュリティに関する発表、ベストプラクティス、解説記事を公開する公式ブログ。", "en": "Correct. It is the official blog that publishes AWS security announcements, best practices, and explanatory articles." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Service Quotas", "en": "AWS Service Quotas" },
+          "explanation": { "ja": "サービスの上限値を確認・管理するサービス。", "en": "It lets you view and manage service quotas." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Cost Explorer", "en": "AWS Cost Explorer" },
+          "explanation": { "ja": "コストと使用量を可視化するツールで、セキュリティの情報源ではない。", "en": "It visualizes cost and usage and is not a source of security information." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Security Blog は、AWS のセキュリティに関する発表、ベストプラクティス、解説記事を公開する公式ブログである。AWS のセキュリティの情報は、このほか AWS Security Center などにもまとまっている。",
+        "en": "The AWS Security Blog is the official blog that publishes AWS security announcements, best practices, and explanatory articles. AWS security information is also available at places such as AWS Security Center."
+      },
+      "references": ["https://aws.amazon.com/blogs/security/", "https://aws.amazon.com/security/"]
+    },
+    {
+      "id": "q0076",
+      "sectionId": "security-services",
+      "type": "single",
+      "question": {
+        "ja": "Amazon S3 に保存している大量のデータの中から、個人を特定できる情報（PII）などの機密データを自動で見つけて、保護の対象を把握したい。使うサービスはどれか。",
+        "en": "You want to automatically find sensitive data such as personally identifiable information (PII) in large amounts of data stored in Amazon S3 so that you know what to protect. Which service do you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Shield", "en": "AWS Shield" },
+          "explanation": { "ja": "DDoS 攻撃からの保護を提供するサービス。", "en": "It provides protection against DDoS attacks." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS WAF", "en": "AWS WAF" },
+          "explanation": { "ja": "ウェブリクエストを検査して不正なリクエストをブロックするサービス。", "en": "It inspects web requests and blocks malicious ones." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Macie", "en": "Amazon Macie" },
+          "explanation": { "ja": "正解。機械学習などを使って S3 内の機密データを検出し、可視化するサービス。", "en": "Correct. It uses machine learning and other techniques to discover and visualize sensitive data in S3." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Firewall Manager", "en": "AWS Firewall Manager" },
+          "explanation": { "ja": "複数のアカウントのファイアウォールのポリシーを一元管理するサービス。", "en": "It centrally manages firewall policies across multiple accounts." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Amazon Macie は、機械学習やパターンマッチングを使って Amazon S3 内の PII などの機密データを検出し、その場所を可視化するデータセキュリティのサービスである。",
+        "en": "Amazon Macie is a data security service that uses machine learning and pattern matching to discover sensitive data such as PII in Amazon S3 and shows where it is."
+      },
+      "references": ["https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"]
     }
   ]
 }
