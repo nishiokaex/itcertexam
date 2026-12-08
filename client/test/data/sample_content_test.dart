@@ -20,7 +20,7 @@ void main() {
     expect(chapters.map((c) => c.sections.length), [4, 4, 8, 3]);
 
     // 問題を書き足した章から、目標の問題数に更新する（未着手の章はサンプルの3問）。
-    final expectedCounts = [29, 39, 3, 3];
+    final expectedCounts = [29, 39, 42, 3];
     for (final (i, chapter) in chapters.indexed) {
       final sectionIds = {for (final s in chapter.sections) s.id};
       final count = content.questions

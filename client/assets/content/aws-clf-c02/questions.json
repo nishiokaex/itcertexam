@@ -309,7 +309,7 @@
         {
           "id": "a",
           "text": { "ja": "リードレプリカ", "en": "Read replicas" },
-          "explanation": { "ja": "主に読み取りの負荷を分けるための機能で、自動フェイルオーバーの仕組みではない。", "en": "They mainly spread read traffic and are not an automatic failover mechanism." }
+          "explanation": { "ja": "RDS のリードレプリカは、主に読み取りの負荷を分けるための機能で、自動フェイルオーバーの仕組みではない。", "en": "RDS read replicas mainly spread read traffic and are not an automatic failover mechanism." }
         },
         {
           "id": "b",
@@ -323,13 +323,13 @@
         },
         {
           "id": "d",
-          "text": { "ja": "マルチ AZ 配置", "en": "Multi-AZ deployment" },
+          "text": { "ja": "マルチAZ構成", "en": "Multi-AZ deployment" },
           "explanation": { "ja": "正解。別の AZ にスタンバイを置き、障害時に自動で切り替える。", "en": "Correct. It keeps a standby in another AZ and switches to it automatically on failure." }
         }
       ],
       "answerIds": ["d"],
       "explanation": {
-        "ja": "マルチ AZ 配置では、別の AZ のスタンバイ DB インスタンスがフェイルオーバーに備える。",
+        "ja": "マルチAZ構成では、別の AZ のスタンバイ DB インスタンスがフェイルオーバーに備える。",
         "en": "In a Multi-AZ deployment, a standby DB instance in another AZ provides failover support."
       },
       "references": ["https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"]
@@ -2738,6 +2738,1449 @@
         "en": "Amazon Macie is a data security service that uses machine learning and pattern matching to discover sensitive data such as PII in Amazon S3 and shows where it is."
       },
       "references": ["https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"]
+    },
+    {
+      "id": "q0077",
+      "sectionId": "deployment-operations",
+      "type": "single",
+      "question": {
+        "ja": "プログラミングの経験が少ない担当者が、ブラウザから画面を操作して、AWS のサービスを初めて試したい。最も適したアクセス方法はどれか。",
+        "en": "A person with little programming experience wants to try an AWS service for the first time by working on screens in a web browser. Which access method is the best fit?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS マネジメントコンソール", "en": "AWS Management Console" },
+          "explanation": { "ja": "正解。ブラウザ上のグラフィカルな画面から、サービスの設定や操作ができる。", "en": "Correct. It lets you configure and operate services from a graphical screen in the browser." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS CLI", "en": "AWS CLI" },
+          "explanation": { "ja": "コマンドラインからコマンドを入力して操作する方法で、ブラウザの画面操作ではない。", "en": "It is operated by typing commands on the command line, not by working on browser screens." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CloudFormation のテンプレート", "en": "An AWS CloudFormation template" },
+          "explanation": { "ja": "テンプレートにリソースを記述して自動作成する方法で、画面を操作して試す用途ではない。", "en": "It creates resources automatically from a template that you write, and is not for trying things on screens." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS SDK", "en": "AWS SDK" },
+          "explanation": { "ja": "プログラミング言語のコードから AWS を呼び出すライブラリで、コードを書く必要がある。", "en": "It is a library for calling AWS from code in a programming language, so you must write code." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS マネジメントコンソールは、ブラウザで使えるウェブベースの画面で、AWS のサービスを管理できる。コードやコマンドを書かずに試せるので、初めて使う場合に向いている。",
+        "en": "The AWS Management Console is a web-based interface that you use in a browser to manage AWS services. You can try services without writing code or commands, which suits a first-time user."
+      },
+      "references": ["https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"]
+    },
+    {
+      "id": "q0079",
+      "sectionId": "deployment-operations",
+      "type": "single",
+      "question": {
+        "ja": "開発チームが、自社のアプリケーションのコードの中から、プログラミング言語を使って AWS のサービスを呼び出したい。この用途で使うものはどれか。",
+        "en": "A development team wants to call AWS services from inside its own application code, using a programming language. Which should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS マネジメントコンソールのウェブ画面", "en": "The web screens of the AWS Management Console" },
+          "explanation": { "ja": "人がブラウザで操作する画面で、アプリケーションのコードから呼び出す用途ではない。", "en": "These are screens that a person operates in a browser, not something an application calls from its code." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS SDK", "en": "AWS SDK" },
+          "explanation": { "ja": "正解。主要なプログラミング言語向けのライブラリで、コードから AWS の API を呼び出せる。", "en": "Correct. These are libraries for popular programming languages that let code call AWS APIs." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "端末に入力する AWS CLI のコマンドだけ", "en": "Only AWS CLI commands typed in a terminal" },
+          "explanation": { "ja": "コマンドの入力が中心で、アプリケーションのコードに AWS の呼び出しを組み込む手段としては SDK のほうが適している。", "en": "It centers on typing commands, and an SDK is the better way to build AWS calls into application code." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS CloudFormation のテンプレート", "en": "An AWS CloudFormation template" },
+          "explanation": { "ja": "インフラを記述して作成する仕組みで、アプリケーションが実行時に AWS を呼び出す用途ではない。", "en": "It describes and creates infrastructure, and is not for an application to call AWS at run time." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS SDK は、プログラミング言語ごとに用意されたライブラリで、アプリケーションのコードから AWS のサービスを API 経由で扱える。",
+        "en": "AWS SDKs are libraries provided for each programming language. They let application code work with AWS services through APIs."
+      },
+      "references": ["https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"]
+    },
+    {
+      "id": "q0080",
+      "sectionId": "deployment-operations",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、開発、テスト、本番の3つの環境を、毎回同じ構成で作りたい。手作業の設定ミスを減らし、構成を再現できるようにするには、どの方法が適しているか。",
+        "en": "A company wants to create three environments (development, test, and production) with the same configuration every time. Which approach reduces manual configuration mistakes and makes the configuration reproducible?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "環境ごとに、担当者が記憶をもとにコンソールで手作業で作成する", "en": "Have a person build each environment by hand in the console from memory" },
+          "explanation": { "ja": "手作業は担当者による差が出やすく、同じ構成を再現しにくい。", "en": "Manual work varies by person and makes it hard to reproduce the same configuration." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "環境ごとに別の担当者が自由な構成で作成する", "en": "Let a different person build each environment with whatever configuration they prefer" },
+          "explanation": { "ja": "構成がそろわず、環境間の差が生まれる。", "en": "The configurations would differ, which creates differences between environments." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CloudFormation のテンプレートに構成を記述して、環境ごとに実行する", "en": "Describe the configuration in an AWS CloudFormation template and run it for each environment" },
+          "explanation": { "ja": "正解。テンプレートから、同じ構成のリソースを繰り返し作成できる。", "en": "Correct. The same template can create resources with the same configuration repeatedly." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "本番環境だけを作成し、開発とテストにも共用する", "en": "Create only production and share it for development and testing" },
+          "explanation": { "ja": "3つの環境を分けるという要件を満たさない。", "en": "It does not meet the requirement of having three separate environments." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS CloudFormation は、リソースをテンプレートに記述し、そこからスタックとして作成する Infrastructure as Code のサービスである。同じテンプレートを再利用すれば、一貫して繰り返せる。",
+        "en": "AWS CloudFormation is an Infrastructure as Code service. You describe resources in a template and create them as a stack, and reusing the same template gives consistent, repeatable results."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"]
+    },
+    {
+      "id": "q0082",
+      "sectionId": "deployment-operations",
+      "type": "single",
+      "question": {
+        "ja": "工場の制御システムに、ミリ秒単位の低い遅延で連携したい。AWS のインフラとサービスを自社のデータセンターに置いて使いたい場合、どのサービスが適しているか。",
+        "en": "A company needs very low latency, in milliseconds, to a factory control system. It wants to run AWS infrastructure and services in its own data center. Which service is the best fit?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Outposts", "en": "AWS Outposts" },
+          "explanation": { "ja": "正解。AWS のインフラとサービスを、顧客の施設に置いて使える。", "en": "Correct. It brings AWS infrastructure and services to the customer's own facility." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon CloudFront", "en": "Amazon CloudFront" },
+          "explanation": { "ja": "エッジロケーションからコンテンツを配信するサービスで、自社のデータセンターに AWS のインフラを置くものではない。", "en": "It delivers content from edge locations and does not place AWS infrastructure in your data center." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Direct Connect", "en": "AWS Direct Connect" },
+          "explanation": { "ja": "オンプレミスと AWS を結ぶ専用のネットワーク接続で、AWS のインフラ自体を設置するものではない。", "en": "It is a dedicated network connection to AWS and does not install AWS infrastructure itself." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS マネジメントコンソール", "en": "AWS Management Console" },
+          "explanation": { "ja": "AWS を操作する画面で、インフラを自社に置くサービスではない。", "en": "It is a screen for operating AWS, not a service that places infrastructure on your site." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS Outposts は、AWS のインフラ、サービス、API、ツールを顧客のデータセンターなどの施設に提供する。オンプレミスのシステムに近い場所で動かすので、低遅延が必要な場合に使える。",
+        "en": "AWS Outposts provides AWS infrastructure, services, APIs, and tools in customer facilities such as data centers. Because workloads run close to on-premises systems, it can be used when low latency is needed."
+      },
+      "references": ["https://aws.amazon.com/outposts/"]
+    },
+    {
+      "id": "q0083",
+      "sectionId": "global-infrastructure",
+      "type": "single",
+      "question": {
+        "ja": "世界中の利用者に静止画像を低い遅延で配信するため、Amazon CloudFront はコンテンツのコピーをキャッシュする。このキャッシュを置く AWS グローバルインフラの要素はどれか。",
+        "en": "To deliver static images to users around the world with low latency, Amazon CloudFront caches copies of the content. Which element of the AWS global infrastructure holds this cache?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "利用者の AWS アカウント", "en": "The user's AWS account" },
+          "explanation": { "ja": "アカウントは利用者の管理単位で、物理的な配信拠点ではない。", "en": "An account is a management unit, not a physical delivery site." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "エッジロケーション", "en": "Edge locations" },
+          "explanation": { "ja": "正解。利用者に近い場所に置かれた拠点で、CloudFront がコンテンツをキャッシュして配信する。", "en": "Correct. These are sites placed near users where CloudFront caches and delivers content." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "利用者のオンプレミスのサーバー", "en": "The user's on-premises servers" },
+          "explanation": { "ja": "AWS のグローバルインフラの要素ではない。", "en": "They are not part of the AWS global infrastructure." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS CLI", "en": "AWS CLI" },
+          "explanation": { "ja": "AWS を操作するツールで、コンテンツをキャッシュする拠点ではない。", "en": "It is a tool for operating AWS, not a site that caches content." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS はエッジロケーションを世界各地に持つ。CloudFront は、利用者に近いエッジロケーションからコンテンツを配信して、遅延を減らす。",
+        "en": "AWS has edge locations around the world. CloudFront delivers content from an edge location close to the user to reduce latency."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"]
+    },
+    {
+      "id": "q0084",
+      "sectionId": "global-infrastructure",
+      "type": "single",
+      "question": {
+        "ja": "欧州とアジアの両方に多くの利用者がいるサービスで、どちらの利用者にも応答時間を短くしたい。AWS のグローバルインフラを使った対策として適切なものはどれか。",
+        "en": "A service has many users in both Europe and Asia, and the company wants shorter response times for both. Which measure using the AWS global infrastructure is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "1つのリージョンの中で、インスタンスの台数だけを増やす", "en": "Only add more instances within a single Region" },
+          "explanation": { "ja": "台数を増やしても、利用者までの物理的な距離は変わらない。", "en": "Adding instances does not change the physical distance to users." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "すべての利用者から最も遠いリージョンだけを使う", "en": "Use only the Region farthest from all users" },
+          "explanation": { "ja": "遠いほど遅延が大きくなり、目的に反する。", "en": "The farther away it is, the higher the latency, which defeats the purpose." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "各地域の利用者に近い複数のリージョンにデプロイする", "en": "Deploy to multiple Regions close to users in each area" },
+          "explanation": { "ja": "正解。利用者に近いリージョンで処理することで、遅延を減らせる。", "en": "Correct. Handling requests in a Region close to the users reduces latency." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "1つのアベイラビリティーゾーンだけにデプロイする", "en": "Deploy to a single Availability Zone only" },
+          "explanation": { "ja": "利用者との距離は改善されず、可用性も下がる。", "en": "It does not improve distance to users and also lowers availability." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "利用者の近くのリージョンで動かすことは、遅延を減らす代表的な方法である。複数の地域に利用者がいるときは、複数のリージョンにデプロイする選択肢がある。",
+        "en": "Running workloads in a Region near users is a typical way to reduce latency. When users are in multiple areas, deploying to multiple Regions is an option."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"]
+    },
+    {
+      "id": "q0085",
+      "sectionId": "global-infrastructure",
+      "type": "single",
+      "question": {
+        "ja": "リージョン全体が長時間利用できなくなるような大規模な障害にも備えたい。事業継続のための対策として、最も適切なものはどれか。",
+        "en": "A company wants to prepare even for a large-scale failure that makes an entire Region unavailable for a long time. Which measure for business continuity is the most appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "同じリージョンの同じアベイラビリティーゾーンに、バックアップを置く", "en": "Keep backups in the same Availability Zone of the same Region" },
+          "explanation": { "ja": "リージョンや AZ 全体の障害で、バックアップも同時に使えなくなる。", "en": "A failure of the Region or the AZ would make the backups unavailable at the same time." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS CLI のバージョンを最新に保つ", "en": "Keep the AWS CLI version up to date" },
+          "explanation": { "ja": "ツールの更新はリージョン障害への備えにならない。", "en": "Updating a tool does not prepare for a Region failure." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "インスタンスのタグを増やす", "en": "Add more tags to instances" },
+          "explanation": { "ja": "タグは管理用の情報で、障害への備えにならない。", "en": "Tags are management metadata and do not protect against failures." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "別のリージョンにデータをコピーし、災害時にそこで復旧できるようにする", "en": "Copy data to another Region so that recovery is possible there during a disaster" },
+          "explanation": { "ja": "正解。リージョンが離れているので、1つのリージョン全体の障害でも復旧できる。", "en": "Correct. Because Regions are separate, recovery is possible even if one whole Region fails." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "リージョンは互いに独立しているので、別のリージョンにデータやシステムを用意すれば、リージョン全体の障害にも備えられる。これは災害対策でリージョンを複数使う代表的な理由である。",
+        "en": "Regions are independent of one another, so preparing data and systems in another Region protects against the failure of a whole Region. This is a typical reason to use multiple Regions for disaster recovery."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"]
+    },
+    {
+      "id": "q0086",
+      "sectionId": "global-infrastructure",
+      "type": "single",
+      "question": {
+        "ja": "ある国の法令で、顧客データをその国の中に保存することが求められている。AWS でこの要件を満たすために、利用者が行うべきことはどれか。",
+        "en": "A country's law requires customer data to be stored within that country. What should the customer do on AWS to meet this requirement?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "その国にあるリージョンを選んで、データを保存する", "en": "Choose a Region located in that country and store the data there" },
+          "explanation": { "ja": "正解。データはリージョンに保存される。要件を満たす場所のリージョンを選ぶのは利用者の判断である。", "en": "Correct. Data is stored in the Region you choose, and choosing a Region in a suitable location is the customer's decision." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "料金が最も安いリージョンを、場所にかかわらず選ぶ", "en": "Choose the cheapest Region regardless of its location" },
+          "explanation": { "ja": "場所を考えずに選ぶと、データが国外に置かれ、法令に反するおそれがある。", "en": "Choosing without regard to location may place data outside the country and violate the law." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS が自動でデータを世界中のリージョンに複製するので、何も設定しない", "en": "Do nothing, because AWS automatically replicates data to Regions worldwide" },
+          "explanation": { "ja": "AWS は、利用者が指示しない限り、データをリージョン間で移動も複製もしない。", "en": "AWS does not move or replicate data between Regions unless the customer chooses to." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "すべてのデータをエッジロケーションだけに保存する", "en": "Store all data only in edge locations" },
+          "explanation": { "ja": "エッジロケーションはキャッシュによる配信用で、データの保存先を決める手段ではない。", "en": "Edge locations are for cached delivery and are not how you decide where data is stored." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "データを置くリージョンは利用者が選び、AWS は利用者が指示しない限り、データをリージョン間で移動しない。データ主権やデータの所在の要件には、適切な場所のリージョンを選ぶことで対応する。",
+        "en": "The customer chooses the Region where data is stored, and AWS does not move data between Regions unless the customer chooses to. Data sovereignty and residency requirements are met by choosing a Region in a suitable location."
+      },
+      "references": ["https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html", "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html"]
+    },
+    {
+      "id": "q0087",
+      "sectionId": "global-infrastructure",
+      "type": "single",
+      "question": {
+        "ja": "アプリケーションを可用性の高い構成にするため、EC2 インスタンスを2台に冗長化する。1つのアベイラビリティーゾーンの障害で両方が止まらないようにするには、どう配置するか。",
+        "en": "To make an application highly available, a company runs two redundant EC2 instances. How should they be placed so that a failure of one Availability Zone does not stop both?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "2台を同じアベイラビリティーゾーンに配置する", "en": "Place both instances in the same Availability Zone" },
+          "explanation": { "ja": "障害の影響範囲を共有するので、ゾーンの障害で2台とも止まる。", "en": "They share the same failure scope, so a zone failure stops both." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "2台を別々のアベイラビリティーゾーンに配置する", "en": "Place the two instances in different Availability Zones" },
+          "explanation": { "ja": "正解。1つのゾーンが停止しても、もう一方のゾーンのインスタンスが動き続ける。", "en": "Correct. If one zone goes down, the instance in the other zone keeps running." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "2台を同じ物理ホストに配置する", "en": "Place both instances on the same physical host" },
+          "explanation": { "ja": "同じ設備を共有するので、単一障害点になる。", "en": "They share the same equipment, which creates a single point of failure." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "1台に統合して、インスタンスサイズを大きくする", "en": "Merge them into one larger instance" },
+          "explanation": { "ja": "台数が1つになり、その1台が単一障害点になる。", "en": "It leaves a single instance, which becomes a single point of failure." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "冗長化しても、単一障害点を共有していると意味が薄れる。複数のアベイラビリティーゾーンにまたがって配置すれば、1つのゾーンの障害の影響を抑えられる。",
+        "en": "Redundancy loses value if the copies share a single point of failure. Spreading them across multiple Availability Zones limits the impact of a single zone failure."
+      },
+      "references": ["https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/use-fault-isolation-to-protect-your-workload.html"]
+    },
+    {
+      "id": "q0088",
+      "sectionId": "compute",
+      "type": "single",
+      "question": {
+        "ja": "大量のデータをメモリに載せて処理するインメモリデータベースを Amazon EC2 で動かしたい。最も適したインスタンスファミリーの種類はどれか。",
+        "en": "You want to run an in-memory database that processes large data sets in memory on Amazon EC2. Which type of instance family is the best fit?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "コンピューティング最適化", "en": "Compute optimized" },
+          "explanation": { "ja": "高性能なプロセッサーが役立つ、計算量の多い処理に向く。", "en": "It suits compute-bound workloads that benefit from high-performance processors." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "ストレージ最適化", "en": "Storage optimized" },
+          "explanation": { "ja": "ローカルストレージ上の大量のデータに高速に読み書きする処理に向く。", "en": "It suits workloads that need fast read and write access to large data sets on local storage." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "メモリ最適化", "en": "Memory optimized" },
+          "explanation": { "ja": "正解。大量のデータをメモリ上で処理するワークロードで高い性能を出すように設計されている。", "en": "Correct. It is designed for fast performance on workloads that process large data sets in memory." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "高速コンピューティング", "en": "Accelerated computing" },
+          "explanation": { "ja": "GPU などのハードウェアアクセラレーターで特定の計算を効率よく行う処理に向く。", "en": "It suits workloads that use hardware accelerators such as GPUs to perform certain calculations efficiently." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "EC2 のインスタンスタイプは、CPU、メモリ、ストレージなどの特性ごとにファミリーに分かれている。メモリを多く使う処理にはメモリ最適化インスタンスを選ぶ。",
+        "en": "EC2 instance types are grouped into families by their CPU, memory, storage, and other capabilities. For memory-intensive workloads, choose memory optimized instances."
+      },
+      "references": ["https://aws.amazon.com/ec2/instance-types/"]
+    },
+    {
+      "id": "q0089",
+      "sectionId": "compute",
+      "type": "single",
+      "question": {
+        "ja": "社内で Kubernetes を使ってコンテナを運用している会社が、AWS でも Kubernetes を使い続けたい。コントロールプレーンの管理は AWS に任せたい。使うサービスはどれか。",
+        "en": "A company runs containers with Kubernetes on premises and wants to keep using Kubernetes on AWS. It wants AWS to manage the control plane. Which service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Elastic Container Service（Amazon ECS）", "en": "Amazon Elastic Container Service (Amazon ECS)" },
+          "explanation": { "ja": "AWS 独自のフルマネージドなコンテナオーケストレーションサービスで、Kubernetes ではない。", "en": "It is AWS's own fully managed container orchestration service and is not Kubernetes." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Elastic Container Registry（Amazon ECR）", "en": "Amazon Elastic Container Registry (Amazon ECR)" },
+          "explanation": { "ja": "コンテナイメージを保存するレジストリで、コンテナの実行や管理は行わない。", "en": "It is a registry that stores container images. It does not run or orchestrate containers." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon EC2 Auto Scaling", "en": "Amazon EC2 Auto Scaling" },
+          "explanation": { "ja": "EC2 インスタンスの数を需要に合わせて調整するサービスで、Kubernetes を提供しない。", "en": "It adjusts the number of EC2 instances to match demand and does not provide Kubernetes." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Elastic Kubernetes Service（Amazon EKS）", "en": "Amazon Elastic Kubernetes Service (Amazon EKS)" },
+          "explanation": { "ja": "正解。フルマネージドの Kubernetes サービスで、コントロールプレーンは AWS が管理する。", "en": "Correct. It is a fully managed Kubernetes service, and AWS manages the control plane." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Amazon EKS では、クラスターを作ると Kubernetes のコントロールプレーンを AWS が管理する。既存の Kubernetes の知識やツールをそのまま使える。",
+        "en": "With Amazon EKS, AWS manages the Kubernetes control plane when you create a cluster. You can keep using your existing Kubernetes knowledge and tools."
+      },
+      "references": ["https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"]
+    },
+    {
+      "id": "q0090",
+      "sectionId": "compute",
+      "type": "single",
+      "question": {
+        "ja": "Amazon ECS でコンテナを動かしたいが、EC2 インスタンスのクラスターの用意、設定、スケーリングは自分で行いたくない。使うものはどれか。",
+        "en": "You want to run containers on Amazon ECS but do not want to provision, configure, or scale clusters of EC2 instances yourself. What should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Fargate", "en": "AWS Fargate" },
+          "explanation": { "ja": "正解。サーバーや EC2 インスタンスのクラスターを管理せずにコンテナを実行できる。", "en": "Correct. It runs containers without managing servers or clusters of EC2 instances." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon EC2 Dedicated Hosts", "en": "Amazon EC2 Dedicated Hosts" },
+          "explanation": { "ja": "利用者専用の物理サーバーを確保するもので、サーバーの管理はなくならない。", "en": "It gives you a physical server dedicated to your use. It does not remove server management." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Elastic Container Registry（Amazon ECR）", "en": "Amazon Elastic Container Registry (Amazon ECR)" },
+          "explanation": { "ja": "コンテナイメージを保存するレジストリで、コンテナを実行する場所ではない。", "en": "It is a registry for container images, not a place to run containers." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon EC2 Auto Scaling", "en": "Amazon EC2 Auto Scaling" },
+          "explanation": { "ja": "EC2 インスタンスの数を調整するが、インスタンスを使う構成自体は変わらない。", "en": "It adjusts the number of EC2 instances, but you still run and manage instances." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "Fargate を使うと、CPU とメモリなどを指定するだけでコンテナを起動できる。サーバーの種類の選択やクラスターのスケーリングを考える必要がない。",
+        "en": "With Fargate, you launch containers by specifying CPU, memory, and other settings. You do not need to choose server types or decide when to scale clusters."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"]
+    },
+    {
+      "id": "q0091",
+      "sectionId": "compute",
+      "type": "single",
+      "question": {
+        "ja": "Web アプリケーションのアクセスが夕方に増え、深夜に減る。需要に合わせて Amazon EC2 インスタンスの数を自動で増減させたい。使うサービスはどれか。",
+        "en": "Traffic to a web application rises in the evening and drops late at night. You want to automatically increase and decrease the number of Amazon EC2 instances to match demand. Which service should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Elastic Load Balancing", "en": "Elastic Load Balancing" },
+          "explanation": { "ja": "受け取ったトラフィックを複数のターゲットに分散するが、インスタンスの数は変えない。", "en": "It distributes incoming traffic across multiple targets but does not change the number of instances." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon EC2 Auto Scaling", "en": "Amazon EC2 Auto Scaling" },
+          "explanation": { "ja": "正解。スケーリングポリシーに従い、需要の増減に合わせてインスタンスを起動・終了する。", "en": "Correct. Based on scaling policies, it launches or terminates instances as demand rises or falls." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon CloudWatch", "en": "Amazon CloudWatch" },
+          "explanation": { "ja": "メトリクスの監視やアラームを行うサービスで、それ自体がインスタンスを起動・終了するわけではない。", "en": "It monitors metrics and sets alarms. It does not launch or terminate instances by itself." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Compute Optimizer", "en": "AWS Compute Optimizer" },
+          "explanation": { "ja": "リソースのサイズの推奨を示すサービスで、インスタンスの数を自動で調整しない。", "en": "It gives right-sizing recommendations for resources and does not adjust instance counts automatically." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "EC2 Auto Scaling では、Auto Scaling グループに最小、最大、希望の台数を指定する。スケーリングポリシーにより、その範囲で台数を自動調整できる。",
+        "en": "With EC2 Auto Scaling, you set minimum, maximum, and desired capacity for an Auto Scaling group. Scaling policies adjust the number of instances within that range automatically."
+      },
+      "references": ["https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"]
+    },
+    {
+      "id": "q0092",
+      "sectionId": "compute",
+      "type": "single",
+      "question": {
+        "ja": "複数のアベイラビリティーゾーンにある Amazon EC2 インスタンスに受信トラフィックを分散し、正常なインスタンスにだけ送りたい。使うサービスはどれか。",
+        "en": "You want to distribute incoming traffic across Amazon EC2 instances in multiple Availability Zones and send it only to healthy instances. Which service should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon EC2 Auto Scaling", "en": "Amazon EC2 Auto Scaling" },
+          "explanation": { "ja": "インスタンスの数を調整するサービスで、リクエストを振り分ける役割は持たない。", "en": "It adjusts the number of instances and does not route requests among them." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "セキュリティグループ", "en": "Security groups" },
+          "explanation": { "ja": "インスタンスへの通信を許可または拒否する仮想ファイアウォールで、トラフィックを分散しない。", "en": "They are virtual firewalls that allow or deny traffic to instances. They do not distribute traffic." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Elastic Load Balancing", "en": "Elastic Load Balancing" },
+          "explanation": { "ja": "正解。登録したターゲットの状態を監視し、正常なターゲットにだけトラフィックを送る。", "en": "Correct. It monitors the health of registered targets and routes traffic only to healthy targets." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Elastic Block Store（Amazon EBS）", "en": "Amazon Elastic Block Store (Amazon EBS)" },
+          "explanation": { "ja": "EC2 インスタンスで使うブロックストレージで、トラフィックの分散とは関係がない。", "en": "It is block storage for EC2 instances and has nothing to do with distributing traffic." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Elastic Load Balancing は、1つ以上の AZ にある EC2 インスタンスやコンテナなどにトラフィックを自動で分散する。ヘルスチェックと組み合わせることで、アプリケーションの可用性と耐障害性が高まる。",
+        "en": "Elastic Load Balancing automatically distributes traffic across targets such as EC2 instances and containers in one or more AZs. Combined with health checks, it increases the availability and fault tolerance of applications."
+      },
+      "references": ["https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"]
+    },
+    {
+      "id": "q0093",
+      "sectionId": "databases",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、AWS のマネージドデータベースサービスが対応していないデータベースソフトウェアを、AWS でもそのまま使い続けたい。OS とデータベースソフトウェアのインストールや設定は自社で行う。適した方法はどれか。",
+        "en": "A company wants to keep using, on AWS, database software that AWS managed database services do not support. It will install and configure the operating system and database software itself. Which approach fits?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Aurora の DB クラスターで運用する", "en": "Run it on an Amazon Aurora DB cluster" },
+          "explanation": { "ja": "Aurora は MySQL と PostgreSQL に互換のエンジンで、別のデータベースソフトウェアは入れられない。", "en": "Aurora is an engine compatible with MySQL and PostgreSQL. You cannot install other database software on it." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon DynamoDB のテーブルで運用する", "en": "Run it on Amazon DynamoDB tables" },
+          "explanation": { "ja": "DynamoDB はサーバーレスの NoSQL データベースで、利用者のソフトウェアを入れる場所ではない。", "en": "DynamoDB is a serverless NoSQL database and is not a place to install your own software." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon ElastiCache のクラスターで運用する", "en": "Run it on an Amazon ElastiCache cluster" },
+          "explanation": { "ja": "ElastiCache は Valkey、Memcached、Redis OSS のエンジンを使うインメモリキャッシュで、別のソフトウェアは入れられない。", "en": "ElastiCache is an in-memory cache that uses the Valkey, Memcached, and Redis OSS engines. You cannot install other software on it." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon EC2 インスタンスにインストールして運用する", "en": "Install and run it on Amazon EC2 instances" },
+          "explanation": { "ja": "正解。EC2 では OS とデータベースソフトウェアを利用者が自由に入れて管理できる。", "en": "Correct. On EC2, the customer can install and manage the operating system and database software freely." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "EC2 にデータベースを置くと、ハードウェアは AWS が管理し、OS やデータベースソフトウェアのインストール、パッチ適用、バックアップ、高可用性は利用者が管理する。こうした管理が要らない場合は、Amazon RDS などのマネージドサービスが推奨される。",
+        "en": "When you run a database on EC2, AWS manages the hardware, and the customer manages OS and database software installation, patching, backups, and high availability. When you do not need that control, a managed service such as Amazon RDS is recommended."
+      },
+      "references": ["https://aws.amazon.com/compliance/shared-responsibility-model/"]
+    },
+    {
+      "id": "q0094",
+      "sectionId": "databases",
+      "type": "single",
+      "question": {
+        "ja": "利用者が急増するモバイルゲームで、プレイヤーのデータをキーで読み書きしたい。サーバーの管理をせず、規模が大きくなっても1桁ミリ秒の安定した応答がほしい。最も適したサービスはどれか。",
+        "en": "A mobile game with a fast-growing user base needs to read and write player data by key. You want no servers to manage and consistent single-digit millisecond responses at any scale. Which service fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon DynamoDB", "en": "Amazon DynamoDB" },
+          "explanation": { "ja": "正解。サーバーレスでフルマネージドの NoSQL データベースで、規模を問わず1桁ミリ秒の性能を出す。", "en": "Correct. It is a serverless, fully managed NoSQL database with single-digit millisecond performance at any scale." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon RDS for MySQL", "en": "Amazon RDS for MySQL" },
+          "explanation": { "ja": "リレーショナルデータベースで、DB インスタンスのクラスやストレージを選んで使う。", "en": "It is a relational database, and you choose a DB instance class and storage to use it." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Redshift", "en": "Amazon Redshift" },
+          "explanation": { "ja": "大量のデータを分析するためのデータウェアハウスで、アプリの頻繁な読み書きには向かない。", "en": "It is a data warehouse for analyzing large amounts of data and is not meant for frequent application reads and writes." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Neptune", "en": "Amazon Neptune" },
+          "explanation": { "ja": "データのつながりを扱うグラフデータベースで、キーによる単純な読み書きを主な目的にしていない。", "en": "It is a graph database for highly connected data and is not mainly for simple reads and writes by key." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "DynamoDB はキーと値やドキュメントのデータを扱う NoSQL データベースで、サーバーの用意やパッチ適用が要らない。ユーザーが増えても安定した性能を保つ。",
+        "en": "DynamoDB is a NoSQL database for key-value and document data that requires no server provisioning or patching. It keeps consistent performance as the number of users grows."
+      },
+      "references": ["https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"]
+    },
+    {
+      "id": "q0095",
+      "sectionId": "databases",
+      "type": "single",
+      "question": {
+        "ja": "EC サイトで、同じ商品情報が何度もデータベースから読み込まれ、応答が遅くなっている。よく使うデータをインメモリのキャッシュに置いて、応答を速くしたい。使うサービスはどれか。",
+        "en": "On an e-commerce site, the same product information is read from the database again and again, and responses are slow. You want to keep frequently used data in an in-memory cache to speed up responses. Which service should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Backup", "en": "AWS Backup" },
+          "explanation": { "ja": "AWS のリソースのバックアップを一元管理するサービスで、キャッシュの機能はない。", "en": "It centrally manages backups of AWS resources and provides no caching." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon ElastiCache", "en": "Amazon ElastiCache" },
+          "explanation": { "ja": "正解。分散型のインメモリデータストアやキャッシュを簡単に作り、運用できる。", "en": "Correct. It makes it easy to set up and operate a distributed in-memory data store or cache." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Database Migration Service（AWS DMS）", "en": "AWS Database Migration Service (AWS DMS)" },
+          "explanation": { "ja": "データベースのデータを移行するサービスで、読み込みを速くするキャッシュではない。", "en": "It migrates database data and is not a cache for faster reads." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Redshift", "en": "Amazon Redshift" },
+          "explanation": { "ja": "分析用のデータウェアハウスで、インメモリキャッシュではない。", "en": "It is a data warehouse for analytics, not an in-memory cache." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "ElastiCache は Valkey、Memcached、Redis OSS のエンジンに対応したインメモリのキャッシュサービス。よく読むデータをメモリに置くと、データベースへの読み込みが減り、応答が速くなる。",
+        "en": "ElastiCache is an in-memory caching service that works with the Valkey, Memcached, and Redis OSS engines. Keeping frequently read data in memory reduces reads from the database and speeds up responses."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"]
+    },
+    {
+      "id": "q0096",
+      "sectionId": "databases",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスのデータベースのデータを AWS のデータベースへ移行したい。移行中も元のデータベースで業務を続け、発生した変更を移行先に反映し続けたい。使うサービスはどれか。",
+        "en": "You want to migrate data from an on-premises database to a database on AWS. The source database stays in use during the migration, and ongoing changes must keep being applied to the target. Which service should you use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS DataSync", "en": "AWS DataSync" },
+          "explanation": { "ja": "ファイルやオブジェクトのデータを転送するサービスで、データベースの変更を複製する仕組みではない。", "en": "It transfers file and object data and is not a mechanism for replicating database changes." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Backup", "en": "AWS Backup" },
+          "explanation": { "ja": "バックアップを一元管理するサービスで、データベースの継続的な移行には使わない。", "en": "It centrally manages backups and is not used for continuous database migration." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Database Migration Service（AWS DMS）", "en": "AWS Database Migration Service (AWS DMS)" },
+          "explanation": { "ja": "正解。データベースのデータを移行し、継続的な変更も複製して移行元と移行先を同期できる。", "en": "Correct. It migrates database data and can replicate ongoing changes to keep the source and target in sync." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Application Discovery Service", "en": "AWS Application Discovery Service" },
+          "explanation": { "ja": "オンプレミスのサーバーの情報を集めて移行の計画に役立てるサービスで、データ自体は移行しない。", "en": "It collects information about on-premises servers to help plan migrations. It does not migrate data itself." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS DMS では、1回限りの移行に加えて、継続的な変更を複製して移行元と移行先を同期できる。別のデータベースエンジンへ移すときは、DMS Schema Conversion や AWS SCT でスキーマを変換してから使う。",
+        "en": "AWS DMS supports one-time migrations and can also replicate ongoing changes to keep the source and target in sync. To move to a different database engine, you first convert the schema with DMS Schema Conversion or AWS SCT."
+      },
+      "references": ["https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"]
+    },
+    {
+      "id": "q0097",
+      "sectionId": "databases",
+      "type": "single",
+      "question": {
+        "ja": "MySQL を使うアプリケーションを、コードをほぼ変えずにクラウド向けのリレーショナルデータベースへ移したい。ストレージが必要に応じて自動で増えるフルマネージドのサービスがよい。最も適したサービスはどれか。",
+        "en": "You want to move an application that uses MySQL to a relational database built for the cloud with almost no code changes. You prefer a fully managed service whose storage grows automatically as needed. Which service fits best?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon DocumentDB", "en": "Amazon DocumentDB" },
+          "explanation": { "ja": "MongoDB 互換のドキュメントデータベースで、MySQL 互換のリレーショナルデータベースではない。", "en": "It is a MongoDB-compatible document database, not a MySQL-compatible relational database." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon DynamoDB", "en": "Amazon DynamoDB" },
+          "explanation": { "ja": "NoSQL データベースで、MySQL のアプリケーションをそのまま使えない。", "en": "It is a NoSQL database, so a MySQL application cannot use it as is." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Neptune", "en": "Amazon Neptune" },
+          "explanation": { "ja": "グラフデータベースで、MySQL 互換ではない。", "en": "It is a graph database and is not MySQL-compatible." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Aurora", "en": "Amazon Aurora" },
+          "explanation": { "ja": "正解。MySQL と PostgreSQL に互換のフルマネージドなリレーショナルデータベースエンジンで、ストレージは自動で増える。", "en": "Correct. It is a fully managed relational database engine compatible with MySQL and PostgreSQL, and its storage grows automatically." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Aurora は Amazon RDS の一部で、MySQL や PostgreSQL で使っているコードやツールをそのまま使える。高性能な分散ストレージを持ち、ストレージは必要に応じて自動で増える。",
+        "en": "Aurora is part of Amazon RDS, and you can use the code and tools you already use with MySQL and PostgreSQL. It has high-performance distributed storage that grows automatically as needed."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"]
+    },
+    {
+      "id": "q0098",
+      "sectionId": "networking",
+      "type": "single",
+      "question": {
+        "ja": "Amazon VPC で、EC2 インスタンス単位で通信を制御し、許可した通信の戻りの通信を自動で許可する（ステートフルな）仮想ファイアウォールはどれか。",
+        "en": "In Amazon VPC, which virtual firewall controls traffic at the EC2 instance level and automatically allows return traffic for allowed connections (stateful)?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "セキュリティグループ", "en": "Security group" },
+          "explanation": { "ja": "正解。セキュリティグループはインスタンスなどのリソースに関連付け、ステートフルに通信を制御する。", "en": "Correct. A security group is associated with resources such as instances and filters traffic statefully." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "ネットワーク ACL", "en": "Network ACL" },
+          "explanation": { "ja": "ネットワーク ACL はサブネット単位で動作し、ステートレスである。戻りの通信も明示的に許可する必要がある。", "en": "A network ACL works at the subnet level and is stateless. Return traffic must be allowed explicitly." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "ルートテーブル", "en": "Route table" },
+          "explanation": { "ja": "ルートテーブルは通信の転送先を決めるもので、通信を許可・拒否するファイアウォールではない。", "en": "A route table decides where traffic is sent. It is not a firewall that allows or denies traffic." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "インターネットゲートウェイ", "en": "Internet gateway" },
+          "explanation": { "ja": "インターネットゲートウェイは VPC とインターネットを接続するもので、通信を絞り込む機能ではない。", "en": "An internet gateway connects a VPC to the internet. It does not filter traffic." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "セキュリティグループはリソース単位でステートフル、ネットワーク ACL はサブネット単位でステートレスに通信を制御する。AWS はセキュリティグループを主な手段とし、必要に応じてネットワーク ACL で大まかに制御することを勧めている。",
+        "en": "Security groups filter traffic statefully per resource, while network ACLs filter traffic statelessly per subnet. AWS recommends security groups as the primary mechanism and network ACLs for coarse-grained control when needed."
+      },
+      "references": ["https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"]
+    },
+    {
+      "id": "q0099",
+      "sectionId": "networking",
+      "type": "single",
+      "question": {
+        "ja": "プライベートサブネットにある EC2 インスタンスから、ソフトウェアの更新のためにインターネットへ接続したい。ただし、インターネット側からこれらのインスタンスへ接続を始められないようにしたい。使うものはどれか。",
+        "en": "EC2 instances in a private subnet must connect to the internet to download software updates. However, connections must not be initiated from the internet to these instances. What should be used?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "VPC ピアリング接続", "en": "VPC peering connection" },
+          "explanation": { "ja": "VPC ピアリング接続は2つの VPC の間をつなぐもので、インターネットへの接続には使わない。", "en": "A VPC peering connection links two VPCs. It is not used to reach the internet." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "NAT ゲートウェイ", "en": "NAT gateway" },
+          "explanation": { "ja": "正解。NAT ゲートウェイを使うと、プライベートサブネットのインスタンスは外部へ接続でき、外部からは接続を始められない。", "en": "Correct. With a NAT gateway, instances in a private subnet can connect out, but external services cannot initiate connections to them." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Direct Connect", "en": "AWS Direct Connect" },
+          "explanation": { "ja": "Direct Connect はオンプレミスのネットワークと AWS を専用線でつなぐサービスで、インターネットへの出口ではない。", "en": "Direct Connect links an on-premises network to AWS over a dedicated connection. It is not a path to the internet." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "ネットワーク ACL", "en": "Network ACL" },
+          "explanation": { "ja": "ネットワーク ACL はサブネットの通信を許可・拒否するもので、インターネットへの経路は作らない。", "en": "A network ACL allows or denies traffic for a subnet. It does not provide a path to the internet." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "パブリックな NAT ゲートウェイをパブリックサブネットに置き、プライベートサブネットのルートテーブルで向けると、外向きの通信だけができるようになる。",
+        "en": "Place a public NAT gateway in a public subnet and point the private subnet's route table to it. This allows outbound connections only."
+      },
+      "references": ["https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"]
+    },
+    {
+      "id": "q0100",
+      "sectionId": "networking",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスのデータセンターと AWS の間を、インターネットサービスプロバイダーを経由しない専用のネットワーク接続でつなぎたい。使うサービスはどれか。",
+        "en": "A company wants to link its on-premises data center to AWS with a dedicated network connection that does not go through internet service providers. Which service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Site-to-Site VPN", "en": "AWS Site-to-Site VPN" },
+          "explanation": { "ja": "Site-to-Site VPN はインターネット上に暗号化したトンネルを作る。専用の接続ではない。", "en": "Site-to-Site VPN creates encrypted tunnels over the internet. It is not a dedicated connection." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon CloudFront", "en": "Amazon CloudFront" },
+          "explanation": { "ja": "CloudFront はコンテンツを利用者に配信するサービスで、データセンターと AWS をつなぐものではない。", "en": "CloudFront delivers content to users. It does not connect a data center to AWS." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Direct Connect", "en": "AWS Direct Connect" },
+          "explanation": { "ja": "正解。Direct Connect は自社のネットワークを Direct Connect ロケーションに専用の回線でつなぐ。", "en": "Correct. Direct Connect links your network to a Direct Connect location over a dedicated cable." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Route 53", "en": "Amazon Route 53" },
+          "explanation": { "ja": "Route 53 は DNS のサービスで、ネットワーク回線は提供しない。", "en": "Route 53 is a DNS service. It does not provide network connections." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Direct Connect では、標準のイーサネット光ファイバーケーブルで自社のルーターと AWS のルーターをつなぎ、インターネットサービスプロバイダーを経由せずに AWS のサービスや VPC へ接続できる。",
+        "en": "With Direct Connect, a standard Ethernet fiber-optic cable connects your router to an AWS router, so you can reach AWS services and VPCs without going through internet service providers."
+      },
+      "references": ["https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"]
+    },
+    {
+      "id": "q0101",
+      "sectionId": "networking",
+      "type": "single",
+      "question": {
+        "ja": "Web サイト用のドメイン名を登録し、DNS でドメイン名を AWS のリソースに対応付け、リソースのヘルスチェックも行いたい。これらをすべて行えるサービスはどれか。",
+        "en": "A company wants to register a domain name for its website, use DNS to route the domain to AWS resources, and run health checks on those resources. Which service can do all of these?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Elastic Load Balancing", "en": "Elastic Load Balancing" },
+          "explanation": { "ja": "Elastic Load Balancing は通信を複数のターゲットに分散する。ドメイン名の登録はできない。", "en": "Elastic Load Balancing distributes traffic across multiple targets. It cannot register domain names." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon CloudFront", "en": "Amazon CloudFront" },
+          "explanation": { "ja": "CloudFront はコンテンツ配信ネットワーク（CDN）で、ドメイン名の登録や DNS の機能は持たない。", "en": "CloudFront is a content delivery network (CDN). It does not register domains or provide DNS." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon VPC", "en": "Amazon VPC" },
+          "explanation": { "ja": "Amazon VPC は論理的に分離した仮想ネットワークを作るサービスで、ドメイン名の登録はできない。", "en": "Amazon VPC creates logically isolated virtual networks. It cannot register domain names." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Route 53", "en": "Amazon Route 53" },
+          "explanation": { "ja": "正解。Route 53 はドメインの登録、DNS ルーティング、ヘルスチェックを行える。", "en": "Correct. Route 53 provides domain registration, DNS routing, and health checking." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Route 53 の主な機能は、ドメインの登録、DNS ルーティング、ヘルスチェックの3つで、組み合わせて使える。",
+        "en": "Route 53 has three main functions that can be used in any combination: domain registration, DNS routing, and health checking."
+      },
+      "references": ["https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"]
+    },
+    {
+      "id": "q0102",
+      "sectionId": "networking",
+      "type": "single",
+      "question": {
+        "ja": "Amazon S3 に置いた画像や動画を、世界中の利用者に低遅延で配信したい。利用者に近いエッジロケーションでコンテンツをキャッシュするサービスはどれか。",
+        "en": "A company wants to deliver images and videos stored in Amazon S3 to users around the world with low latency. Which service caches content at edge locations close to users?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon CloudFront", "en": "Amazon CloudFront" },
+          "explanation": { "ja": "正解。CloudFront はエッジロケーションのネットワークを通じてコンテンツを配信し、キャッシュにあればすぐに返す。", "en": "Correct. CloudFront delivers content through a network of edge locations and serves it immediately if it is cached there." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Global Accelerator", "en": "AWS Global Accelerator" },
+          "explanation": { "ja": "Global Accelerator は AWS のグローバルネットワークを使って通信経路を改善するが、コンテンツをキャッシュしない。", "en": "Global Accelerator improves network paths by using the AWS global network, but it does not cache content." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Elastic Load Balancing", "en": "Elastic Load Balancing" },
+          "explanation": { "ja": "Elastic Load Balancing はリージョン内のターゲットに通信を分散するもので、エッジでのキャッシュは行わない。", "en": "Elastic Load Balancing distributes traffic to targets within a Region. It does not cache content at the edge." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Direct Connect", "en": "AWS Direct Connect" },
+          "explanation": { "ja": "Direct Connect はオンプレミスと AWS を専用線でつなぐサービスで、利用者へのコンテンツ配信には使わない。", "en": "Direct Connect links on-premises networks to AWS over a dedicated connection. It is not used to deliver content to users." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "CloudFront へのリクエストは最も遅延の小さいエッジロケーションに送られる。キャッシュにないときは、S3 バケットなどのオリジンから取得して配信する。",
+        "en": "Requests to CloudFront are routed to the edge location with the lowest latency. If the content is not cached, CloudFront retrieves it from an origin such as an S3 bucket."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"]
+    },
+    {
+      "id": "q0103",
+      "sectionId": "storage",
+      "type": "single",
+      "question": {
+        "ja": "EC2 インスタンスを停止して再び起動しても、データを残しておきたい。インスタンスにアタッチして使うブロックストレージとして適したものはどれか。",
+        "en": "A company wants its data to remain after an EC2 instance is stopped and started again. Which block storage, attached to the instance, is suitable?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "インスタンスストア", "en": "Instance store" },
+          "explanation": { "ja": "インスタンスストアは一時的なブロックストレージで、インスタンスを停止するとデータは残らない。", "en": "An instance store is temporary block storage. Its data does not persist when the instance is stopped." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon EBS", "en": "Amazon EBS" },
+          "explanation": { "ja": "正解。EBS ボリュームはインスタンスとは別に存在するブロックストレージで、停止してもデータが残る。", "en": "Correct. An EBS volume is block storage that exists separately from the instance, so its data remains after a stop." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon S3", "en": "Amazon S3" },
+          "explanation": { "ja": "Amazon S3 はオブジェクトストレージで、インスタンスにブロックデバイスとしてアタッチするものではない。", "en": "Amazon S3 is object storage. It is not attached to an instance as a block device." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon EFS", "en": "Amazon EFS" },
+          "explanation": { "ja": "Amazon EFS はファイルストレージで、ブロックストレージではない。", "en": "Amazon EFS is file storage, not block storage." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "インスタンスストアのデータは再起動では残るが、停止、休止、終了では残らない。残す必要があるデータは EBS に置き、スナップショットでバックアップできる。",
+        "en": "Instance store data persists through a reboot but not through a stop, hibernation, or termination. Keep data that must persist on EBS, and back it up with snapshots."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html", "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"]
+    },
+    {
+      "id": "q0104",
+      "sectionId": "storage",
+      "type": "single",
+      "question": {
+        "ja": "複数のアベイラビリティーゾーンにある多数の Linux の EC2 インスタンスから、同じファイルシステムを同時にマウントして共有したい。容量はファイルの追加や削除に合わせて自動で増減してほしい。使うサービスはどれか。",
+        "en": "Many Linux EC2 instances in multiple Availability Zones need to mount and share the same file system at the same time. Capacity should grow and shrink automatically as files are added and removed. Which service should be used?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon EBS", "en": "Amazon EBS" },
+          "explanation": { "ja": "EBS ボリュームは1つのアベイラビリティーゾーンにあり、同じ AZ のインスタンスにアタッチして使う。複数の AZ から共有するものではない。", "en": "An EBS volume resides in one Availability Zone and is attached to instances in that AZ. It is not shared across AZs." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "インスタンスストア", "en": "Instance store" },
+          "explanation": { "ja": "インスタンスストアは1つのインスタンスのホストにある一時的なストレージで、共有できない。", "en": "An instance store is temporary storage on the host of a single instance. It cannot be shared." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon EFS", "en": "Amazon EFS" },
+          "explanation": { "ja": "正解。EFS は複数のインスタンスから同時に使えるファイルシステムで、容量は自動で増減する。", "en": "Correct. EFS is a file system that many instances can use at the same time, and its capacity grows and shrinks automatically." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "S3 Glacier Deep Archive", "en": "S3 Glacier Deep Archive" },
+          "explanation": { "ja": "S3 Glacier Deep Archive は長期保管用のアーカイブのストレージクラスで、ファイルシステムとしてマウントするものではない。", "en": "S3 Glacier Deep Archive is an archive storage class for long-term retention. It is not mounted as a file system." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "EFS のリージョン別のファイルシステムは、データを同じリージョンの複数の AZ に冗長に保存する。そのため、1つの AZ が使えなくなってもデータを使い続けられる。",
+        "en": "An EFS Regional file system stores data redundantly across multiple Availability Zones in the same Region, so the data stays available even if an AZ becomes unavailable."
+      },
+      "references": ["https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"]
+    },
+    {
+      "id": "q0105",
+      "sectionId": "storage",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスのアプリケーションから NFS や SMB でファイルを保存し、データ自体は Amazon S3 に置きたい。よく使うデータはオンプレミス側にキャッシュして、低遅延で読めるようにしたい。使うサービスはどれか。",
+        "en": "On-premises applications need to save files over NFS or SMB while the data itself is stored in Amazon S3. Frequently used data should be cached on premises for low-latency access. Which service should be used?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Backup", "en": "AWS Backup" },
+          "explanation": { "ja": "AWS Backup はバックアップを一元管理するサービスで、アプリケーションが NFS や SMB で使うファイル共有は提供しない。", "en": "AWS Backup centrally manages backups. It does not provide file shares that applications use over NFS or SMB." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon EBS", "en": "Amazon EBS" },
+          "explanation": { "ja": "EBS は EC2 インスタンスにアタッチするブロックストレージで、オンプレミスのアプリケーションから直接使うものではない。", "en": "EBS is block storage attached to EC2 instances. On-premises applications do not use it directly." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon S3 Transfer Acceleration", "en": "Amazon S3 Transfer Acceleration" },
+          "explanation": { "ja": "S3 Transfer Acceleration は S3 への転送を速くする機能で、NFS や SMB のファイル共有やローカルのキャッシュは提供しない。", "en": "S3 Transfer Acceleration speeds up transfers to S3. It does not provide NFS or SMB file shares or a local cache." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS Storage Gateway", "en": "AWS Storage Gateway" },
+          "explanation": { "ja": "正解。Storage Gateway の Amazon S3 File Gateway は、NFS や SMB でファイルを受け取って S3 に保存し、ローカルのキャッシュで低遅延の読み取りを提供する。", "en": "Correct. Amazon S3 File Gateway, a type of Storage Gateway, accepts files over NFS or SMB, stores them in S3, and provides low-latency access through a local cache." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Storage Gateway はオンプレミスに仮想マシンやハードウェアとして置き、オンプレミスのアプリケーションと AWS のストレージをつなぐ。既存のアプリケーションを変えずにクラウドのストレージを使える。",
+        "en": "Storage Gateway is deployed on premises as a virtual machine or hardware appliance and connects on-premises applications to AWS storage. Existing applications can use cloud storage without changes."
+      },
+      "references": ["https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html", "https://aws.amazon.com/storagegateway/"]
+    },
+    {
+      "id": "q0106",
+      "sectionId": "storage",
+      "type": "single",
+      "question": {
+        "ja": "規則により10年間保管する必要があるが、ほとんど読み出さないデータを Amazon S3 に置く。取り出しに数時間かかってもよく、保管の費用をできるだけ安くしたい。最も適したストレージクラスはどれか。",
+        "en": "A company must keep data in Amazon S3 for 10 years for regulatory reasons, but it will almost never read the data. Retrieval can take hours, and storage cost must be as low as possible. Which storage class is the most suitable?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "S3 Glacier Deep Archive", "en": "S3 Glacier Deep Archive" },
+          "explanation": { "ja": "正解。年に1回未満しかアクセスしない長期保管のデータ向けで、取り出しに数時間かかる代わりに保管の費用が最も安い。", "en": "Correct. It is for long-lived data accessed less than once a year. Retrieval takes hours, but storage cost is the lowest." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "S3 Standard", "en": "S3 Standard" },
+          "explanation": { "ja": "S3 Standard は頻繁にアクセスするデータ向けで、アーカイブ用のクラスより保管の費用が高い。", "en": "S3 Standard is for frequently accessed data and costs more to store than the archive classes." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "S3 Standard-IA", "en": "S3 Standard-IA" },
+          "explanation": { "ja": "S3 Standard-IA はアクセスが少ないがすぐに読み出す必要があるデータ向けで、アーカイブ用のクラスより保管の費用が高い。", "en": "S3 Standard-IA is for infrequently accessed data that still needs immediate access. It costs more to store than the archive classes." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "S3 Express One Zone", "en": "S3 Express One Zone" },
+          "explanation": { "ja": "S3 Express One Zone は頻繁にアクセスするデータを高速に扱うためのクラスで、長期のアーカイブには向かない。", "en": "S3 Express One Zone is for high-performance access to frequently used data. It is not meant for long-term archiving." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "S3 のストレージクラスは、アクセスの頻度と取り出しにかかる時間で選ぶ。S3 Glacier Deep Archive はクラウドで最も低コストのアーカイブ用ストレージである。S3 ライフサイクル設定を使うと、古くなったオブジェクトをこのクラスへ自動で移せる。",
+        "en": "Choose an S3 storage class by access frequency and retrieval time. S3 Glacier Deep Archive is the lowest-cost archive storage in the cloud. With S3 Lifecycle configuration, you can move older objects to this class automatically."
+      },
+      "references": ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html", "https://aws.amazon.com/s3/storage-classes/"]
+    },
+    {
+      "id": "q0107",
+      "sectionId": "storage",
+      "type": "single",
+      "question": {
+        "ja": "Amazon EC2、Amazon EBS、Amazon RDS、Amazon EFS などのバックアップを、ポリシーにもとづいて1か所で自動化し、状況を監視したい。使うサービスはどれか。",
+        "en": "A company wants to automate backups of Amazon EC2, Amazon EBS, Amazon RDS, Amazon EFS, and other resources from one place based on policies, and monitor backup activity. Which service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon S3 ライフサイクル設定", "en": "Amazon S3 Lifecycle configuration" },
+          "explanation": { "ja": "S3 ライフサイクル設定は S3 のオブジェクトをストレージクラス間で移したり削除したりするもので、ほかのサービスのバックアップは扱わない。", "en": "S3 Lifecycle configuration moves S3 objects between storage classes or deletes them. It does not back up other services." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Backup", "en": "AWS Backup" },
+          "explanation": { "ja": "正解。AWS Backup は複数の AWS サービスのバックアップを一元化して自動化する。", "en": "Correct. AWS Backup centralizes and automates backups across multiple AWS services." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CloudTrail", "en": "AWS CloudTrail" },
+          "explanation": { "ja": "CloudTrail は AWS アカウントでの API の操作を記録するサービスで、データのバックアップは行わない。", "en": "CloudTrail records API activity in an AWS account. It does not back up data." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Inspector", "en": "Amazon Inspector" },
+          "explanation": { "ja": "Amazon Inspector はワークロードの脆弱性を調べるサービスで、バックアップは行わない。", "en": "Amazon Inspector scans workloads for vulnerabilities. It does not perform backups." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "AWS Backup では、バックアッププランで頻度や保持期間を決め、AWS のリソースのバックアップを1か所で設定・監視できる。オンプレミスのリソースの一部も対象にできる。",
+        "en": "With AWS Backup, you define frequency and retention in backup plans and configure and monitor backups of AWS resources in one place. It can also protect some on-premises resources."
+      },
+      "references": ["https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"]
+    },
+    {
+      "id": "q0108",
+      "sectionId": "ai-ml-analytics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社のデータサイエンティストは、自社のデータと独自のアルゴリズムで機械学習モデルを作りたい。学習用のサーバーを自分たちで構築・管理せずに、モデルの構築、学習、デプロイまでを行いたい。どの AWS サービスを使うべきか。",
+        "en": "A company's data scientists want to create machine learning models using their own data and their own algorithms. They want to build, train, and deploy the models without setting up and managing training servers themselves. Which AWS service should they use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Polly", "en": "Amazon Polly" },
+          "explanation": { "ja": "Amazon Polly はテキストを自然な音声に変換するサービスである。独自のモデルを学習させてデプロイする機能はない。", "en": "Amazon Polly converts text into lifelike speech. It does not provide a way to train and deploy your own models." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Translate", "en": "Amazon Translate" },
+          "explanation": { "ja": "Amazon Translate はテキストを別の言語に翻訳するサービスである。利用者が独自のモデルを学習させるためのものではない。", "en": "Amazon Translate translates text into other languages. It is not for training your own models." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon SageMaker AI", "en": "Amazon SageMaker AI" },
+          "explanation": { "ja": "正解。フルマネージドの機械学習サービスで、モデルの構築、学習、デプロイを行える。独自のアルゴリズムやフレームワークも使える。", "en": "Correct. It is a fully managed machine learning service for building, training, and deploying models. You can also bring your own algorithms and frameworks." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Athena", "en": "Amazon Athena" },
+          "explanation": { "ja": "Amazon Athena は Amazon S3 のデータを SQL で分析するクエリサービスである。機械学習モデルの学習やデプロイは行わない。", "en": "Amazon Athena is a query service for analyzing data in Amazon S3 with SQL. It does not train or deploy machine learning models." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Amazon SageMaker AI は、機械学習のワークフロー全体（データ準備、構築、学習、デプロイ）をサーバー管理なしで行うためのサービスである。2024年12月に Amazon SageMaker から改名された。",
+        "en": "Amazon SageMaker AI supports the whole machine learning workflow (preparing data, building, training, and deploying) without managing servers. It was renamed from Amazon SageMaker in December 2024."
+      },
+      "references": ["https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"]
+    },
+    {
+      "id": "q0109",
+      "sectionId": "ai-ml-analytics",
+      "type": "single",
+      "question": {
+        "ja": "旅行会社が、ホテルの予約を受け付けるチャットボットを Web サイトに置きたい。利用者がテキストや音声で話しかけると、意図を理解して会話を続けられるようにしたい。どの AWS サービスが最も適しているか。",
+        "en": "A travel company wants to add a chatbot to its website that takes hotel reservations. When users talk to it by text or voice, the bot should understand their intent and continue the conversation. Which AWS service is the most suitable?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Polly", "en": "Amazon Polly" },
+          "explanation": { "ja": "Amazon Polly はテキストを音声に変換するだけで、利用者の発話の意図を理解して会話を組み立てる機能はない。", "en": "Amazon Polly only converts text into speech. It does not understand user intent or manage a conversation." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Comprehend", "en": "Amazon Comprehend" },
+          "explanation": { "ja": "Amazon Comprehend は文書からエンティティや感情などを抽出する自然言語処理サービスである。会話型のボットを作るサービスではない。", "en": "Amazon Comprehend is a natural language processing service that extracts entities, sentiment, and other insights from documents. It is not a service for building conversational bots." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Kinesis Data Streams", "en": "Amazon Kinesis Data Streams" },
+          "explanation": { "ja": "Amazon Kinesis Data Streams はストリーミングデータをリアルタイムに取り込むサービスである。会話の意図を理解する機能はない。", "en": "Amazon Kinesis Data Streams ingests streaming data in real time. It does not understand conversational intent." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Lex", "en": "Amazon Lex" },
+          "explanation": { "ja": "正解。音声認識と自然言語理解を備え、テキストや音声で会話するチャットボットを作れる。", "en": "Correct. It provides speech recognition and natural language understanding, so you can build chatbots that converse by text or voice." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Amazon Lex は、自動音声認識（ASR）と自然言語理解（NLU）を使って、会話型のインターフェースを作るサービスである。機械学習の専門知識がなくてもチャットボットを作れる。",
+        "en": "Amazon Lex uses automatic speech recognition (ASR) and natural language understanding (NLU) to build conversational interfaces. You can build chatbots without machine learning expertise."
+      },
+      "references": ["https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"]
+    },
+    {
+      "id": "q0110",
+      "sectionId": "ai-ml-analytics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、Amazon S3 に保存したアクセスログを、ときどき分析したい。データを別のデータベースに読み込んだりサーバーを用意したりせずに、標準 SQL でクエリを実行し、実行したクエリの分だけ支払いたい。どの AWS サービスを使うべきか。",
+        "en": "A company wants to analyze access logs stored in Amazon S3 from time to time. It wants to run standard SQL queries without loading the data into another database or provisioning servers, and pay only for the queries it runs. Which AWS service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Athena", "en": "Amazon Athena" },
+          "explanation": { "ja": "正解。サーバーレスの対話型クエリサービスで、S3 のデータを標準 SQL で直接分析できる。料金は実行したクエリに応じて発生する。", "en": "Correct. It is a serverless, interactive query service that analyzes data directly in S3 with standard SQL. You pay for the queries you run." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Comprehend", "en": "Amazon Comprehend" },
+          "explanation": { "ja": "Amazon Comprehend は自然言語処理で文書から洞察を得るサービスである。SQL でデータを検索するサービスではない。", "en": "Amazon Comprehend uses natural language processing to get insights from documents. It does not run SQL queries on data." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Kinesis Data Streams", "en": "Amazon Kinesis Data Streams" },
+          "explanation": { "ja": "Amazon Kinesis Data Streams は流れてくるデータをリアルタイムに取り込むサービスである。S3 に保存済みのデータを SQL で分析するものではない。", "en": "Amazon Kinesis Data Streams ingests incoming data in real time. It is not for running SQL analysis on data already stored in S3." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Polly", "en": "Amazon Polly" },
+          "explanation": { "ja": "Amazon Polly はテキストを音声に変換するサービスで、データ分析とは関係がない。", "en": "Amazon Polly converts text into speech and has nothing to do with data analysis." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "Amazon Athena はサーバーレスなので、インフラの準備や管理が要らない。S3 のデータをその場で SQL で分析でき、たまに行う分析に向いている。",
+        "en": "Amazon Athena is serverless, so there is no infrastructure to set up or manage. It analyzes data in S3 in place with SQL, which suits occasional analysis."
+      },
+      "references": ["https://docs.aws.amazon.com/athena/latest/ug/what-is.html"]
+    },
+    {
+      "id": "q0111",
+      "sectionId": "ai-ml-analytics",
+      "type": "single",
+      "question": {
+        "ja": "オンラインゲームの会社が、プレイヤーの操作データを毎秒大量に集め、数秒以内に複数のアプリケーションで処理して不正の検知やランキングの更新に使いたい。データを継続的にリアルタイムで取り込むのに適した AWS サービスはどれか。",
+        "en": "An online gaming company wants to collect large volumes of player activity data every second and process it within seconds in multiple applications, for example to detect cheating and update leaderboards. Which AWS service is suitable for continuously ingesting this data in real time?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Athena", "en": "Amazon Athena" },
+          "explanation": { "ja": "Amazon Athena は S3 に保存済みのデータを SQL で分析するサービスである。流れ続けるデータをリアルタイムに取り込むものではない。", "en": "Amazon Athena analyzes data already stored in S3 with SQL. It does not ingest continuously flowing data in real time." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Kinesis Data Streams", "en": "Amazon Kinesis Data Streams" },
+          "explanation": { "ja": "正解。ストリーミングデータを継続的に取り込み、複数のアプリケーションがリアルタイムに処理できるようにする。", "en": "Correct. It continuously ingests streaming data so that multiple applications can process it in real time." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Translate", "en": "Amazon Translate" },
+          "explanation": { "ja": "Amazon Translate はテキストを翻訳するサービスで、データの取り込みには使わない。", "en": "Amazon Translate translates text. It is not used to ingest data." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Lex", "en": "Amazon Lex" },
+          "explanation": { "ja": "Amazon Lex は会話型のチャットボットを作るサービスである。大量のストリーミングデータを取り込む機能はない。", "en": "Amazon Lex builds conversational chatbots. It does not ingest large volumes of streaming data." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "Amazon Kinesis Data Streams は、ログ、クリックストリーム、操作データなどを高速かつ継続的に取り込むサービスである。取り込んだデータを使って、リアルタイムの集計やレポートを作れる。",
+        "en": "Amazon Kinesis Data Streams provides rapid, continuous intake of data such as logs, clickstreams, and activity data. You can use the data for real-time metrics and reporting."
+      },
+      "references": ["https://docs.aws.amazon.com/streams/latest/dev/introduction.html"]
+    },
+    {
+      "id": "q0112",
+      "sectionId": "ai-ml-analytics",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は、S3 に集めたさまざまな形式のデータについて、スキーマを自動で検出して中央のデータカタログに登録したい。さらに、サーバーを管理せずに、データを分析しやすい形に変換する ETL ジョブを実行したい。どの AWS サービスを使うべきか。",
+        "en": "A company wants to automatically discover the schema of data in various formats collected in S3 and register it in a central data catalog. It also wants to run ETL jobs that transform the data into an analysis-friendly form without managing servers. Which AWS service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Rekognition", "en": "Amazon Rekognition" },
+          "explanation": { "ja": "Amazon Rekognition は画像や動画を分析するサービスである。データカタログの作成や ETL は行わない。", "en": "Amazon Rekognition analyzes images and videos. It does not build data catalogs or run ETL." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Kinesis Data Streams", "en": "Amazon Kinesis Data Streams" },
+          "explanation": { "ja": "Amazon Kinesis Data Streams はストリーミングデータをリアルタイムに取り込むサービスである。スキーマを検出してカタログに登録する機能はない。", "en": "Amazon Kinesis Data Streams ingests streaming data in real time. It does not discover schemas or register them in a catalog." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS Glue", "en": "AWS Glue" },
+          "explanation": { "ja": "正解。サーバーレスのデータ統合サービスである。クローラーでスキーマを推定して Data Catalog に登録でき、ETL ジョブも実行できる。", "en": "Correct. It is a serverless data integration service. Crawlers infer schemas and add them to the Data Catalog, and you can run ETL jobs." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Polly", "en": "Amazon Polly" },
+          "explanation": { "ja": "Amazon Polly はテキストを音声に変換するサービスで、データの変換や管理とは関係がない。", "en": "Amazon Polly converts text into speech and has nothing to do with transforming or managing data." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "AWS Glue は、分析用のデータを見つけ、準備し、組み合わせるためのサービスである。クローラー、AWS Glue Data Catalog、ETL ジョブを、インフラを管理せずに使える。",
+        "en": "AWS Glue helps you discover, prepare, and combine data for analytics. You can use crawlers, the AWS Glue Data Catalog, and ETL jobs without managing infrastructure."
+      },
+      "references": ["https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"]
+    },
+    {
+      "id": "q0113",
+      "sectionId": "other-services",
+      "type": "single",
+      "question": {
+        "ja": "通販サイトでは、セール中にフロントエンドが受け付ける注文の数が、バックエンドの処理能力を一時的に上回る。注文のメッセージを失わずに保持し、バックエンドが自分のペースで取り出して処理できるようにしたい。どの AWS サービスを使うべきか。",
+        "en": "During sales, an online store's frontend receives orders faster than the backend can process them. The company wants to keep the order messages without losing them, so the backend can retrieve and process them at its own pace. Which AWS service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Simple Notification Service（Amazon SNS）", "en": "Amazon Simple Notification Service (Amazon SNS)" },
+          "explanation": { "ja": "Amazon SNS はトピックに届いたメッセージを購読者へプッシュで配信するサービスである。受け手が後から自分のペースで取り出すためにメッセージを貯めておくキューではない。", "en": "Amazon SNS pushes messages published to a topic out to subscribers. It is not a queue that stores messages for a consumer to retrieve later at its own pace." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Simple Email Service（Amazon SES）", "en": "Amazon Simple Email Service (Amazon SES)" },
+          "explanation": { "ja": "Amazon SES はメールを送受信するサービスである。アプリケーションの部品の間でメッセージをやり取りするためのものではない。", "en": "Amazon SES sends and receives email. It is not for passing messages between application components." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS X-Ray", "en": "AWS X-Ray" },
+          "explanation": { "ja": "AWS X-Ray はリクエストを追跡して性能の問題を調べるサービスである。メッセージを保持する機能はない。", "en": "AWS X-Ray traces requests to help investigate performance issues. It does not store messages." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Simple Queue Service（Amazon SQS）", "en": "Amazon Simple Queue Service (Amazon SQS)" },
+          "explanation": { "ja": "正解。メッセージをキューに保持し、受け手が取り出して処理できる。送り手と受け手を疎結合にできる。", "en": "Correct. It holds messages in a queue until a consumer retrieves and processes them, decoupling the sender from the receiver." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "Amazon SQS はフルマネージドのメッセージキューサービスで、分散システムの部品を疎結合にする。急に注文が増えても、メッセージはキューに残り、バックエンドは処理できる速さで取り出せる。",
+        "en": "Amazon SQS is a fully managed message queuing service that decouples the components of distributed systems. Even when orders spike, messages stay in the queue and the backend retrieves them as fast as it can process them."
+      },
+      "references": ["https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"]
+    },
+    {
+      "id": "q0114",
+      "sectionId": "other-services",
+      "type": "single",
+      "question": {
+        "ja": "複数のマイクロサービスでできたアプリケーションで、一部のリクエストだけ応答が遅い。リクエストが各サービスをどう通ったかを追跡し、どこで時間がかかっているかを特定したい。どの AWS サービスを使うべきか。",
+        "en": "In an application made up of several microservices, some requests respond slowly. The team wants to trace how each request passes through the services and find where the time is being spent. Which AWS service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS X-Ray", "en": "AWS X-Ray" },
+          "explanation": { "ja": "正解。アプリケーションが処理するリクエストのデータを集め、各サービスへの呼び出しを含めて分析できる。", "en": "Correct. It collects data about the requests your application serves, including calls to other services, so you can analyze them." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS CodeBuild", "en": "AWS CodeBuild" },
+          "explanation": { "ja": "AWS CodeBuild はソースコードをコンパイルし、テストを実行するビルドサービスである。動作中のリクエストを追跡する機能はない。", "en": "AWS CodeBuild is a build service that compiles source code and runs tests. It does not trace requests in a running application." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS CodePipeline", "en": "AWS CodePipeline" },
+          "explanation": { "ja": "AWS CodePipeline はソフトウェアのリリース手順を自動化する継続的デリバリーのサービスである。性能の問題を調べるためのものではない。", "en": "AWS CodePipeline is a continuous delivery service that automates software release steps. It is not for investigating performance problems." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Simple Queue Service（Amazon SQS）", "en": "Amazon Simple Queue Service (Amazon SQS)" },
+          "explanation": { "ja": "Amazon SQS はメッセージキューのサービスである。リクエストの経路や処理時間を追跡する機能はない。", "en": "Amazon SQS is a message queuing service. It does not trace request paths or processing time." }
+        }
+      ],
+      "answerIds": ["a"],
+      "explanation": {
+        "ja": "AWS X-Ray は、アプリケーションのトラブルシューティングに使う開発者向けツールである。追跡したリクエストごとに、下流のサービスへの呼び出しも含めて詳しい情報を確認でき、ボトルネックを見つけられる。",
+        "en": "AWS X-Ray is a developer tool for troubleshooting applications. For each traced request, you can see details including calls to downstream services, which helps you find bottlenecks."
+      },
+      "references": ["https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"]
+    },
+    {
+      "id": "q0115",
+      "sectionId": "other-services",
+      "type": "single",
+      "question": {
+        "ja": "ある会社は在宅勤務の社員に、自宅の PC やタブレットから使える Windows のデスクトップ環境を用意したい。デスクトップは AWS 上で動かし、社内の PC を配布せずに済ませたい。どの AWS サービスが適しているか。",
+        "en": "A company wants to give remote employees a Windows desktop they can use from their home PCs and tablets. The desktops should run on AWS so the company does not have to ship office PCs. Which AWS service is suitable?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "AWS Amplify", "en": "AWS Amplify" },
+          "explanation": { "ja": "AWS Amplify は Web アプリケーションやモバイルアプリケーションを構築してホストするサービスである。社員にデスクトップ環境を提供するものではない。", "en": "AWS Amplify builds and hosts web and mobile applications. It does not provide desktops to employees." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon WorkSpaces", "en": "Amazon WorkSpaces" },
+          "explanation": { "ja": "正解。クラウド上の仮想デスクトップを利用者ごとに用意でき、さまざまな端末から接続できる。", "en": "Correct. It provisions virtual, cloud-based desktops for users, which they can access from a variety of devices." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "AWS IoT Core", "en": "AWS IoT Core" },
+          "explanation": { "ja": "AWS IoT Core は IoT デバイスをクラウドに接続するサービスである。仮想デスクトップは提供しない。", "en": "AWS IoT Core connects IoT devices to the cloud. It does not provide virtual desktops." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "Amazon Simple Email Service（Amazon SES）", "en": "Amazon Simple Email Service (Amazon SES)" },
+          "explanation": { "ja": "Amazon SES はメールを送受信するサービスである。デスクトップ環境とは関係がない。", "en": "Amazon SES sends and receives email. It has nothing to do with desktop environments." }
+        }
+      ],
+      "answerIds": ["b"],
+      "explanation": {
+        "ja": "Amazon WorkSpaces はエンドユーザーコンピューティングのサービスで、Windows などを実行するクラウド上の仮想デスクトップを提供する。デスクトップは AWS 上で動き、社員は手元の端末から画面を操作する。",
+        "en": "Amazon WorkSpaces is an end-user computing service that provides virtual, cloud-based desktops running Windows and other operating systems. The desktops run on AWS, and employees use them from their own devices."
+      },
+      "references": ["https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"]
+    },
+    {
+      "id": "q0116",
+      "sectionId": "other-services",
+      "type": "single",
+      "question": {
+        "ja": "ネットショップが、注文確認のメールと、セール案内のニュースレターを自社のドメインのアドレスから顧客に送りたい。メールサーバーは自分で運用したくない。どの AWS サービスを使うべきか。",
+        "en": "An online shop wants to send order confirmation emails and sale newsletters to customers from addresses on its own domain. It does not want to run its own mail servers. Which AWS service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon Simple Queue Service（Amazon SQS）", "en": "Amazon Simple Queue Service (Amazon SQS)" },
+          "explanation": { "ja": "Amazon SQS はアプリケーションの部品の間でメッセージを受け渡すキューのサービスである。顧客にメールを送る機能はない。", "en": "Amazon SQS is a queuing service for passing messages between application components. It does not send email to customers." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "Amazon Polly", "en": "Amazon Polly" },
+          "explanation": { "ja": "Amazon Polly はテキストを音声に変換するサービスである。メールの送信には使わない。", "en": "Amazon Polly converts text into speech. It is not used to send email." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Simple Email Service（Amazon SES）", "en": "Amazon Simple Email Service (Amazon SES)" },
+          "explanation": { "ja": "正解。自社のアドレスやドメインからメールを送受信できるメールプラットフォームで、注文確認などのトランザクションメールやマーケティングメールに使える。", "en": "Correct. It is an email platform for sending and receiving email from your own addresses and domains, suitable for transactional emails such as order confirmations and for marketing emails." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS CodePipeline", "en": "AWS CodePipeline" },
+          "explanation": { "ja": "AWS CodePipeline はソフトウェアのリリース手順を自動化するサービスである。顧客へのメール配信とは関係がない。", "en": "AWS CodePipeline automates software release steps. It has nothing to do with sending email to customers." }
+        }
+      ],
+      "answerIds": ["c"],
+      "explanation": {
+        "ja": "Amazon SES はビジネスアプリケーションのサービスの1つで、マーケティングメール、注文確認などのトランザクションメール、ニュースレターを、低コストで送れる。",
+        "en": "Amazon SES is one of the business application services. It offers a cost-effective way to send marketing emails, transactional emails such as order confirmations, and newsletters."
+      },
+      "references": ["https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"]
+    },
+    {
+      "id": "q0117",
+      "sectionId": "other-services",
+      "type": "single",
+      "question": {
+        "ja": "製造業の会社が、工場にある数千台のセンサーを安全にクラウドへ接続したい。センサーは MQTT で計測データを送り、そのデータを他の AWS サービスに渡して処理したい。どの AWS サービスを使うべきか。",
+        "en": "A manufacturer wants to securely connect thousands of sensors in its factories to the cloud. The sensors send measurements over MQTT, and the company wants to pass that data to other AWS services for processing. Which AWS service should it use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": { "ja": "Amazon WorkSpaces", "en": "Amazon WorkSpaces" },
+          "explanation": { "ja": "Amazon WorkSpaces は利用者に仮想デスクトップを提供するサービスである。センサーなどのデバイスを接続するものではない。", "en": "Amazon WorkSpaces provides virtual desktops to users. It is not for connecting devices such as sensors." }
+        },
+        {
+          "id": "b",
+          "text": { "ja": "AWS Amplify", "en": "AWS Amplify" },
+          "explanation": { "ja": "AWS Amplify は Web アプリケーションやモバイルアプリケーションを構築してホストするサービスである。IoT デバイスの接続や管理は行わない。", "en": "AWS Amplify builds and hosts web and mobile applications. It does not connect or manage IoT devices." }
+        },
+        {
+          "id": "c",
+          "text": { "ja": "Amazon Simple Email Service（Amazon SES）", "en": "Amazon Simple Email Service (Amazon SES)" },
+          "explanation": { "ja": "Amazon SES はメールを送受信するサービスである。センサーのデータを受け取る用途には使わない。", "en": "Amazon SES sends and receives email. It is not used to receive sensor data." }
+        },
+        {
+          "id": "d",
+          "text": { "ja": "AWS IoT Core", "en": "AWS IoT Core" },
+          "explanation": { "ja": "正解。IoT デバイスを AWS のクラウドサービスに接続する。MQTT などのプロトコルに対応している。", "en": "Correct. It connects IoT devices to AWS cloud services and supports protocols such as MQTT." }
+        }
+      ],
+      "answerIds": ["d"],
+      "explanation": {
+        "ja": "AWS IoT Core は、IoT デバイスを他のデバイスや AWS のクラウドサービスに接続するサービスである。MQTT、HTTPS などで通信し、ルールでデータを他のサービスに送れる。",
+        "en": "AWS IoT Core connects IoT devices to other devices and to AWS cloud services. Devices communicate over protocols such as MQTT and HTTPS, and rules can send the data to other services."
+      },
+      "references": ["https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"]
     }
   ]
 }
