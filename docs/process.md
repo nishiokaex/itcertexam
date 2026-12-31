@@ -50,11 +50,11 @@ PR を作るときは、手元で Web 版をビルドして Cloudflare のプレ
 - Worker 名は、`cf` を実行したディレクトリの名前になる（`cloudflare.config.ts` も `package.json` もない場合）。Worker 名を `itcertexam` にするため、ビルド結果を `itcertexam` という名前のディレクトリにコピーして実行する。
 - `client/` の中で直接実行すると Worker 名が `client` になるので、しない。
 - ブランチ名に `/` が入るので、`--preview-name` で `/` を `-` に直した名前を渡す（ステージング用ディレクトリは git 管理外なので、既定のブランチ名も取れない）。
-- URL は `https://<preview名>-itcertexam.<サブドメイン>.workers.dev`。コミットごとの固定URLは出力の `deployment_urls`。
+- URL は `https://<preview名>-itcertexam.<サブドメイン>.workers.dev`。`<サブドメイン>` は、デプロイに使う Cloudflare アカウントの workers.dev サブドメイン。コミットごとの固定URLは出力の `deployment_urls`。
 
 ### 手順
 
-初回だけ `npm install --global cf` と `cf auth login` が必要。
+初回だけ `npm install --global cf` と、デプロイに使う Cloudflare アカウントでの `cf auth login` が必要。
 
 ```bash
 cd client
@@ -75,13 +75,14 @@ mkdir -p "$STAGE" && cp -R build/web "$STAGE/web"
 デプロイ前後に、次を確かめる。
 
 ```bash
+SUBDOMAIN=your-subdomain                         # 使うアカウントの workers.dev サブドメインに置き換える
 cf workers list                                  # 他の Worker の updated_on / deployed_on が変わっていない
 cf workers get itcertexam                        # deployed_on が null（本番にデプロイされていない）
 cf workers deployments list --script-name itcertexam   # deployments が空
-curl -s -o /dev/null -w "%{http_code}\n" https://itcertexam.<サブドメイン>.workers.dev/   # 404（本番URLは何も配信しない）
+curl -s -o /dev/null -w "%{http_code}\n" "https://itcertexam.$SUBDOMAIN.workers.dev/"   # 404（本番URLは何も配信しない）
 ```
 
-- 2026-12-07 の確認では、`feature-1-project-setup` の Preview を作っても、`itcertexam` の `deployed_on` は null、デプロイ履歴は空、本番URLは 404 のままで、既存の他の Worker と Pages の更新日時は変わらなかった。
+- Preview を作っても、`itcertexam` の `deployed_on` は null、デプロイ履歴は空、本番URLは 404 のままになる。同じアカウントの他の Worker と Pages にも影響しない（2026-12-07 に確認）。
 - 本番にデプロイするときは、別の Issue で手順を決める。
 
 ## 5. テンプレート（仮）
