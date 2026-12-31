@@ -22,7 +22,7 @@ flowchart LR
 | 2. 機能設計 | Issue をもとに設計書を書く | `docs/design/xxxx.md` | 実装できる内容になっている |
 | 3. 実装 | 設計書に沿って実装し、テストを書く | ソースコード、テスト | 静的解析とテストが通る |
 | 4. マージレビュー | Pull Request にプレビューURLを載せ、設計書とソースをレビューする | レビュー指摘 | 指摘がなくなる |
-| 完了 | `main` にマージする | マージ済みの PR | Issue が閉じている |
+| 完了 | `main` にマージする（Web 版が GitHub Pages に自動で公開される） | マージ済みの PR | Issue が閉じている |
 
 指摘があれば、機能設計書やソースコードを修正して、もう一度レビューする。設計と実装は常に一致させる。
 
@@ -83,7 +83,7 @@ curl -s -o /dev/null -w "%{http_code}\n" "https://itcertexam.$SUBDOMAIN.workers.
 ```
 
 - Preview を作っても、`itcertexam` の `deployed_on` は null、デプロイ履歴は空、本番URLは 404 のままになる。同じアカウントの他の Worker と Pages にも影響しない（2026-12-07 に確認）。
-- 本番にデプロイするときは、別の Issue で手順を決める。
+- Cloudflare の本番環境は使わない。Web 版の公開には GitHub Pages を使う（[design/1-github-pages.md](design/1-github-pages.md)）。
 
 ## 5. テンプレート（仮）
 
