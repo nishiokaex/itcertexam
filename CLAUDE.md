@@ -14,6 +14,7 @@ IT資格試験を4択問題と解説で学習するFlutterアプリ。最初の�
 
 - 機能開発はこの順で進める。`main` に直接コミットしない。
 - PR を作るときは、手元でビルドした Web 版を Cloudflare のプレビュー環境にデプロイし、URL を PR に載せる。
+- `main` にマージすると、GitHub Actions が Web 版をビルドして GitHub Pages に公開する（[docs/design/1-github-pages.md](docs/design/1-github-pages.md)）。
 - 指摘があれば、設計書とソースコードを一致させて直す。
 
 ## 技術上の決まり
