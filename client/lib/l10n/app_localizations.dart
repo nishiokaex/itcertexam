@@ -383,8 +383,14 @@ abstract class AppLocalizations {
   /// No description provided for @reviewDueHint.
   ///
   /// In ja, this message translates to:
-  /// **'その節の演習で基準を満たすと解消します'**
+  /// **'節ごとに、基準を満たすと解消します'**
   String get reviewDueHint;
+
+  /// No description provided for @reviewNoQuestions.
+  ///
+  /// In ja, this message translates to:
+  /// **'復習する問題はありません'**
+  String get reviewNoQuestions;
 
   /// No description provided for @reviewCount.
   ///

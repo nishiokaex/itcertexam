@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:itcertexam/screens/practice_screen.dart';
 import 'package:itcertexam/screens/review_screen.dart';
 import 'package:itcertexam/widgets/home/continue_card.dart';
+import 'package:itcertexam/widgets/home/section_node.dart';
 import 'package:itcertexam/widgets/review/review_group_row.dart';
 
 import '../profile/fixtures.dart' show closeApp, openTab;
@@ -15,6 +16,15 @@ Finder _solveButton(int index) => find.descendant(
 
 bool _enabled(WidgetTester tester, int index) =>
     tester.widget<FilledButton>(_solveButton(index)).onPressed != null;
+
+/// 出ている問題から [count] 問を正解して進める。
+Future<void> _solveShown(WidgetTester tester, int count) async {
+  for (var n = 1; n <= count; n++) {
+    await answerShown(tester);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+  }
+}
 
 void main() {
   group('空の状態', () {
@@ -111,17 +121,47 @@ void main() {
 
     testWidgets('「もう一度」は同じ対象で始め直す', (tester) async {
       await pumpReview(tester);
+      await tester.tap(find.text('まとめて解く'));
+      await tester.pumpAndSettle();
+      await _solveShown(tester, 2);
+      await tester.tap(find.text('もう一度'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 / 2'), findsOneWidget);
+    });
+
+    testWidgets('「復習時期の節」に合格すると、件数とホームの時計が消える', (tester) async {
+      await pumpReview(tester, openReviewTab: false);
+      final clock = find.descendant(
+        of: find.byType(SectionNode),
+        matching: find.byIcon(Icons.schedule),
+      );
+      expect(clock, findsOneWidget);
+
+      await openTab(tester, '復習');
       await tester.tap(_solveButton(1));
       await tester.pumpAndSettle();
       expect(find.text('1 / 4'), findsOneWidget);
-      for (var n = 1; n <= 4; n++) {
-        await answerShown(tester);
-        await tester.tap(find.byType(FilledButton));
-        await tester.pumpAndSettle();
-      }
+      await _solveShown(tester, 4);
+      await tester.tap(find.text('復習へ戻る'));
+      await tester.pumpAndSettle();
+      expect(find.text('なし'), findsOneWidget);
+      expect(_enabled(tester, 1), isFalse);
+      // c0-s0#2 は連続2回目の正解で外れ、残りは c0-s1#5 だけ。
+      expect(find.text('復習する問題 1問'), findsOneWidget);
+
+      await openTab(tester, 'ホーム');
+      expect(clock, findsNothing);
+    });
+
+    testWidgets('合格して解く問題が無くなったあとの「もう一度」は、復習する問題が無いと出す', (tester) async {
+      await pumpReview(tester);
+      await tester.tap(_solveButton(1));
+      await tester.pumpAndSettle();
+      await _solveShown(tester, 4);
       await tester.tap(find.text('もう一度'));
       await tester.pumpAndSettle();
-      expect(find.text('1 / 4'), findsOneWidget);
+      expect(find.text('復習する問題はありません'), findsOneWidget);
+      expect(find.text('この節の問題は準備中です'), findsNothing);
     });
 
     testWidgets('ブックマークの行のタップはその1問、「まとめて解く」は全部', (tester) async {

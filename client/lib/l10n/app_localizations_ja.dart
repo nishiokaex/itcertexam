@@ -171,7 +171,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reviewDueTitle => '復習時期の節';
 
   @override
-  String get reviewDueHint => 'その節の演習で基準を満たすと解消します';
+  String get reviewDueHint => '節ごとに、基準を満たすと解消します';
+
+  @override
+  String get reviewNoQuestions => '復習する問題はありません';
 
   @override
   String reviewCount(int count) {

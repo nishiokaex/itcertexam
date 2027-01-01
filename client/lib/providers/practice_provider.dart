@@ -40,7 +40,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
           if (q.sectionId == sectionId) q,
       ],
       WrongTarget() => ProgressRules.wrongQuestions(progress, single),
-      DueTarget() => ProgressRules.dueQuestions(progress, single, today),
+      DueTarget() => ProgressRules.dueSessionQuestions(progress, single, today),
       BookmarkTarget(:final questionId) => [
         for (final q in single)
           if (progress.bookmarkedQuestionIds.contains(q.id) &&
@@ -70,7 +70,8 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
             sectionId: sectionId,
             answers: answers,
           ),
-          _ => progress.recordReview(answers),
+          DueTarget() => progress.recordDueReview(answers),
+          WrongTarget() || BookmarkTarget() => progress.recordReview(answers),
         });
         unawaited(
           ref

@@ -42,13 +42,15 @@ class ExamProgress {
   final StreakRecord streak;
 
   ExamProgress copyWith({
+    Map<String, SectionRecord>? sections,
     Map<String, int>? wrongStreaks,
     Set<String>? bookmarkedQuestionIds,
+    StreakRecord? streak,
   }) => ExamProgress(
-    sections: sections,
+    sections: sections ?? this.sections,
     wrongStreaks: wrongStreaks ?? this.wrongStreaks,
     bookmarkedQuestionIds: bookmarkedQuestionIds ?? this.bookmarkedQuestionIds,
-    streak: streak,
+    streak: streak ?? this.streak,
   );
 
   Set<String> get wrongQuestionIds => wrongStreaks.keys.toSet();

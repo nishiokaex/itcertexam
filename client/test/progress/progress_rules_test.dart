@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:itcertexam/data/question.dart';
+import 'package:itcertexam/practice/practice_session.dart';
 import 'package:itcertexam/progress/day.dart';
 import 'package:itcertexam/progress/exam_progress.dart';
 import 'package:itcertexam/progress/progress_rules.dart';
@@ -302,25 +303,143 @@ void main() {
       expect(practice(ExamProgress.empty, {}).wrongStreaks, isEmpty);
     });
 
-    test('recordReview は連続正解だけ更新し、習熟度・基準日・ストリークを変えない', () {
-      final base = ExamProgress(
+    test('recordReview は連続正解とストリークを更新し、習熟度と基準日を変えない', () {
+      const base = ExamProgress(
         sections: {
-          's': const SectionRecord(mastery: 2, reviewFrom: Day(2026, 12, 1)),
+          's': SectionRecord(mastery: 2, reviewFrom: Day(2026, 12, 1)),
         },
-        wrongStreaks: const {'s#1': 1, 's#2': 0},
-        bookmarkedQuestionIds: const {'s#3'},
-        streak: const StreakRecord(count: 4, lastDay: Day(2026, 12, 7)),
+        wrongStreaks: {'s#1': 1, 's#2': 0},
+        bookmarkedQuestionIds: {'s#3'},
+        streak: StreakRecord(count: 4, lastDay: Day(2026, 12, 7)),
       );
       final next = ProgressRules.recordReview(
         base,
-        answersFor(questionsFor('s', 2), wrong: {1}),
+        answers: answersFor(questionsFor('s', 2), wrong: {1}),
+        today: day,
       );
       expect(next.wrongStreaks, {'s#2': 0});
       expect(next.sections['s']!.mastery, 2);
       expect(next.sections['s']!.reviewFrom, const Day(2026, 12, 1));
-      expect(next.streak.count, 4);
-      expect(next.streak.lastDay, const Day(2026, 12, 7));
+      expect(next.streak.count, 5);
+      expect(next.streak.lastDay, day);
       expect(next.bookmarkedQuestionIds, {'s#3'});
+    });
+
+    test('0問の復習は何も変えない', () {
+      final base = withSection(1, reviewFrom: const Day(2026, 12, 1));
+      for (final next in [
+        ProgressRules.recordReview(base, answers: const [], today: day),
+        ProgressRules.recordDueReview(base, answers: const [], today: day),
+      ]) {
+        expect(encoded(next), encoded(base));
+      }
+    });
+
+    group('復習時期の節の演習', () {
+      const old = Day(2026, 12, 1);
+      const due = SectionRecord(mastery: 1, reviewFrom: old);
+
+      ExamProgress review(ExamProgress progress, List<Answer> answers) =>
+          ProgressRules.recordDueReview(progress, answers: answers, today: day);
+
+      test('節ごとに判定し、合格した節だけ基準日が動く。習熟度は変わらない', () {
+        final next = review(
+          const ExamProgress(sections: {'a': due, 'b': due, 'c': due}),
+          [
+            ...scoreOf(4, 5, sectionId: 'a'), // 80%ちょうど
+            ...scoreOf(3, 4, sectionId: 'b'), // 75%。全体では基準以上
+          ],
+        );
+        expect(next.sections['a']!.reviewFrom, day);
+        expect(next.sections['b']!.reviewFrom, old);
+        expect(next.sections['c']!.reviewFrom, old, reason: '出ていない節');
+        expect([for (final r in next.sections.values) r.mastery], [1, 1, 1]);
+        expect(ProgressRules.isReviewDue(next.sections['a'], day), isFalse);
+        expect(ProgressRules.isReviewDue(next.sections['b'], day), isTrue);
+      });
+
+      test('連続正解とストリークも更新し、ブックマークは変えない', () {
+        final next = review(
+          const ExamProgress(
+            sections: {'a': due},
+            wrongStreaks: {'a#1': 1},
+            bookmarkedQuestionIds: {'a#2'},
+            streak: StreakRecord(count: 1, lastDay: Day(2026, 12, 7)),
+          ),
+          scoreOf(1, 2, sectionId: 'a'),
+        );
+        expect(next.wrongStreaks, {'a#2': 0});
+        expect(next.streak.count, 2);
+        expect(next.bookmarkedQuestionIds, {'a#2'});
+      });
+
+      test('復習時期でない節と未学習の節の記録は変えない', () {
+        const notDue = SectionRecord(mastery: 3, reviewFrom: Day(2026, 12, 7));
+        final next = review(const ExamProgress(sections: {'a': notDue}), [
+          ...scoreOf(2, 2, sectionId: 'a'),
+          ...scoreOf(2, 2, sectionId: 'new'),
+        ]);
+        expect(next.sections.keys, ['a']);
+        expect(next.sections['a']!.reviewFrom, const Day(2026, 12, 7));
+      });
+    });
+
+    group('復習時期の節の演習に出す問題', () {
+      Map<String, int> pick(
+        Map<String, SectionRecord> sections,
+        Map<String, int> counts,
+      ) {
+        final picked = ProgressRules.dueSessionQuestions(
+          ExamProgress(sections: sections),
+          [for (final e in counts.entries) ...questionsFor(e.key, e.value)],
+          day,
+        );
+        final result = <String, int>{};
+        for (final q in picked) {
+          result[q.sectionId] = (result[q.sectionId] ?? 0) + 1;
+        }
+        return result;
+      }
+
+      SectionRecord since(int dayOfMonth, {int mastery = 1}) => SectionRecord(
+        mastery: mastery,
+        reviewFrom: Day(2026, 12, dayOfMonth),
+      );
+
+      test('時期を過ぎた日数の多い節から、全問が10問に収まる節だけを入れる', () {
+        // 過ぎた日数は a=1、b=4、c=3、d=2。b(5)、c(6問は入らない)、d(4)、a(1)。
+        expect(
+          pick(
+            {'a': since(6), 'b': since(3), 'c': since(4), 'd': since(5)},
+            {'a': 1, 'b': 5, 'c': 6, 'd': 4},
+          ),
+          {'b': 5, 'd': 4, 'a': 1},
+        );
+      });
+
+      test('日数は、習熟度ごとの間隔を過ぎてから数える', () {
+        // a は7日後の12/8に時期（0日超過）、b は1日後の12/7に時期（1日超過）。
+        expect(
+          pick({'a': since(1, mastery: 3), 'b': since(6)}, {'a': 6, 'b': 6}),
+          {'b': 6},
+        );
+      });
+
+      test('同じ日数なら試験の順', () {
+        expect(pick({'b': since(3), 'a': since(3)}, {'a': 6, 'b': 6}), {
+          'a': 6,
+        });
+      });
+
+      test('10問を超える節は、その節だけを出す', () {
+        expect(pick({'a': since(3), 'b': since(4)}, {'a': 12, 'b': 1}), {
+          'a': 12,
+        });
+      });
+
+      test('復習時期の節が無ければ空', () {
+        expect(pick({'a': since(8)}, {'a': 3}), isEmpty);
+      });
     });
 
     test('復習時期の節の問題は、基準日から間隔が過ぎた当日から出る', () {

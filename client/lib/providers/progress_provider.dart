@@ -49,6 +49,8 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
     }
   }
 
+  Day get _today => Day.fromDateTime(ref.read(clockProvider)());
+
   Future<void> recordPractice({
     required String sectionId,
     required List<Answer> answers,
@@ -57,13 +59,21 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
       current,
       sectionId: sectionId,
       answers: answers,
-      today: Day.fromDateTime(ref.read(clockProvider)()),
+      today: _today,
     ),
   );
 
-  /// 復習の演習の結果。連続正解の回数だけ更新する。
-  Future<void> recordReview(List<Answer> answers) =>
-      _update((current) => ProgressRules.recordReview(current, answers));
+  /// 間違えた問題とブックマークの演習の結果。
+  Future<void> recordReview(List<Answer> answers) => _update(
+    (current) =>
+        ProgressRules.recordReview(current, answers: answers, today: _today),
+  );
+
+  /// 復習時期の節の演習の結果。
+  Future<void> recordDueReview(List<Answer> answers) => _update(
+    (current) =>
+        ProgressRules.recordDueReview(current, answers: answers, today: _today),
+  );
 
   Future<void> toggleBookmark(String questionId) =>
       _update((current) => ProgressRules.toggleBookmark(current, questionId));

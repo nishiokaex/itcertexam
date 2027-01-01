@@ -48,7 +48,12 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
             .watch(practiceProvider(_request))
             .when(
               data: (state) => state == null
-                  ? _Message(onClose: _close, text: l10n.practiceNoQuestions)
+                  ? _Message(
+                      onClose: _close,
+                      text: _request.target is SectionTarget
+                          ? l10n.practiceNoQuestions
+                          : l10n.reviewNoQuestions,
+                    )
                   : _Session(state: state, request: _request, onClose: _close),
               loading: () => Column(
                 children: [
