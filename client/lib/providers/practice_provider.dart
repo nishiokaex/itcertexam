@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/question.dart';
 import '../practice/practice_session.dart';
+import '../progress/answer_history.dart';
 import '../progress/day.dart';
 import '../progress/progress_rules.dart';
 import 'content_provider.dart';
+import 'history_provider.dart';
 import 'progress_provider.dart';
 
 /// 1回の演習。種は画面を開くときに決めるので、再描画や言語切り替えで問題が変わらない。
@@ -70,6 +72,17 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
           ),
           _ => progress.recordReview(answers),
         });
+        unawaited(
+          ref
+              .read(answerHistoryProvider.notifier)
+              .add(
+                PracticeRecord.of(
+                  target: request.target,
+                  answers: answers,
+                  finishedAt: ref.read(clockProvider)(),
+                ),
+              ),
+        );
       }
     }
   }

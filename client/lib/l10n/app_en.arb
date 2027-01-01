@@ -70,7 +70,7 @@
   "historyDelete": "Delete study history",
   "historyDeleteHint": "Clears mastery, badges and streak",
   "historyDeleteTitle": "Delete study history?",
-  "historyDeleteBody": "Mastery, chapter badges, streak, missed questions and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can't be undone.",
+  "historyDeleteBody": "Mastery, chapter badges, streak, missed questions, answer history and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can't be undone.",
   "historyDeleteCancel": "Cancel",
   "historyDeleteConfirm": "Delete",
   "historyDeleted": "Study history deleted",

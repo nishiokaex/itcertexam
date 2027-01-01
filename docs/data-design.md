@@ -96,7 +96,7 @@ assets/content/
 
 ストリークは、試験が1つの間は試験ごとの保存データに持つ（#5）。ジェムは廃止した。試験が増えたときにアプリ全体へ移すかは、そのときに決める。
 
-保存キーには試験IDを含める（`itcertexam.progress.aws-clf-c02`）。保存データにもバージョン番号を持たせ、形式を変えるときに移行できるようにする。形式は [design/5-study-history-progress.md](design/5-study-history-progress.md)。言語と試験日は、学習データとは別の設定ドキュメント（キー `itcertexam.settings`、バージョン番号つき）に持ち、学習履歴を削除しても残す（[design/7-profile-tab.md](design/7-profile-tab.md)）。
+保存キーには試験IDを含める（`itcertexam.progress.aws-clf-c02`）。解答履歴は件数が増えるので、別のキー（`itcertexam.history.aws-clf-c02`）に持つ（[design/3-answer-history.md](design/3-answer-history.md)）。保存データにもバージョン番号を持たせ、形式を変えるときに移行できるようにする。形式は [design/5-study-history-progress.md](design/5-study-history-progress.md)。言語と試験日は、学習データとは別の設定ドキュメント（キー `itcertexam.settings`、バージョン番号つき）に持ち、学習履歴を削除しても残す（[design/7-profile-tab.md](design/7-profile-tab.md)）。
 
 将来、有料層の模擬試験の結果と分析を足せるよう、項目の追加は版を上げて行う（ui.md 8章のマネタイズ方針。実装はしない）。
 
