@@ -132,13 +132,43 @@ abstract final class ProgressRules {
     return next;
   }
 
-  /// 復習の演習の結果。連続正解の回数だけ更新し、習熟度、基準日、ストリークは変えない。
+  /// 復習の演習の結果。連続正解の回数とストリークを更新し、習熟度と基準日は変えない。
   static ExamProgress recordReview(
-    ExamProgress progress,
-    List<Answer> answers,
-  ) => progress.copyWith(
-    wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
-  );
+    ExamProgress progress, {
+    required List<Answer> answers,
+    required Day today,
+  }) => answers.isEmpty
+      ? progress
+      : progress.copyWith(
+          wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
+          streak: streakAfter(progress.streak, today),
+        );
+
+  /// 復習時期の節の演習の結果。[recordReview] に加えて、正答率が基準以上の節の
+  /// 基準日を今日にする。習熟度は変えない。
+  static ExamProgress recordDueReview(
+    ExamProgress progress, {
+    required List<Answer> answers,
+    required Day today,
+  }) {
+    final bySection = <String, List<Answer>>{};
+    for (final a in answers) {
+      (bySection[a.item.question.sectionId] ??= []).add(a);
+    }
+    return recordReview(progress, answers: answers, today: today).copyWith(
+      sections: {
+        ...progress.sections,
+        for (final MapEntry(key: id, value: group) in bySection.entries)
+          if (progress.sections[id] case final record?
+              when isReviewDue(record, today) &&
+                  isPassed(
+                    correct: group.where((a) => a.isCorrect).length,
+                    total: group.length,
+                  ))
+            id: SectionRecord(mastery: record.mastery, reviewFrom: today),
+      },
+    );
+  }
 
   /// 間違えたままの問題。演習で出す単一選択だけ。
   static List<Question> wrongQuestions(
@@ -162,6 +192,41 @@ abstract final class ProgressRules {
           isReviewDue(progress.sections[q.sectionId], today))
         q,
   ];
+
+  /// 復習時期の節の演習で、1回に出す問題。節ごとに合否を決められるよう、節の問題を
+  /// まとめて選ぶ。時期を過ぎた日数の多い節から入れ、2つ目からは全問が [limit] に
+  /// 収まる節だけを足す。先頭の節だけは [limit] を超えうる（`startPractice` が絞る）。
+  static List<Question> dueSessionQuestions(
+    ExamProgress progress,
+    List<Question> questions,
+    Day today, {
+    int limit = practiceQuestionLimit,
+  }) {
+    final bySection = <String, List<Question>>{};
+    for (final q in dueQuestions(progress, questions, today)) {
+      (bySection[q.sectionId] ??= []).add(q);
+    }
+    int overdueDays(String sectionId) {
+      final record = progress.sections[sectionId]!;
+      return record.reviewFrom!.daysUntil(today) -
+          reviewIntervalDays[record.mastery - 1];
+    }
+
+    // List.sort は同順位の並びを保証しないので、元の順番でも比べる。
+    final order = bySection.keys.indexed.toList()
+      ..sort((a, b) {
+        final byDays = overdueDays(b.$2).compareTo(overdueDays(a.$2));
+        return byDays != 0 ? byDays : a.$1.compareTo(b.$1);
+      });
+    final picked = <Question>[];
+    for (final (_, id) in order) {
+      final section = bySection[id]!;
+      if (picked.isEmpty || picked.length + section.length <= limit) {
+        picked.addAll(section);
+      }
+    }
+    return picked;
+  }
 
   /// 2区分の和集合のID。ホームの「＋復習N問」と復習タブの合計はこの件数。
   static Set<String> reviewQuestionIds(

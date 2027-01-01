@@ -127,22 +127,28 @@ void main() {
       streak: const StreakRecord(count: 2, lastDay: today),
     );
 
-    ProviderContainer container() {
+    ProviderContainer container({DateTime? now}) {
       useInMemoryPreferences(saved: {_exam.id: encoded(saved)});
       final container = ProviderContainer(
         overrides: [
           examContentProvider.overrideWith(
             (ref) async => ExamContent(exam: _exam, questions: questions),
           ),
-          clockProvider.overrideWithValue(() => DateTime(2026, 12, 8, 12)),
+          clockProvider.overrideWithValue(
+            () => now ?? DateTime(2026, 12, 8, 12),
+          ),
         ],
       );
       addTearDown(container.dispose);
       return container;
     }
 
-    Future<Asking?> start(ProviderContainer c, PracticeTarget target) async {
-      final provider = practiceProvider((target: target, seed: 3));
+    Future<Asking?> start(
+      ProviderContainer c,
+      PracticeTarget target, {
+      int seed = 3,
+    }) async {
+      final provider = practiceProvider((target: target, seed: seed));
       c.listen(provider, (_, _) {});
       return await c.read(provider.future) as Asking?;
     }
@@ -235,11 +241,11 @@ void main() {
       await Future<void>.delayed(Duration.zero);
     }
 
-    test('復習の演習は連続正解だけ更新し、習熟度・基準日・ストリークを変えない', () async {
-      for (final target in [
-        const WrongTarget(),
-        const DueTarget(),
-        const BookmarkTarget(),
+    test('復習の演習は習熟度を変えず、復習時期の節の演習だけが基準日を動かす', () async {
+      for (final (target, reviewFrom) in [
+        (const WrongTarget(), const Day(2026, 12, 1)),
+        (const BookmarkTarget(), const Day(2026, 12, 1)),
+        (const DueTarget(), today),
       ]) {
         final c = container();
         await solveAll(c, target);
@@ -248,12 +254,34 @@ void main() {
         expect(progress.sections['c0-s1']!.mastery, 1, reason: '$target');
         expect(
           progress.sections['c0-s1']!.reviewFrom,
-          const Day(2026, 12, 1),
+          reviewFrom,
           reason: '$target',
         );
-        expect(progress.streak.count, 2, reason: '$target');
-        expect(progress.streak.lastDay, today, reason: '$target');
       }
+    });
+
+    test('復習の演習だけをした日も、ストリークが続く', () async {
+      for (final target in [
+        const WrongTarget(),
+        const DueTarget(),
+        const BookmarkTarget('c0-s0#1'),
+      ]) {
+        final c = container(now: DateTime(2026, 12, 9, 12));
+        await solveAll(c, target);
+        final progress = await c.read(progressProvider.future);
+        expect(progress.streak.count, 3, reason: '$target');
+        expect(progress.streak.lastDay, const Day(2026, 12, 9));
+      }
+    });
+
+    test('復習時期の節に合格すると次の演習に出なくなり、不合格なら残る', () async {
+      final failed = container();
+      await solveAll(failed, const DueTarget(), wrongIds: {'c0-s1#1'});
+      expect(await start(failed, const DueTarget(), seed: 4), isNotNull);
+
+      final passed = container();
+      await solveAll(passed, const DueTarget());
+      expect(await start(passed, const DueTarget(), seed: 4), isNull);
     });
 
     test('間違えた問題の演習で、連続正解の回数が進み、2回で外れる', () async {

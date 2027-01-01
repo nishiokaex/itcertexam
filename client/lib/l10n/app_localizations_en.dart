@@ -198,7 +198,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewDueHint =>
-      'Clears when you reach the pass mark in that section';
+      'Each section clears when you reach the pass mark';
+
+  @override
+  String get reviewNoQuestions => 'Nothing to review';
 
   @override
   String reviewCount(int count) {
