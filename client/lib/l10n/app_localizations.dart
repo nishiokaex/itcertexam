@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyDeleteBody.
   ///
   /// In ja, this message translates to:
-  /// **'習熟度、章バッジ、ストリーク、間違えた問題、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。'**
+  /// **'習熟度、章バッジ、ストリーク、間違えた問題、解答の記録、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。'**
   String get historyDeleteBody;
 
   /// No description provided for @historyDeleteCancel.

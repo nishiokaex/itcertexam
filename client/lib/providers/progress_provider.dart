@@ -11,6 +11,7 @@ import '../progress/exam_progress.dart';
 import '../progress/progress_rules.dart';
 import '../progress/progress_store.dart';
 import 'content_provider.dart';
+import 'history_provider.dart';
 import 'settings_provider.dart';
 
 /// 端末の保存先。テストでは差し替える。
@@ -67,7 +68,7 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
   Future<void> toggleBookmark(String questionId) =>
       _update((current) => ProgressRules.toggleBookmark(current, questionId));
 
-  /// 学習履歴とブックマークを消して未学習に戻す。設定（試験日、言語）は消さない。
+  /// 学習履歴（解答の記録を含む）とブックマークを消して未学習に戻す。設定（試験日、言語）は消さない。
   /// 記録と同じく、メモリ上の状態を先に更新し、保存の削除に失敗しても進める。
   Future<void> clear() async {
     await future;
@@ -77,6 +78,7 @@ class ProgressNotifier extends AsyncNotifier<ExamProgress> {
     } catch (e) {
       debugPrint('学習データを削除できなかった: $e');
     }
+    await ref.read(answerHistoryProvider.notifier).clear();
   }
 }
 

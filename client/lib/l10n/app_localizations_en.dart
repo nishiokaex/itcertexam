@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyDeleteBody =>
-      'Mastery, chapter badges, streak, missed questions and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can\'t be undone.';
+      'Mastery, chapter badges, streak, missed questions, answer history and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can\'t be undone.';
 
   @override
   String get historyDeleteCancel => 'Cancel';
