@@ -232,6 +232,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookmarkEmpty => 'Tap the flag on a question to save it for later';
 
   @override
+  String get examSelectTitle => 'Exam to study';
+
+  @override
+  String examSwitcherLabel(String exam) {
+    return 'Exam to study, $exam';
+  }
+
+  @override
   String get examToday => 'Exam today';
 
   @override
@@ -279,14 +287,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyDelete => 'Delete study history';
 
   @override
-  String get historyDeleteHint => 'Clears mastery, badges and streak';
+  String get historyDeleteHint =>
+      'Clears mastery, badges and more for the current exam';
 
   @override
   String get historyDeleteTitle => 'Delete study history?';
 
   @override
-  String get historyDeleteBody =>
-      'Mastery, chapter badges, streak, missed questions, answer history and bookmarks will all go back to their initial state. Your exam date and language settings stay. This can\'t be undone.';
+  String historyDeleteBody(String exam) {
+    return 'Mastery, chapter badges, missed questions, answer history and bookmarks for \"$exam\" will all go back to their initial state. Your streak, exam date and language settings stay. This can\'t be undone.';
+  }
 
   @override
   String get historyDeleteCancel => 'Cancel';

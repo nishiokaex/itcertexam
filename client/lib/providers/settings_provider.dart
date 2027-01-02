@@ -18,6 +18,10 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
   Future<void> setLanguage(AppLanguage language) =>
       _update((s) => s.withLanguage(language));
 
+  /// 学習する試験を切り替える。
+  Future<void> selectExam(String examId) =>
+      _update((s) => s.withSelectedExam(examId));
+
   /// [day] が null なら試験日を消す。
   Future<void> setExamDate(String examId, Day? day) =>
       _update((s) => s.withExamDate(examId, day));

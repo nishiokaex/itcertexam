@@ -71,6 +71,7 @@ void main() {
                 const Day(2026, 12, 8),
               ),
             },
+            streak: seededStreak(const Day(2026, 12, 8)),
             overrides: [
               examContentProvider.overrideWith((ref) async => _content),
               clockProvider.overrideWithValue(() => fixedNow),

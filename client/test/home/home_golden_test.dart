@@ -57,6 +57,7 @@ void main() {
         lang: lang,
         height: 844,
         saved: _saved,
+        streak: seededStreak(Day.fromDateTime(fixedNow)),
         overrides: _overrides,
       );
       await expectLater(
@@ -71,6 +72,7 @@ void main() {
         lang: lang,
         height: 1400,
         saved: _saved,
+        streak: seededStreak(Day.fromDateTime(fixedNow)),
         overrides: _overrides,
       );
       await tester.tap(find.textContaining('3. '));

@@ -264,10 +264,6 @@ void main() {
       expect(ProgressRules.activeStreak(streak, const Day(2026, 12, 10)), 0);
       expect(ProgressRules.activeStreak(const StreakRecord(), day), 0);
     });
-
-    test('不合格の演習でもストリークは続く', () {
-      expect(after(ExamProgress.empty, 0, 10).streak.count, 1);
-    });
   });
 
   group('間違えた問題と復習の問題数', () {
@@ -303,32 +299,28 @@ void main() {
       expect(practice(ExamProgress.empty, {}).wrongStreaks, isEmpty);
     });
 
-    test('recordReview は連続正解とストリークを更新し、習熟度と基準日を変えない', () {
+    test('recordReview は連続正解だけを更新し、習熟度と基準日を変えない', () {
       const base = ExamProgress(
         sections: {
           's': SectionRecord(mastery: 2, reviewFrom: Day(2026, 12, 1)),
         },
         wrongStreaks: {'s#1': 1, 's#2': 0},
         bookmarkedQuestionIds: {'s#3'},
-        streak: StreakRecord(count: 4, lastDay: Day(2026, 12, 7)),
       );
       final next = ProgressRules.recordReview(
         base,
         answers: answersFor(questionsFor('s', 2), wrong: {1}),
-        today: day,
       );
       expect(next.wrongStreaks, {'s#2': 0});
       expect(next.sections['s']!.mastery, 2);
       expect(next.sections['s']!.reviewFrom, const Day(2026, 12, 1));
-      expect(next.streak.count, 5);
-      expect(next.streak.lastDay, day);
       expect(next.bookmarkedQuestionIds, {'s#3'});
     });
 
     test('0問の復習は何も変えない', () {
       final base = withSection(1, reviewFrom: const Day(2026, 12, 1));
       for (final next in [
-        ProgressRules.recordReview(base, answers: const [], today: day),
+        ProgressRules.recordReview(base, answers: const []),
         ProgressRules.recordDueReview(base, answers: const [], today: day),
       ]) {
         expect(encoded(next), encoded(base));
@@ -358,18 +350,16 @@ void main() {
         expect(ProgressRules.isReviewDue(next.sections['b'], day), isTrue);
       });
 
-      test('連続正解とストリークも更新し、ブックマークは変えない', () {
+      test('連続正解も更新し、ブックマークは変えない', () {
         final next = review(
           const ExamProgress(
             sections: {'a': due},
             wrongStreaks: {'a#1': 1},
             bookmarkedQuestionIds: {'a#2'},
-            streak: StreakRecord(count: 1, lastDay: Day(2026, 12, 7)),
           ),
           scoreOf(1, 2, sectionId: 'a'),
         );
         expect(next.wrongStreaks, {'a#2': 0});
-        expect(next.streak.count, 2);
         expect(next.bookmarkedQuestionIds, {'a#2'});
       });
 
@@ -522,13 +512,13 @@ void main() {
           ),
           'gone': const SectionRecord(mastery: 3),
         },
-        streak: const StreakRecord(count: 5, lastDay: Day(2026, 12, 7)),
       );
       final snapshot = ProgressRules.snapshot(
         progress,
         exam,
         questionsFor('c0-s0', 3),
         day,
+        streak: const StreakRecord(count: 5, lastDay: Day(2026, 12, 7)),
       );
       expect(snapshot.sections.keys, ['c0-s0']);
       expect(snapshot.sections['c0-s0']!.mastery, 2);
@@ -570,6 +560,7 @@ void main() {
         examWith([1]),
         const [],
         day,
+        streak: const StreakRecord(),
         examDate: examDate,
       ).daysToExam;
       expect(snapshotDays(const Day(2026, 12, 26)), 18);

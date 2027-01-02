@@ -67,7 +67,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
                 onClose: _close,
                 text: l10n.loadError,
                 action: FilledButton(
-                  onPressed: () => ref.invalidate(examContentProvider),
+                  onPressed: () => reloadExams(ref),
                   child: Text(l10n.retry),
                 ),
               ),

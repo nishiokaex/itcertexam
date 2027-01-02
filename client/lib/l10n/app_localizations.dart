@@ -428,6 +428,18 @@ abstract class AppLocalizations {
   /// **'問題画面の旗で、あとで解きたい問題を保存できます'**
   String get bookmarkEmpty;
 
+  /// No description provided for @examSelectTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'学習する試験'**
+  String get examSelectTitle;
+
+  /// No description provided for @examSwitcherLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'学習する試験、{exam}'**
+  String examSwitcherLabel(String exam);
+
   /// No description provided for @examToday.
   ///
   /// In ja, this message translates to:
@@ -515,7 +527,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyDeleteHint.
   ///
   /// In ja, this message translates to:
-  /// **'習熟度、バッジ、ストリークを消します'**
+  /// **'学習中の試験の習熟度、バッジなどを消します'**
   String get historyDeleteHint;
 
   /// No description provided for @historyDeleteTitle.
@@ -527,8 +539,8 @@ abstract class AppLocalizations {
   /// No description provided for @historyDeleteBody.
   ///
   /// In ja, this message translates to:
-  /// **'習熟度、章バッジ、ストリーク、間違えた問題、解答の記録、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。'**
-  String get historyDeleteBody;
+  /// **'「{exam}」の習熟度、章バッジ、間違えた問題、解答の記録、ブックマークがすべて初期状態に戻ります。ストリークと、試験日・言語の設定は残ります。この操作は元に戻せません。'**
+  String historyDeleteBody(String exam);
 
   /// No description provided for @historyDeleteCancel.
   ///

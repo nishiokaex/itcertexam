@@ -18,7 +18,8 @@ class ContentRepository {
   Future<List<String>> loadExamIds() async =>
       ExamIndex.fromJson(await _loadJson('$_root/exams.json')).examIds;
 
-  Future<ExamContent> loadExam(String examId) async {
+  /// 章・節までの試験の定義。問題は読まない。
+  Future<Exam> loadExamDefinition(String examId) async {
     final exam = Exam.fromJson(await _loadJson('$_root/$examId/exam.json'));
     // 学習データの保存キーは試験IDを含むので、フォルダ名とずれたまま読ませない。
     if (exam.id != examId) {
@@ -26,6 +27,11 @@ class ContentRepository {
         'Key "id" is "${exam.id}" but the folder is "$examId"',
       );
     }
+    return exam;
+  }
+
+  Future<ExamContent> loadExam(String examId) async {
+    final exam = await loadExamDefinition(examId);
     final files = await Future.wait([
       for (final file in exam.questionFiles) _loadJson('$_root/$examId/$file'),
     ]);
@@ -36,7 +42,15 @@ class ContentRepository {
   }
 
   Future<JsonMap> _loadJson(String path) async {
-    final decoded = jsonDecode(await _bundle.loadString(path));
+    final String source;
+    try {
+      source = await _bundle.loadString(path);
+    } catch (_) {
+      // 失敗も AssetBundle に残るので消す。残すと、再試行しても読み直さない。
+      _bundle.evict(path);
+      rethrow;
+    }
+    final decoded = jsonDecode(source);
     if (decoded is! JsonMap) {
       throw FormatException('$path must be a JSON object');
     }

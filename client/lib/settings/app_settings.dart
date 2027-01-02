@@ -20,6 +20,7 @@ class AppSettings {
   const AppSettings({
     this.language = AppLanguage.system,
     this.examDates = const {},
+    this.selectedExamId,
   });
 
   static const defaults = AppSettings();
@@ -29,8 +30,20 @@ class AppSettings {
   /// 試験IDごとの試験日。無ければ未設定。
   final Map<String, Day> examDates;
 
-  AppSettings withLanguage(AppLanguage language) =>
-      AppSettings(language: language, examDates: examDates);
+  /// 学習する試験。一度も選んでいなければ null。収録していない試験のこともある。
+  final String? selectedExamId;
+
+  AppSettings withLanguage(AppLanguage language) => AppSettings(
+    language: language,
+    examDates: examDates,
+    selectedExamId: selectedExamId,
+  );
+
+  AppSettings withSelectedExam(String examId) => AppSettings(
+    language: language,
+    examDates: examDates,
+    selectedExamId: examId,
+  );
 
   /// [day] が null なら試験日を消す。
   AppSettings withExamDate(String examId, Day? day) => AppSettings(
@@ -40,5 +53,6 @@ class AppSettings {
         if (key != examId) key: value,
       examId: ?day,
     },
+    selectedExamId: selectedExamId,
   );
 }

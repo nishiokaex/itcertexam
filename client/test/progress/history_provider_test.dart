@@ -65,8 +65,12 @@ Future<void> _solve(
   subscription.close();
 }
 
-Future<List<PracticeRecord>> _records(ProviderContainer container) async =>
-    (await container.read(answerHistoryProvider.future)).records;
+Future<List<PracticeRecord>> _records(
+  ProviderContainer container, {
+  String? examId,
+}) async => (await container.read(
+  answerHistoryProvider(examId ?? _content.exam.id).future,
+)).records;
 
 /// [failing] の間、保存だけ失敗する保存先。
 base class _FailingSave extends InMemorySharedPreferencesAsync {
@@ -129,7 +133,9 @@ void main() {
 
   test('続けて始めた記録が互いを上書きしない', () async {
     final container = _launch();
-    final notifier = container.read(answerHistoryProvider.notifier);
+    final notifier = container.read(
+      answerHistoryProvider(_content.exam.id).notifier,
+    );
     PracticeRecord record(PracticeTarget target) => PracticeRecord.of(
       target: target,
       answers: scoreOf(1, 1),
@@ -151,7 +157,7 @@ void main() {
       exam: examWith([1], id: 'other'),
       questions: const [],
     );
-    expect(await _records(_launch(other)), isEmpty);
+    expect(await _records(_launch(other), examId: 'other'), isEmpty);
   });
 
   test('学習履歴を削除すると、解答の記録も消え、再起動後も空', () async {
@@ -159,7 +165,7 @@ void main() {
     await _solve(container, const SectionTarget('c0-s0'));
     expect(await _records(container), hasLength(1));
 
-    await container.read(progressProvider.notifier).clear();
+    await container.read(progressProvider(_content.exam.id).notifier).clear();
     expect(await _records(container), isEmpty);
     expect(await _records(_launch()), isEmpty);
     expect(
@@ -190,7 +196,9 @@ void main() {
     final container = _launch();
     await _solve(container, const WrongTarget());
     expect(await _records(_launch()), hasLength(1));
-    final progress = await _launch().read(progressProvider.future);
+    final progress = await _launch().read(
+      progressProvider(_content.exam.id).future,
+    );
     expect(progress.sections['c0-s1']!.mastery, 1);
   });
 }

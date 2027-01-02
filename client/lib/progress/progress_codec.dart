@@ -4,12 +4,14 @@ import '../data/json_fields.dart';
 import 'day.dart';
 import 'exam_progress.dart';
 import 'progress_rules.dart';
+import 'streak_codec.dart';
 
 /// [ExamProgress] と保存用の JSON 文字列の変換。
 /// 版を上げるときは、[decode] に古い版から新しい版への変換を足す。
 /// 版1（`wrongQuestionIds`）は、各IDを連続正解0回として読む。
+/// 版1と版2にある `streak` は全試験で1つの保存データへ移したので、[decode] では読まない。
 abstract final class ProgressCodec {
-  static const version = 2;
+  static const version = 3;
 
   static String encode(ExamProgress progress) => jsonEncode({
     'version': version,
@@ -26,10 +28,6 @@ abstract final class ProgressCodec {
         id: progress.wrongStreaks[id],
     },
     'bookmarkedQuestionIds': progress.bookmarkedQuestionIds.toList()..sort(),
-    'streak': {
-      'count': progress.streak.count,
-      if (progress.streak.lastDay case final day?) 'lastDay': day.toString(),
-    },
   });
 
   /// 無い、壊れている、版が違う、値が範囲外のときは空のデータ。投げない。
@@ -42,6 +40,18 @@ abstract final class ProgressCodec {
     }
   }
 
+  /// 版1と版2の学習データに入っているストリーク。無い、壊れているときは null。投げない。
+  static StreakRecord? decodeLegacyStreak(String? source) {
+    if (source == null) return null;
+    try {
+      final json = _readJson(source);
+      if (readField<int>(json, 'version') >= version) return null;
+      return StreakCodec.parse(readField<JsonMap>(json, 'streak'));
+    } catch (_) {
+      return null;
+    }
+  }
+
   static JsonMap _readJson(String source) {
     final json = jsonDecode(source);
     if (json is! JsonMap) throw const FormatException('Not an object');
@@ -50,13 +60,10 @@ abstract final class ProgressCodec {
 
   static ExamProgress _parse(JsonMap json) {
     final found = readField<int>(json, 'version');
-    if (found != version && found != 1) {
+    if (found < 1 || found > version) {
       throw FormatException('Unsupported version: $found');
     }
     final sections = readField<JsonMap>(json, 'sections');
-    final streak = readField<JsonMap>(json, 'streak');
-    final count = readField<int>(streak, 'count');
-    if (count < 0) throw const FormatException('Negative streak');
     return ExamProgress(
       sections: {
         for (final MapEntry(:key, :value) in sections.entries)
@@ -68,7 +75,6 @@ abstract final class ProgressCodec {
       bookmarkedQuestionIds: found == 1
           ? const {}
           : readList<String>(json, 'bookmarkedQuestionIds').toSet(),
-      streak: StreakRecord(count: count, lastDay: _readDay(streak, 'lastDay')),
     );
   }
 
@@ -88,10 +94,7 @@ abstract final class ProgressCodec {
     }
     return SectionRecord(
       mastery: mastery,
-      reviewFrom: _readDay(value, 'reviewFrom'),
+      reviewFrom: readOptionalDay(value, 'reviewFrom'),
     );
   }
-
-  static Day? _readDay(JsonMap json, String key) =>
-      json.containsKey(key) ? Day.parse(readField<String>(json, key)) : null;
 }

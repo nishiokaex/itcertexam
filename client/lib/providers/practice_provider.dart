@@ -11,6 +11,7 @@ import '../progress/progress_rules.dart';
 import 'content_provider.dart';
 import 'history_provider.dart';
 import 'progress_provider.dart';
+import 'streak_provider.dart';
 
 /// 1回の演習。種は画面を開くときに決めるので、再描画や言語切り替えで問題が変わらない。
 typedef PracticeRequest = ({PracticeTarget target, int seed});
@@ -24,11 +25,15 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
 
   final PracticeRequest request;
 
+  /// 解いている試験。結果はこの試験に記録する。
+  late String _examId;
+
   @override
   Future<PracticeState?> build() async {
     final content = await ref.watch(examContentProvider.future);
+    _examId = content.exam.id;
     // 演習中に記録が変わっても問題を引き直さないので、watch ではなく read。
-    final progress = await ref.read(progressProvider.future);
+    final progress = await ref.read(progressProvider(_examId).future);
     final today = Day.fromDateTime(ref.read(clockProvider)());
     final single = [
       for (final q in content.questions)
@@ -64,7 +69,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
       final next = explaining.next();
       state = AsyncData(next);
       if (next case Finished(:final answers)) {
-        final progress = ref.read(progressProvider.notifier);
+        final progress = ref.read(progressProvider(_examId).notifier);
         unawaited(switch (request.target) {
           SectionTarget(:final sectionId) => progress.recordPractice(
             sectionId: sectionId,
@@ -73,9 +78,10 @@ class PracticeNotifier extends AsyncNotifier<PracticeState?> {
           DueTarget() => progress.recordDueReview(answers),
           WrongTarget() || BookmarkTarget() => progress.recordReview(answers),
         });
+        unawaited(ref.read(streakProvider.notifier).recordToday());
         unawaited(
           ref
-              .read(answerHistoryProvider.notifier)
+              .read(answerHistoryProvider(_examId).notifier)
               .add(
                 PracticeRecord.of(
                   target: request.target,

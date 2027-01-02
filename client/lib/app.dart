@@ -2,8 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
+import 'providers/content_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/settings_provider.dart';
+import 'screens/exam_select_screen.dart';
 import 'screens/main_shell.dart';
 import 'theme/app_colors.dart';
 
@@ -62,7 +64,20 @@ class App extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const MainShell(),
+      home: const _Start(),
     );
   }
+}
+
+/// 最初の画面。初めて使う人には試験選択画面、そうでなければホーム。
+class _Start extends ConsumerWidget {
+  const _Start();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      switch (ref.watch(needsExamSelectionProvider).value) {
+        null => const ColoredBox(color: AppColors.background),
+        true => const ExamSelectScreen.firstLaunch(),
+        false => const MainShell(),
+      };
 }

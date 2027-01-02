@@ -25,7 +25,7 @@ final profileContent = ExamContent(
 /// 試験IDは [examWith] の既定の `test`。
 const examId = 'test';
 
-/// 1章はバッジ獲得、2章は取り組み中、ストリーク3。基準日は [today]。
+/// 1章はバッジ獲得、2章は取り組み中。基準日は [today]。
 String profileProgress(Day today) => ProgressCodec.encode(
   ExamProgress(
     sections: {
@@ -33,7 +33,6 @@ String profileProgress(Day today) => ProgressCodec.encode(
       'c0-s1': SectionRecord(mastery: 1, reviewFrom: today),
       'c1-s0': SectionRecord(mastery: 1, reviewFrom: today),
     },
-    streak: StreakRecord(count: 3, lastDay: today),
   ),
 );
 
@@ -66,7 +65,7 @@ Future<void> launchApp(
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: overrides,
+      overrides: [noExamSelection, ...overrides],
       retry: (_, _) => null,
       child: const App(),
     ),
@@ -95,6 +94,7 @@ Future<void> pumpProfile(
   useInMemoryPreferences(
     saved: saved ?? {examId: profileProgress(Day.fromDateTime(fixedNow))},
     settings: settings,
+    streak: seededStreak(Day.fromDateTime(fixedNow)),
   );
   await launchApp(
     tester,

@@ -66,10 +66,10 @@ Future<void> _launch(
                 bookmarkedQuestionIds: {
                   for (final q in questions.skip(4).take(3)) q.id,
                 },
-                streak: StreakRecord(count: 3, lastDay: today),
               ),
             ),
           },
+    streak: empty ? null : seededStreak(today),
   );
   await launchApp(
     tester,

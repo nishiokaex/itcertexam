@@ -9,6 +9,7 @@ import 'package:itcertexam/providers/content_provider.dart';
 import 'package:itcertexam/providers/home_provider.dart';
 import 'package:itcertexam/providers/practice_provider.dart';
 import 'package:itcertexam/providers/progress_provider.dart';
+import 'package:itcertexam/providers/streak_provider.dart';
 
 import '../home/fixtures.dart';
 import '../preferences.dart';
@@ -87,7 +88,7 @@ void main() {
     expect(read(), same(finished), reason: '結果での操作は無視');
 
     await Future<void>.delayed(Duration.zero);
-    final progress = await container.read(progressProvider.future);
+    final progress = await container.read(progressProvider(_exam.id).future);
     expect(progress.sections.keys, ['c0-s0'], reason: '結果に着いたとき1回だけ記録');
   });
 
@@ -124,11 +125,13 @@ void main() {
         'gone',
         'multi',
       },
-      streak: const StreakRecord(count: 2, lastDay: today),
     );
 
     ProviderContainer container({DateTime? now}) {
-      useInMemoryPreferences(saved: {_exam.id: encoded(saved)});
+      useInMemoryPreferences(
+        saved: {_exam.id: encoded(saved)},
+        streak: const StreakRecord(count: 2, lastDay: today),
+      );
       final container = ProviderContainer(
         overrides: [
           examContentProvider.overrideWith(
@@ -249,7 +252,7 @@ void main() {
       ]) {
         final c = container();
         await solveAll(c, target);
-        final progress = await c.read(progressProvider.future);
+        final progress = await c.read(progressProvider(_exam.id).future);
         expect(progress.sections['c0-s0']!.mastery, 2, reason: '$target');
         expect(progress.sections['c0-s1']!.mastery, 1, reason: '$target');
         expect(
@@ -260,17 +263,18 @@ void main() {
       }
     });
 
-    test('復習の演習だけをした日も、ストリークが続く', () async {
+    test('どの演習でも、最後まで解いた日はストリークが続く', () async {
       for (final target in [
+        const SectionTarget('c0-s0'),
         const WrongTarget(),
         const DueTarget(),
         const BookmarkTarget('c0-s0#1'),
       ]) {
         final c = container(now: DateTime(2026, 12, 9, 12));
         await solveAll(c, target);
-        final progress = await c.read(progressProvider.future);
-        expect(progress.streak.count, 3, reason: '$target');
-        expect(progress.streak.lastDay, const Day(2026, 12, 9));
+        final streak = await c.read(streakProvider.future);
+        expect(streak.count, 3, reason: '$target');
+        expect(streak.lastDay, const Day(2026, 12, 9));
       }
     });
 
@@ -287,18 +291,18 @@ void main() {
     test('間違えた問題の演習で、連続正解の回数が進み、2回で外れる', () async {
       final c = container();
       await solveAll(c, const WrongTarget(), wrongIds: {'c0-s0#2'});
-      var progress = await c.read(progressProvider.future);
+      var progress = await c.read(progressProvider(_exam.id).future);
       // #1 は1→2で外れ、#2 は間違えて0のまま。複数選択は出ないので残る。
       expect(progress.wrongStreaks, {'c0-s0#2': 0, 'multi': 0});
       await solveAll(c, const WrongTarget(), seed: 4);
-      progress = await c.read(progressProvider.future);
+      progress = await c.read(progressProvider(_exam.id).future);
       expect(progress.wrongStreaks, {'c0-s0#2': 1, 'multi': 0});
     });
 
     test('1問のブックマーク演習は、その問題の結果だけを記録する', () async {
       final c = container();
       await solveAll(c, const BookmarkTarget('c0-s0#1'));
-      final progress = await c.read(progressProvider.future);
+      final progress = await c.read(progressProvider(_exam.id).future);
       expect(progress.wrongStreaks.containsKey('c0-s0#1'), isFalse);
       expect(progress.wrongStreaks['c0-s0#2'], 0);
     });
@@ -306,7 +310,7 @@ void main() {
     test('節の演習は習熟度を更新する', () async {
       final c = container();
       await solveAll(c, const SectionTarget('c0-s1'));
-      final progress = await c.read(progressProvider.future);
+      final progress = await c.read(progressProvider(_exam.id).future);
       expect(progress.sections['c0-s1']!.mastery, 2);
     });
   });

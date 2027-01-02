@@ -195,6 +195,7 @@ void main() {
         saved: {
           content.exam.id: seededProgress(content.exam, const Day(2026, 12, 8)),
         },
+        streak: seededStreak(const Day(2026, 12, 8)),
       );
       return ProviderContainer.test(
         overrides: [

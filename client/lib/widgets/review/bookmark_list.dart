@@ -11,8 +11,13 @@ import '../../theme/large_text.dart';
 
 /// 「ブックマーク（n）」の見出しと一覧。行のタップでその1問、「まとめて解く」で全部を解く。
 class BookmarkList extends ConsumerWidget {
-  const BookmarkList({super.key, required this.bookmarks});
+  const BookmarkList({
+    super.key,
+    required this.examId,
+    required this.bookmarks,
+  });
 
+  final String examId;
   final List<BookmarkEntry> bookmarks;
 
   @override
@@ -105,7 +110,7 @@ class BookmarkList extends ConsumerWidget {
                   ),
                   IconButton(
                     onPressed: () => ref
-                        .read(progressProvider.notifier)
+                        .read(progressProvider(examId).notifier)
                         .toggleBookmark(entry.questionId),
                     tooltip: l10n.bookmarkRemove,
                     constraints: const BoxConstraints(

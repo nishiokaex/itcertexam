@@ -30,7 +30,6 @@ String reviewProgress(Day today) {
       sections: {'c0-s0': SectionRecord(mastery: 1, reviewFrom: yesterday)},
       wrongStreaks: const {'c0-s0#2': 1, 'c0-s1#5': 0},
       bookmarkedQuestionIds: const {'c0-s1#6', 'c0-s0#1'},
-      streak: StreakRecord(count: 1, lastDay: today),
     ),
   );
 }
@@ -67,6 +66,9 @@ Future<void> pumpReview(
 }) async {
   useInMemoryPreferences(
     saved: empty ? {} : {examId: reviewProgress(Day.fromDateTime(fixedNow))},
+    streak: empty
+        ? null
+        : StreakRecord(count: 1, lastDay: Day.fromDateTime(fixedNow)),
   );
   await relaunchReview(
     tester,

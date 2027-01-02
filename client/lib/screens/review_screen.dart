@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../practice/practice_session.dart';
+import '../providers/content_provider.dart';
 import '../providers/review_provider.dart';
 import '../theme/app_colors.dart';
 import '../widgets/review/bookmark_list.dart';
@@ -35,7 +36,7 @@ class ReviewScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
-                    onPressed: () => ref.invalidate(reviewModelProvider),
+                    onPressed: () => reloadExams(ref),
                     child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
@@ -92,7 +93,7 @@ class _ReviewContent extends StatelessWidget {
             onSolve: () => PracticeScreen.open(context, const DueTarget()),
           ),
           const Divider(),
-          BookmarkList(bookmarks: model.bookmarks),
+          BookmarkList(examId: model.examId, bookmarks: model.bookmarks),
         ],
       ),
     );

@@ -199,6 +199,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bookmarkEmpty => '問題画面の旗で、あとで解きたい問題を保存できます';
 
   @override
+  String get examSelectTitle => '学習する試験';
+
+  @override
+  String examSwitcherLabel(String exam) {
+    return '学習する試験、$exam';
+  }
+
+  @override
   String get examToday => '試験は今日';
 
   @override
@@ -246,14 +254,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get historyDelete => '学習履歴の削除';
 
   @override
-  String get historyDeleteHint => '習熟度、バッジ、ストリークを消します';
+  String get historyDeleteHint => '学習中の試験の習熟度、バッジなどを消します';
 
   @override
   String get historyDeleteTitle => '学習履歴を削除しますか？';
 
   @override
-  String get historyDeleteBody =>
-      '習熟度、章バッジ、ストリーク、間違えた問題、解答の記録、ブックマークがすべて初期状態に戻ります。試験日と言語の設定は残ります。この操作は元に戻せません。';
+  String historyDeleteBody(String exam) {
+    return '「$exam」の習熟度、章バッジ、間違えた問題、解答の記録、ブックマークがすべて初期状態に戻ります。ストリークと、試験日・言語の設定は残ります。この操作は元に戻せません。';
+  }
 
   @override
   String get historyDeleteCancel => 'キャンセル';
