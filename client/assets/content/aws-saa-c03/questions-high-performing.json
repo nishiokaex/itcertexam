@@ -1,0 +1,2042 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q0074",
+      "sectionId": "storage-performance",
+      "type": "single",
+      "question": {
+        "ja": "EC2 上で動かす基幹データベースに、10万を超える IOPS と、ばらつきの少ない1ミリ秒未満の遅延、最も高い耐久性のブロックストレージが必要である。適切なストレージはどれか。",
+        "en": "A mission-critical database on EC2 needs block storage with more than 100,000 IOPS, consistent sub-millisecond latency, and the highest durability. Which storage is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "プロビジョンド IOPS SSD（io2）の EBS ボリューム",
+            "en": "A Provisioned IOPS SSD (io2) EBS volume"
+          },
+          "explanation": {
+            "ja": "正解。Block Express の基盤で動き、高い IOPS と低い遅延、高い耐久性を提供する。",
+            "en": "Correct. It runs on the Block Express architecture and provides high IOPS, low latency, and high durability."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "スループット最適化 HDD（st1）の EBS ボリューム",
+            "en": "A Throughput Optimized HDD (st1) EBS volume"
+          },
+          "explanation": {
+            "ja": "大きな連続した読み書き向けで、小さくランダムな I/O には向かない。",
+            "en": "It is for large sequential I/O and is not suited to small random I/O."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "汎用 SSD（gp2）の EBS ボリューム",
+            "en": "A General Purpose SSD (gp2) EBS volume"
+          },
+          "explanation": {
+            "ja": "多くの用途に使えるが、10万を超える IOPS には届かない。",
+            "en": "It fits many workloads but cannot reach more than 100,000 IOPS."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "標準ストレージクラスの Amazon EFS",
+            "en": "Amazon EFS with the Standard storage class"
+          },
+          "explanation": {
+            "ja": "複数のサーバーで共有する NFS のファイルストレージで、ブロックストレージではない。",
+            "en": "It is NFS file storage shared by multiple servers, not block storage."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "データベースのように遅延に厳しく、ランダムな I/O が多い用途には、IOPS を指定できる io2 が向く。最大の性能を得るには、対応するインスタンスタイプを選ぶ必要がある。",
+        "en": "For latency-sensitive workloads with heavy random I/O, such as databases, io2 with provisioned IOPS fits best. Reaching the maximum performance also requires a supported instance type."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      ]
+    },
+    {
+      "id": "q0075",
+      "sectionId": "storage-performance",
+      "type": "single",
+      "question": {
+        "ja": "研究機関が、S3 にある数百 TB のゲノムデータを、数百台の Linux サーバーで並列に解析する。高いスループットの共有ファイルシステムが必要で、結果は S3 に戻したい。適切なストレージはどれか。",
+        "en": "A research institute analyzes hundreds of terabytes of genome data in S3 in parallel on hundreds of Linux servers. It needs a high-throughput shared file system, and results should go back to S3. Which storage is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon FSx for Windows File Server",
+            "en": "Amazon FSx for Windows File Server"
+          },
+          "explanation": {
+            "ja": "Windows 向けの SMB のファイル共有で、Linux での大規模な並列計算には向かない。",
+            "en": "It provides SMB file shares for Windows and is not meant for massive parallel computing on Linux."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon EBS の汎用 SSD ボリューム",
+            "en": "Amazon EBS General Purpose SSD volumes"
+          },
+          "explanation": {
+            "ja": "基本は1台のインスタンスに接続するもので、数百台では共有できない。",
+            "en": "A volume is normally attached to one instance and cannot be shared by hundreds of servers."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon FSx for Lustre",
+            "en": "Amazon FSx for Lustre"
+          },
+          "explanation": {
+            "ja": "正解。HPC 向けの並列ファイルシステムで、S3 のバケットと連携できる。",
+            "en": "Correct. It is a parallel file system for HPC and can be linked to S3 buckets."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Storage Gateway のボリュームゲートウェイ",
+            "en": "AWS Storage Gateway Volume Gateway"
+          },
+          "explanation": {
+            "ja": "オンプレミスのサーバーにブロックストレージを提供するもので、この用途には合わない。",
+            "en": "It provides block storage to on-premises servers and does not fit this use."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "FSx for Lustre は、機械学習、HPC、動画処理など、速度が重要な処理のためのファイルシステムである。S3 のオブジェクトをファイルとして扱い、結果を S3 に書き戻せる。",
+        "en": "FSx for Lustre is a file system for workloads where speed matters, such as machine learning, HPC, and video processing. It presents S3 objects as files and can write results back to S3."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+      ]
+    },
+    {
+      "id": "q0076",
+      "sectionId": "storage-performance",
+      "type": "single",
+      "question": {
+        "ja": "Windows サーバーで動くアプリケーションを AWS に移す。複数のサーバーが SMB で同じファイル共有を使い、Active Directory のユーザーごとのアクセス権をそのまま引き継ぎたい。ファイルサーバーの管理も減らしたい。適切なストレージはどれか。",
+        "en": "A company is moving applications on Windows servers to AWS. Several servers use the same file share over SMB, and per-user permissions from Active Directory must carry over. The company also wants less file server management. Which storage is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon EFS の標準ストレージクラス",
+            "en": "Amazon EFS Standard storage class"
+          },
+          "explanation": {
+            "ja": "Linux 向けの NFS のファイルシステムで、SMB には対応しない。",
+            "en": "It is an NFS file system for Linux and does not support SMB."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon S3 の標準ストレージクラス",
+            "en": "Amazon S3 Standard storage class"
+          },
+          "explanation": {
+            "ja": "オブジェクトストレージで、SMB のファイル共有としてそのままは使えない。",
+            "en": "It is object storage and cannot be used directly as an SMB file share."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon FSx for Lustre のファイルシステム",
+            "en": "Amazon FSx for Lustre file system"
+          },
+          "explanation": {
+            "ja": "Linux の高性能計算向けで、Windows の SMB 共有の代わりにはならない。",
+            "en": "It is for high performance computing on Linux and does not replace Windows SMB shares."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon FSx for Windows File Server",
+            "en": "Amazon FSx for Windows File Server"
+          },
+          "explanation": {
+            "ja": "正解。SMB と Active Directory に対応した、マネージドな Windows のファイル共有である。",
+            "en": "Correct. It is a managed Windows file share that supports SMB and Active Directory."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "FSx for Windows File Server は Windows Server の上に作られていて、既存の Windows アプリケーションを変えずに移行できる。可用性が必要ならマルチ AZ 構成を選べる。",
+        "en": "FSx for Windows File Server is built on Windows Server, so existing Windows applications can move without changes. You can choose a Multi-AZ deployment for availability."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      ]
+    },
+    {
+      "id": "q0077",
+      "sectionId": "storage-performance",
+      "type": "single",
+      "question": {
+        "ja": "世界各地の撮影チームが、数 GB の動画ファイルを東京リージョンの1つの S3 バケットにアップロードする。遠い拠点ほど遅く、途中で失敗すると最初からやり直しになる。両方を改善する方法はどれか。",
+        "en": "Film crews around the world upload video files of several gigabytes to a single S3 bucket in the Tokyo Region. Distant locations are slow, and a failure partway through means starting over. Which approach improves both?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "S3 のクロスリージョンレプリケーションとバージョニングを使う",
+            "en": "Use S3 Cross-Region Replication and versioning."
+          },
+          "explanation": {
+            "ja": "保存した後のオブジェクトを複製する機能で、東京へのアップロードは速くならない。",
+            "en": "This replicates objects after they are stored. It does not speed up uploads to Tokyo."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Transfer Acceleration とマルチパートアップロードを使う",
+            "en": "Use S3 Transfer Acceleration and multipart upload."
+          },
+          "explanation": {
+            "ja": "正解。近くのエッジロケーションから転送でき、失敗した部分だけを送り直せる。",
+            "en": "Correct. Data enters through a nearby edge location, and only the failed parts need to be resent."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 Intelligent-Tiering に、1回の PUT でアップロードする",
+            "en": "Upload to S3 Intelligent-Tiering with a single PUT."
+          },
+          "explanation": {
+            "ja": "保管費用を最適化するストレージクラスで、転送の速さもやり直しも変わらない。",
+            "en": "This storage class optimizes storage cost. It changes neither transfer speed nor retries."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "東京リージョンの EC2 を経由して、FTP でアップロードする",
+            "en": "Upload by FTP through an EC2 instance in the Tokyo Region."
+          },
+          "explanation": {
+            "ja": "東京までの長い経路は変わらず、サーバーの管理も増える。",
+            "en": "The long path to Tokyo stays the same, and there is a server to manage."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "Transfer Acceleration は、遠い場所から1つのバケットに送るときに、AWS のネットワークを使って転送を速くする。マルチパートアップロードは、ファイルを分けて並列に送り、失敗した部分だけを再送できる。",
+        "en": "Transfer Acceleration uses the AWS network to speed up transfers from far away to a single bucket. Multipart upload splits a file, sends the parts in parallel, and lets you resend only the failed parts."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      ]
+    },
+    {
+      "id": "q0078",
+      "sectionId": "storage-performance",
+      "type": "single",
+      "question": {
+        "ja": "複数の AZ で動く数十台の Linux サーバーが、同じコンテンツのファイルを同時に読み書きする。容量は予測できず、増減に合わせて自動で変わってほしい。アプリケーションは通常のファイル操作を使う。適切なストレージはどれか。",
+        "en": "Dozens of Linux servers across multiple AZs read and write the same content files at the same time. Capacity is unpredictable and should grow and shrink automatically. The application uses ordinary file operations. Which storage is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon EBS",
+            "en": "Amazon EBS"
+          },
+          "explanation": {
+            "ja": "ボリュームは1つの AZ の中で使うもので、複数の AZ のサーバーでは共有できない。",
+            "en": "A volume is used within a single AZ and cannot be shared by servers in multiple AZs."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon S3 の REST API",
+            "en": "The Amazon S3 REST API"
+          },
+          "explanation": {
+            "ja": "容量は自動で増えるが、オブジェクトを API で扱うので、アプリケーションの変更が必要になる。",
+            "en": "Capacity scales automatically, but objects are handled through an API, so the application would have to change."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon EFS",
+            "en": "Amazon EFS"
+          },
+          "explanation": {
+            "ja": "正解。複数の AZ から同時にマウントでき、容量が自動で増減する。",
+            "en": "Correct. It can be mounted from multiple AZs at once, and its capacity grows and shrinks automatically."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "インスタンスストア",
+            "en": "Instance store"
+          },
+          "explanation": {
+            "ja": "インスタンスに付属する一時的な領域で、共有できず、停止すると内容が失われる。",
+            "en": "It is temporary storage attached to an instance. It cannot be shared, and its contents are lost when the instance stops."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "EFS は、NFS で使うサーバーレスのファイルストレージである。ブロック（EBS）、ファイル（EFS、FSx）、オブジェクト（S3）の特徴を区別して選ぶ。",
+        "en": "EFS is serverless file storage accessed over NFS. Choose by knowing the differences between block (EBS), file (EFS, FSx), and object (S3) storage."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+      ]
+    },
+    {
+      "id": "q0079",
+      "sectionId": "storage-performance",
+      "type": "single",
+      "question": {
+        "ja": "工場の設備が、NFS のファイル共有に検査画像を書き出している。画像は S3 に保存して分析したいが、設備のソフトウェアは変更できない。最近の画像は、工場の中から低遅延で読みたい。適切な方法はどれか。",
+        "en": "Factory equipment writes inspection images to an NFS file share. The company wants to store the images in S3 for analysis, but the equipment's software cannot be changed. Recent images must be readable from inside the factory with low latency. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon S3 File Gateway を工場に置き、NFS の共有として使う",
+            "en": "Deploy Amazon S3 File Gateway in the factory and use it as an NFS share."
+          },
+          "explanation": {
+            "ja": "正解。ファイルは S3 のオブジェクトとして保存され、最近使ったデータは手元にキャッシュされる。",
+            "en": "Correct. Files are stored as objects in S3, and recently used data is cached locally."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS DataSync で毎晩 S3 に転送し、工場の画像を削除する",
+            "en": "Transfer to S3 every night with AWS DataSync and delete the images in the factory."
+          },
+          "explanation": {
+            "ja": "翌日からは、工場の中で最近の画像を低遅延で読めない。",
+            "en": "From the next day, recent images can no longer be read in the factory with low latency."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "設備のソフトウェアを変えて、S3 の API で直接保存する",
+            "en": "Change the equipment's software to save directly with the S3 API."
+          },
+          "explanation": {
+            "ja": "設備のソフトウェアは変更できないという条件に合わない。",
+            "en": "This violates the condition that the software cannot be changed."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon EFS を作り、インターネット経由で工場からマウントする",
+            "en": "Create an Amazon EFS file system and mount it from the factory over the internet."
+          },
+          "explanation": {
+            "ja": "S3 には保存されず、毎回 AWS まで読みに行くので遅延も大きい。",
+            "en": "Data is not stored in S3, and every read goes to AWS, so latency is high."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "S3 File Gateway は、NFS や SMB のファイル共有を S3 につなぐハイブリッドのストレージである。よく使うデータをキャッシュして、低遅延の読み取りを可能にする。",
+        "en": "S3 File Gateway is hybrid storage that connects NFS and SMB file shares to S3. It caches frequently used data to provide low-latency reads."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+        "https://docs.aws.amazon.com/filegateway/latest/files3/file-gateway-concepts.html"
+      ]
+    },
+    {
+      "id": "q0080",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "Web アプリケーションの EC2 インスタンスを Auto Scaling で増減させている。負荷は CPU 使用率にほぼ比例し、1日の中で不規則に変わる。平均の CPU 使用率をおよそ50%に保ちたい。最も簡単な方法はどれか。",
+        "en": "A web application runs on EC2 instances managed by Auto Scaling. Load is roughly proportional to CPU utilization and varies irregularly during the day. The company wants to keep average CPU utilization near 50%. Which approach is the simplest?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "毎日9時に増やし、18時に減らすスケジュールを設定する",
+            "en": "Configure a schedule that adds instances at 9:00 and removes them at 18:00 every day."
+          },
+          "explanation": {
+            "ja": "決まった時刻の変化には向くが、不規則な変化には合わせられない。",
+            "en": "Schedules suit changes at fixed times, not irregular ones."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "CPU 使用率のアラームを担当者に送り、手動で台数を変える",
+            "en": "Send CPU alarms to staff, who change the number of instances manually."
+          },
+          "explanation": {
+            "ja": "人の操作が必要で、変化への対応も遅れる。",
+            "en": "This needs manual work and reacts slowly to changes."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "平均 CPU 使用率50%を目標にした、ターゲット追跡スケーリングを設定する",
+            "en": "Configure target tracking scaling with average CPU utilization of 50% as the target."
+          },
+          "explanation": {
+            "ja": "正解。目標値に近づくように、台数が自動で調整される。",
+            "en": "Correct. The number of instances is adjusted automatically to stay near the target."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "最も混む時間にも足りるように、常に最大の台数で動かす",
+            "en": "Always run the maximum number of instances so that there is enough capacity at peak."
+          },
+          "explanation": {
+            "ja": "性能は足りるが、50%に保てず、使わない時間の費用が無駄になる。",
+            "en": "Performance is sufficient, but utilization is not kept at 50% and idle capacity is wasted."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "ターゲット追跡は、温度を設定するサーモスタットのように、指標と目標値を決めるだけで台数を調整する。指標は、台数に反比例して変わるものを選ぶ。",
+        "en": "Target tracking works like a thermostat: you choose a metric and a target value, and capacity is adjusted for you. Choose a metric that changes in inverse proportion to the number of instances."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+      ]
+    },
+    {
+      "id": "q0081",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "勤怠システムへのアクセスが、平日の毎朝9時に急増する。アプリケーションの起動に10分かかるため、CPU 使用率を見てから増やすと間に合わない。9時の時点で必要な台数をそろえる方法はどれか。",
+        "en": "Access to a time tracking system surges at 9:00 every weekday morning. The application takes 10 minutes to start, so scaling out based on CPU utilization is too late. How can the company have enough instances ready by 9:00?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "平日の9時より前に台数を増やすスケジュールを設定する",
+            "en": "Configure a scheduled action that adds instances before 9:00 on weekdays."
+          },
+          "explanation": {
+            "ja": "正解。起動にかかる時間を見込んで、混雑の前に台数を増やせる。",
+            "en": "Correct. Capacity can be added ahead of the surge, allowing for the startup time."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "CPU 使用率のターゲット追跡で、目標値を今より10%高くする",
+            "en": "Raise the target value of CPU target tracking by 10%."
+          },
+          "explanation": {
+            "ja": "増え始めるのがさらに遅くなる。",
+            "en": "Scale-out would start even later."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ヘルスチェックの猶予期間を、起動にかかる10分より長く設定する",
+            "en": "Set the health check grace period to longer than 10 minutes."
+          },
+          "explanation": {
+            "ja": "起動中の誤った入れ替えは防げるが、増やす時刻は早くならない。",
+            "en": "This avoids replacing instances during startup but does not add capacity earlier."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "スケールインの保護を、すべてのインスタンスに設定する",
+            "en": "Set scale-in protection on all instances."
+          },
+          "explanation": {
+            "ja": "台数が減るのを防ぐ機能で、朝に増やすことはできない。",
+            "en": "This keeps instances from being removed. It does not add instances in the morning."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "決まった時刻の変化には、スケジュールに基づくスケーリングが向く。過去の傾向から予測して先に増やす予測スケーリングも、起動に時間がかかるアプリケーションに使える。",
+        "en": "Scheduled scaling suits load that changes at known times. Predictive scaling, which forecasts from past patterns and adds capacity in advance, also helps applications that take long to start."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html",
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+      ]
+    },
+    {
+      "id": "q0082",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "気象の計算を、多数の EC2 インスタンスで分担して行う。計算中はインスタンスどうしが常に大量のデータを交換するので、ノード間の遅延をできるだけ小さくしたい。適切な配置はどれか。",
+        "en": "Weather simulations are split across many EC2 instances. During the computation, the instances constantly exchange large amounts of data, so latency between nodes must be as low as possible. Which placement is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "スプレッドプレイスメントグループに配置し、拡張ネットワーキングを使う",
+            "en": "A spread placement group with enhanced networking"
+          },
+          "explanation": {
+            "ja": "別々のハードウェアに分けて同時故障を減らす配置で、遅延を小さくするものではない。",
+            "en": "This separates instances onto different hardware to reduce simultaneous failures, not to lower latency."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "3つの AZ に均等に配置し、Network Load Balancer でつなぐ",
+            "en": "Even distribution across three AZs, connected by a Network Load Balancer"
+          },
+          "explanation": {
+            "ja": "可用性は高まるが、AZ をまたぐ通信で遅延が増える。",
+            "en": "Availability improves, but traffic across AZs adds latency."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "複数のリージョンに配置し、Transit Gateway のピアリングでつなぐ",
+            "en": "Distribution across several Regions, connected by Transit Gateway peering"
+          },
+          "explanation": {
+            "ja": "距離が離れるので、遅延が最も大きくなる。",
+            "en": "The distance makes latency the highest of all options."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "クラスタープレイスメントグループに配置し、Elastic Fabric Adapter を使う",
+            "en": "A cluster placement group with Elastic Fabric Adapter"
+          },
+          "explanation": {
+            "ja": "正解。1つの AZ の中の近い場所に置かれ、低遅延で高いスループットの通信ができる。",
+            "en": "Correct. Instances are placed close together in one AZ and communicate with low latency and high throughput."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "クラスタープレイスメントグループは、ノード間の低遅延と高スループットが必要な HPC などに向く。EFA は、HPC や機械学習のノード間の通信を速くするネットワークインターフェイスである。",
+        "en": "Cluster placement groups suit workloads such as HPC that need low latency and high throughput between nodes. EFA is a network interface that speeds up communication between nodes for HPC and machine learning."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+      ]
+    },
+    {
+      "id": "q0083",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "S3 に届いた画像を変換する Lambda 関数が、メモリ 256 MB の設定で1件に20秒かかっている。処理のほとんどは CPU の計算で、メモリは余っている。コードを変えずに速くする方法として、最初に試すべきものはどれか。",
+        "en": "A Lambda function converts images that arrive in S3. With 256 MB of memory, each image takes 20 seconds. Most of the work is CPU computation, and memory is not fully used. Without changing the code, what should be tried first to make it faster?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "関数のタイムアウトを長くする",
+            "en": "Increase the function's timeout."
+          },
+          "explanation": {
+            "ja": "実行できる時間の上限が延びるだけで、処理は速くならない。",
+            "en": "This only raises the limit on run time. It does not speed up processing."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "関数に割り当てるメモリを増やす",
+            "en": "Increase the memory allocated to the function."
+          },
+          "explanation": {
+            "ja": "正解。割り当てたメモリに比例して CPU の能力も増えるので、計算が速くなる。",
+            "en": "Correct. CPU power increases in proportion to memory, so the computation runs faster."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "関数の予約済み同時実行数を増やす",
+            "en": "Increase the function's reserved concurrency."
+          },
+          "explanation": {
+            "ja": "同時に処理できる件数に関わる設定で、1件の処理時間は変わらない。",
+            "en": "This affects how many images are processed at once, not the time for each one."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "関数の一時ストレージ（/tmp）を増やす",
+            "en": "Increase the function's ephemeral storage (/tmp)."
+          },
+          "explanation": {
+            "ja": "一時ファイルの容量が増えるだけで、CPU の能力は変わらない。",
+            "en": "This only adds space for temporary files and does not change CPU power."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "Lambda では CPU を直接指定できず、メモリの量に比例して割り当てられる。メモリを増やすと実行時間が短くなり、費用があまり変わらないこともあるので、実測して決める。",
+        "en": "In Lambda you cannot set CPU directly. It is allocated in proportion to memory. More memory can shorten the run time enough that the cost hardly changes, so measure and decide."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+      ]
+    },
+    {
+      "id": "q0084",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "製薬会社が、コンテナにした解析プログラムを毎晩数千件、並列に実行する。1件は数十分から数時間かかる。ジョブの順番待ちと、必要な計算リソースの用意を任せたい。適切なサービスはどれか。",
+        "en": "A pharmaceutical company runs several thousand containerized analysis jobs in parallel every night. Each takes from tens of minutes to several hours. It wants job queuing and provisioning of compute resources handled for it. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Lambda",
+            "en": "AWS Lambda"
+          },
+          "explanation": {
+            "ja": "関数の実行時間には上限があり、数時間かかる処理には合わない。",
+            "en": "Functions have a maximum run time, so they do not fit jobs that take hours."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Batch",
+            "en": "AWS Batch"
+          },
+          "explanation": {
+            "ja": "正解。ジョブのキューを管理し、量に応じて計算リソースを自動で用意する。",
+            "en": "Correct. It manages job queues and automatically provisions compute resources to match the volume."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon API Gateway",
+            "en": "Amazon API Gateway"
+          },
+          "explanation": {
+            "ja": "API を公開、管理するサービスで、バッチの計算は実行しない。",
+            "en": "It publishes and manages APIs and does not run batch computation."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon EventBridge",
+            "en": "Amazon EventBridge"
+          },
+          "explanation": {
+            "ja": "決まった時刻にジョブを始めるきっかけにはなるが、計算リソースの用意はしない。",
+            "en": "It can trigger jobs at a set time but does not provision compute resources."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "AWS Batch は、大量のバッチジョブを実行するためのマネージドサービスである。ジョブの数と必要なリソースに応じて、EC2 や Fargate などの計算環境を増減する。",
+        "en": "AWS Batch is a managed service for running large numbers of batch jobs. It scales compute environments such as EC2 and Fargate according to the number of jobs and the resources they need."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      ]
+    },
+    {
+      "id": "q0085",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "API の処理を行う Lambda 関数は、初期化に数秒かかる。しばらく呼ばれていなかった後や、急にアクセスが増えたときに、一部の利用者だけ応答が遅い。営業時間中は常に速く応答させたい。適切な方法はどれか。",
+        "en": "A Lambda function behind an API takes several seconds to initialize. After idle periods or during sudden surges, some users get slow responses. Responses must always be fast during business hours. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "予約済み同時実行を設定し、上限を高くしておく",
+            "en": "Configure reserved concurrency with a high limit."
+          },
+          "explanation": {
+            "ja": "同時に実行できる数を確保するだけで、初期化は事前に行われない。",
+            "en": "This only reserves how many can run at once. It does not initialize environments in advance."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "関数のタイムアウトを、初期化にかかる時間より十分に長くする",
+            "en": "Set the function timeout longer than the initialization time."
+          },
+          "explanation": {
+            "ja": "エラーは減るかもしれないが、応答の遅さは変わらない。",
+            "en": "This may reduce errors, but responses are still slow."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "非同期の呼び出しに変更し、再試行の回数を増やす",
+            "en": "Switch to asynchronous invocation with more retries."
+          },
+          "explanation": {
+            "ja": "利用者は結果をその場で受け取れず、初期化の時間も短くならない。",
+            "en": "Users would not get the result right away, and initialization takes just as long."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "プロビジョンド同時実行を、営業時間に合わせて設定する",
+            "en": "Configure provisioned concurrency during business hours."
+          },
+          "explanation": {
+            "ja": "正解。初期化を済ませた実行環境を用意しておくので、すぐに応答できる。",
+            "en": "Correct. Execution environments are initialized in advance, so they can respond immediately."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "新しい実行環境の初期化による遅れを、コールドスタートと呼ぶ。プロビジョンド同時実行には追加料金がかかるので、必要な時間帯と数に絞って設定する。",
+        "en": "The delay from initializing a new execution environment is called a cold start. Provisioned concurrency costs extra, so limit it to the hours and amount you need."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+      ]
+    },
+    {
+      "id": "q0086",
+      "sectionId": "compute-performance",
+      "type": "single",
+      "question": {
+        "ja": "Web アプリケーションを、コンピューティング最適化の EC2 インスタンスで動かしている。CPU 使用率は20%前後だが、メモリ使用率は常に95%を超え、スワップが起きて応答が遅い。vCPU の数を増やさずに解決する方法はどれか。",
+        "en": "A web application runs on compute optimized EC2 instances. CPU utilization is around 20%, but memory utilization is always above 95%, and swapping slows responses. Which approach solves the problem without adding vCPUs?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "vCPU の数が同じ、メモリ最適化インスタンスに変更する",
+            "en": "Change to memory optimized instances with the same number of vCPUs."
+          },
+          "explanation": {
+            "ja": "正解。vCPU に対するメモリの割合が大きく、不足しているメモリだけを増やせる。",
+            "en": "Correct. They have more memory per vCPU, so only the resource that is short increases."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "同じインスタンスファミリーの、1つ大きなサイズに変更する",
+            "en": "Change to the next larger size in the same instance family."
+          },
+          "explanation": {
+            "ja": "メモリは増えるが、余っている vCPU も一緒に増える。",
+            "en": "Memory increases, but so do the vCPUs, which are already underused."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "平均 CPU 使用率60%を目標に、ターゲット追跡スケーリングを設定する",
+            "en": "Configure target tracking scaling with a target of 60% average CPU utilization."
+          },
+          "explanation": {
+            "ja": "CPU 使用率は目標より低いままなので、台数は増えない。",
+            "en": "CPU utilization stays below the target, so no instances are added."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "EBS ボリュームのプロビジョンド IOPS を増やし、スワップを速くする",
+            "en": "Increase the provisioned IOPS of the EBS volumes to speed up swapping."
+          },
+          "explanation": {
+            "ja": "メモリ不足という原因が残り、メモリより遅いディスクを使い続ける。",
+            "en": "The memory shortage remains, and the application keeps using disk, which is slower than memory."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "インスタンスファミリーは、不足しているリソースに合わせて選ぶ。R などのメモリ最適化は、同じ vCPU 数のコンピューティング最適化より多くのメモリを持つ。",
+        "en": "Choose an instance family based on the resource that is short. Memory optimized families such as R have more memory than compute optimized instances with the same number of vCPUs."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
+        "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html"
+      ]
+    },
+    {
+      "id": "q0087",
+      "sectionId": "database-performance",
+      "type": "single",
+      "question": {
+        "ja": "通販サイトの商品ページが、同じ商品情報を Amazon RDS から何度も読み出している。データの変更は少なく、読み取りの負荷で応答が遅い。1ミリ秒未満で返し、データベースの負荷も下げたい。適切な方法はどれか。",
+        "en": "Product pages of an online store repeatedly read the same product data from Amazon RDS. The data rarely changes, and the read load slows responses. The company wants sub-millisecond reads and less load on the database. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "RDS をマルチ AZ DB インスタンス配置に変更し、スタンバイから読む",
+            "en": "Use a Multi-AZ DB instance deployment for RDS and read from the standby."
+          },
+          "explanation": {
+            "ja": "この配置のスタンバイは読み取りには使えない。",
+            "en": "The standby in this deployment cannot serve reads."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "商品情報を Amazon S3 Glacier に移し、必要なときに読む",
+            "en": "Move the product data to Amazon S3 Glacier and read it when needed."
+          },
+          "explanation": {
+            "ja": "アーカイブ用のストレージで、ページ表示のための読み取りには合わない。",
+            "en": "This is archive storage and does not fit reads for page views."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon ElastiCache に商品情報をキャッシュする",
+            "en": "Cache the product data in Amazon ElastiCache and read from there first."
+          },
+          "explanation": {
+            "ja": "正解。メモリから返すので速く、データベースへの問い合わせも減る。",
+            "en": "Correct. Data is returned from memory, so it is fast and queries to the database drop."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "RDS のストレージ容量を2倍に増やし、空き容量を確保する",
+            "en": "Double the RDS storage capacity to keep free space."
+          },
+          "explanation": {
+            "ja": "同じデータを何度も読む負荷はそのまま残る。",
+            "en": "The load from reading the same data repeatedly remains."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "よく読まれ、あまり変わらないデータは、キャッシュの効果が大きい。キャッシュにないときだけデータベースから読んで保存する方法を、遅延読み込みと呼ぶ。古いデータが残らないように、有効期限も決める。",
+        "en": "Data that is read often and rarely changes benefits most from caching. Reading from the database only on a cache miss and then storing the result is called lazy loading. Set an expiration time so that stale data does not remain."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      ]
+    },
+    {
+      "id": "q0088",
+      "sectionId": "database-performance",
+      "type": "single",
+      "question": {
+        "ja": "オンラインゲームのランキング表示が、Amazon DynamoDB から同じ項目を大量に読んでいる。今は数ミリ秒で返るが、マイクロ秒単位にしたい。結果整合性のある読み取りで十分で、アプリケーションの変更は最小限にしたい。適切な方法はどれか。",
+        "en": "An online game's leaderboard reads the same items from Amazon DynamoDB at high volume. Responses take a few milliseconds, but the company wants microseconds. Eventually consistent reads are acceptable, and application changes should be minimal. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "DynamoDB グローバルテーブルを追加する",
+            "en": "Add DynamoDB global tables."
+          },
+          "explanation": {
+            "ja": "複数リージョンで読み書きする機能で、応答はマイクロ秒にはならない。",
+            "en": "This enables multi-Region reads and writes. It does not bring responses down to microseconds."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "DynamoDB Streams を有効にする",
+            "en": "Enable DynamoDB Streams."
+          },
+          "explanation": {
+            "ja": "項目の変更を記録して、ほかの処理に渡す機能である。",
+            "en": "This captures item changes for use by other processing."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "読み取りキャパシティを大幅に増やす",
+            "en": "Greatly increase read capacity."
+          },
+          "explanation": {
+            "ja": "処理できる件数は増えるが、1回の応答時間はマイクロ秒にはならない。",
+            "en": "This handles more requests but does not make each response take microseconds."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "DynamoDB Accelerator（DAX）を追加する",
+            "en": "Add DynamoDB Accelerator (DAX)."
+          },
+          "explanation": {
+            "ja": "正解。DynamoDB と互換の API を持つキャッシュで、マイクロ秒で応答できる。",
+            "en": "Correct. It is a cache with a DynamoDB-compatible API and can respond in microseconds."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "DAX は、DynamoDB 専用のインメモリキャッシュである。キャッシュを管理するコードを自分で書かずに済む。強い整合性の読み取りが必要な処理には向かない。",
+        "en": "DAX is an in-memory cache built for DynamoDB. You do not have to write cache management code yourself. It is not suited to workloads that need strongly consistent reads."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+      ]
+    },
+    {
+      "id": "q0089",
+      "sectionId": "database-performance",
+      "type": "single",
+      "question": {
+        "ja": "センサーのデータを保存する DynamoDB テーブルで、パーティションキーを「日付」にしている。テーブル全体の容量には余裕があるのに、書き込みがスロットリングされる。根本的な対策はどれか。",
+        "en": "A DynamoDB table stores sensor data with the date as its partition key. Writes are throttled even though the table has spare capacity overall. Which change addresses the root cause?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "日付をそのまま使い、ソートキーにセンサー ID を加える",
+            "en": "Keep the date as the partition key and add the sensor ID as a sort key."
+          },
+          "explanation": {
+            "ja": "その日の書き込みが、同じパーティションキーに集中することは変わらない。",
+            "en": "All writes for the day still go to the same partition key."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "値の種類が多いセンサー ID を、パーティションキーにする",
+            "en": "Use the sensor ID, which has many distinct values, as the partition key."
+          },
+          "explanation": {
+            "ja": "正解。書き込みが多くのパーティションに分散し、1か所への集中がなくなる。",
+            "en": "Correct. Writes spread across many partitions instead of concentrating on one."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "結果整合性のある読み取りに変えて、容量の消費を減らす",
+            "en": "Switch to eventually consistent reads to consume less capacity."
+          },
+          "explanation": {
+            "ja": "読み取りの設定で、書き込みの集中には効かない。",
+            "en": "This is a read setting and does not help with concentrated writes."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "テーブルのストレージクラスを、低頻度アクセスに変える",
+            "en": "Change the table class to Infrequent Access."
+          },
+          "explanation": {
+            "ja": "保管費用を下げるための設定で、書き込みの偏りは変わらない。",
+            "en": "This lowers storage cost and does not change the uneven writes."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "DynamoDB は、パーティションキーの値でデータを分散する。アクセスが一部のキーに集中する状態（ホットパーティション）を避けるため、値の種類が多く、均等にアクセスされるキーを選ぶ。",
+        "en": "DynamoDB distributes data by partition key value. To avoid concentrating access on a few keys (a hot partition), choose a key with many distinct values that are accessed evenly."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-uniform-load.html"
+      ]
+    },
+    {
+      "id": "q0090",
+      "sectionId": "database-performance",
+      "type": "single",
+      "question": {
+        "ja": "Amazon Aurora PostgreSQL を使うニュースサイトで、読み取りの量が時間帯によって何倍にも変わる。読み取りの性能を需要に合わせて自動で増減し、アプリケーションの接続先は変えたくない。適切な方法はどれか。",
+        "en": "A news site uses Amazon Aurora PostgreSQL, and its read volume varies several-fold by time of day. The company wants read capacity to scale automatically with demand without changing the connection target in the application. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Aurora レプリカを最大数まで作り、各インスタンスのエンドポイントに順番に接続する",
+            "en": "Create the maximum number of Aurora Replicas and connect to each instance endpoint in turn."
+          },
+          "explanation": {
+            "ja": "需要が少ない時間も費用がかかり、接続先の管理も必要になる。",
+            "en": "This costs money at quiet times too and requires managing connection targets."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ライターのインスタンスクラスを大きくし、クラスターエンドポイントに接続する",
+            "en": "Use a larger writer instance class and connect to the cluster endpoint."
+          },
+          "explanation": {
+            "ja": "読み書きが1台に集中し、需要に合わせた自動の増減もできない。",
+            "en": "Reads and writes concentrate on one instance, and there is no automatic scaling with demand."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Aurora レプリカを自動スケーリングにし、リーダーエンドポイントに接続する",
+            "en": "Configure Auto Scaling for Aurora Replicas and connect to the reader endpoint."
+          },
+          "explanation": {
+            "ja": "正解。レプリカが自動で増減し、接続はリーダーエンドポイントが振り分ける。",
+            "en": "Correct. Replicas are added and removed automatically, and the reader endpoint distributes the connections."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "毎時間スナップショットから新しいクラスターを作り、読み取りに使う",
+            "en": "Create a new cluster from a snapshot every hour and use it for reads."
+          },
+          "explanation": {
+            "ja": "データが古くなり、接続先も毎回変わる。",
+            "en": "The data would be stale, and the connection target would change every time."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "Aurora Auto Scaling は、CPU 使用率や接続数を指標にしてレプリカの数を調整する。リーダーエンドポイントを使うと、レプリカの数が変わっても接続先を変えずに済む。",
+        "en": "Aurora Auto Scaling adjusts the number of replicas based on metrics such as CPU utilization or connections. With the reader endpoint, the connection target stays the same as replicas change."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+      ]
+    },
+    {
+      "id": "q0091",
+      "sectionId": "database-performance",
+      "type": "single",
+      "question": {
+        "ja": "SNS の会社が、「友達の友達で、同じ趣味を持つ人」のように、関係を何段階もたどる検索を速く行いたい。リレーショナルデータベースでは、結合が多く遅い。適切なデータベースはどれか。",
+        "en": "A social media company wants fast searches that follow relationships over several steps, such as \"friends of friends who share a hobby.\" In its relational database, the many joins are slow. Which database is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Neptune",
+            "en": "Amazon Neptune"
+          },
+          "explanation": {
+            "ja": "正解。関係をたどる検索に最適化された、グラフデータベースである。",
+            "en": "Correct. It is a graph database optimized for queries that follow relationships."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon Redshift",
+            "en": "Amazon Redshift"
+          },
+          "explanation": {
+            "ja": "大量データの集計と分析のためのデータウェアハウスである。",
+            "en": "It is a data warehouse for aggregating and analyzing large volumes of data."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon DocumentDB",
+            "en": "Amazon DocumentDB"
+          },
+          "explanation": {
+            "ja": "JSON のドキュメントを扱うデータベースで、多段の関係の検索には最適化されていない。",
+            "en": "It stores JSON documents and is not optimized for multi-step relationship queries."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon Keyspaces",
+            "en": "Amazon Keyspaces"
+          },
+          "explanation": {
+            "ja": "Apache Cassandra 互換のデータベースで、関係をたどる検索には向かない。",
+            "en": "It is compatible with Apache Cassandra and is not suited to following relationships."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "データベースは、データの形と使い方に合わせて選ぶ。Neptune は、SNS のつながり、推薦、不正検知、ナレッジグラフのように、関係が重要なデータに向く。",
+        "en": "Choose a database by the shape of the data and how it is used. Neptune suits data where relationships matter, such as social connections, recommendations, fraud detection, and knowledge graphs."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      ]
+    },
+    {
+      "id": "q0092",
+      "sectionId": "database-performance",
+      "type": "single",
+      "question": {
+        "ja": "Lambda 関数が、呼び出されるたびに Amazon RDS for PostgreSQL に短い接続を開く。アクセスが増えると接続数が上限に達し、エラーが起きる。データベースを大きくせずに解決する方法はどれか。",
+        "en": "A Lambda function opens a short-lived connection to Amazon RDS for PostgreSQL on every invocation. When traffic grows, the connection limit is reached and errors occur. How can this be solved without a larger database?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Lambda 関数のメモリを増やし、接続を速くする",
+            "en": "Increase the function's memory so that it connects faster."
+          },
+          "explanation": {
+            "ja": "1つの実行は速くなるかもしれないが、同時に開く接続が多いことは変わらない。",
+            "en": "Each run may be faster, but many connections are still open at once."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "RDS の自動バックアップを無効にし、負荷を減らす",
+            "en": "Turn off RDS automated backups to reduce load."
+          },
+          "explanation": {
+            "ja": "接続数には影響せず、復元の手段も失う。",
+            "en": "This does not affect the number of connections and removes a way to recover."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon RDS Proxy を経由して接続し、接続を共有する",
+            "en": "Connect through Amazon RDS Proxy to share connections."
+          },
+          "explanation": {
+            "ja": "正解。接続をプールして使い回すので、データベースの接続数を抑えられる。",
+            "en": "Correct. It pools and reuses connections, which keeps the number of database connections down."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Lambda 関数のタイムアウトを延ばし、接続できるまで再試行しながら待つ",
+            "en": "Extend the function's timeout and wait for a connection."
+          },
+          "explanation": {
+            "ja": "接続を長く待つだけで、上限に達する原因は解消しない。",
+            "en": "This only waits longer and does not remove the cause of reaching the limit."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "Lambda は同時実行の数だけ接続を開くことがある。短い接続を頻繁に開いて閉じる使い方では、接続プールを持つ RDS Proxy を間に置くことが推奨される。",
+        "en": "Lambda can open as many connections as there are concurrent executions. RDS Proxy, which keeps a connection pool, is recommended for functions that frequently open and close short connections."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+      ]
+    },
+    {
+      "id": "q0093",
+      "sectionId": "network-performance",
+      "type": "single",
+      "question": {
+        "ja": "UDP で通信するオンラインゲームを、東京とフランクフルトの2つのリージョンで動かす。世界中のプレイヤーを近いリージョンにつなぎ、遅延のばらつきを減らしたい。プレイヤーの端末には、変わらない IP アドレスを設定する。適切な方法はどれか。",
+        "en": "An online game that communicates over UDP runs in the Tokyo and Frankfurt Regions. Players worldwide should connect to the nearest Region with less variation in latency, and their devices are configured with IP addresses that must not change. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Global Accelerator を使う",
+            "en": "Use AWS Global Accelerator."
+          },
+          "explanation": {
+            "ja": "正解。固定の IP アドレスで受け、AWS のネットワークを通して最適なリージョンに届ける。",
+            "en": "Correct. It accepts traffic on static IP addresses and sends it over the AWS network to the best Region."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon CloudFront を使う",
+            "en": "Use Amazon CloudFront."
+          },
+          "explanation": {
+            "ja": "HTTP と HTTPS のコンテンツの配信向けで、独自の UDP の通信は扱えない。",
+            "en": "It delivers HTTP and HTTPS content and cannot handle custom UDP traffic."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon Route 53 の加重ルーティングを使う",
+            "en": "Use Amazon Route 53 weighted routing."
+          },
+          "explanation": {
+            "ja": "割合で振り分けるだけで、近いリージョンにつなぐことも、固定の IP アドレスの提供もしない。",
+            "en": "It only splits traffic by proportion. It neither picks the nearest Region nor provides static IP addresses."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "リージョンごとの Application Load Balancer を使う",
+            "en": "Use an Application Load Balancer in each Region."
+          },
+          "explanation": {
+            "ja": "HTTP と HTTPS 向けで、UDP の通信は受けられない。",
+            "en": "It is for HTTP and HTTPS and cannot accept UDP."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "Global Accelerator は TCP と UDP に対応し、利用者に近いエッジロケーションから AWS のネットワークに入れる。エンドポイントに異常があれば、正常なものに切り替える。CloudFront と違い、キャッシュはしない。",
+        "en": "Global Accelerator supports TCP and UDP and brings traffic onto the AWS network at an edge location near the user. It redirects traffic away from unhealthy endpoints. Unlike CloudFront, it does not cache content."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-listeners.html"
+      ]
+    },
+    {
+      "id": "q0094",
+      "sectionId": "network-performance",
+      "type": "single",
+      "question": {
+        "ja": "同じ Web アプリケーションを、東京、シンガポール、オレゴンの3つのリージョンの ALB で公開している。利用者を、応答の遅延が最も小さいリージョンに DNS で案内したい。適切な Route 53 のルーティングポリシーはどれか。",
+        "en": "The same web application is published through ALBs in the Tokyo, Singapore, and Oregon Regions. The company wants DNS to direct each user to the Region with the lowest latency. Which Route 53 routing policy is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "位置情報ルーティング",
+            "en": "Geolocation routing"
+          },
+          "explanation": {
+            "ja": "利用者の国や大陸で応答を決めるもので、遅延の小ささでは選ばない。",
+            "en": "It decides by the user's country or continent, not by lowest latency."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "加重ルーティング",
+            "en": "Weighted routing"
+          },
+          "explanation": {
+            "ja": "決めた割合で振り分けるもので、利用者ごとの遅延は考慮しない。",
+            "en": "It splits traffic by set proportions and does not consider each user's latency."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "フェイルオーバールーティング",
+            "en": "Failover routing"
+          },
+          "explanation": {
+            "ja": "プライマリが異常のときにセカンダリへ切り替えるためのものである。",
+            "en": "It switches to a secondary when the primary is unhealthy."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "レイテンシールーティング",
+            "en": "Latency routing"
+          },
+          "explanation": {
+            "ja": "正解。利用者とリージョンの間の遅延のデータに基づいて、最も速いリージョンを返す。",
+            "en": "Correct. It returns the Region with the lowest latency based on measurements between users and Regions."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "レイテンシールーティングでは、リージョンごとにレコードを作る。位置情報ルーティングは、国ごとに言語や内容を変えたいときや、配信の地域を制限したいときに使う。",
+        "en": "With latency routing, you create a record for each Region. Use geolocation routing when you want to change language or content by country or restrict where content is delivered."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+      ]
+    },
+    {
+      "id": "q0095",
+      "sectionId": "network-performance",
+      "type": "single",
+      "question": {
+        "ja": "金融取引のシステムが、独自の TCP プロトコルで毎秒数百万のリクエストを受ける。低い遅延が必要で、取引先のファイアウォールに登録するため、固定の IP アドレスも必要である。適切なロードバランサーはどれか。",
+        "en": "A financial trading system receives millions of requests per second over a custom TCP protocol. It needs low latency and fixed IP addresses that partners can register in their firewalls. Which load balancer is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Application Load Balancer",
+            "en": "Application Load Balancer"
+          },
+          "explanation": {
+            "ja": "HTTP と HTTPS 向けで、独自の TCP プロトコルは扱えない。",
+            "en": "It is for HTTP and HTTPS and cannot handle a custom TCP protocol."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Network Load Balancer",
+            "en": "Network Load Balancer"
+          },
+          "explanation": {
+            "ja": "正解。レイヤー4で大量の接続を扱い、AZ ごとに固定の IP アドレスを持てる。",
+            "en": "Correct. It handles large volumes at layer 4 and can have a static IP address in each AZ."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Gateway Load Balancer",
+            "en": "Gateway Load Balancer"
+          },
+          "explanation": {
+            "ja": "ファイアウォールなどの仮想アプライアンスに通信を通すためのものである。",
+            "en": "It passes traffic through virtual appliances such as firewalls."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Classic Load Balancer",
+            "en": "Classic Load Balancer"
+          },
+          "explanation": {
+            "ja": "旧世代のロードバランサーで、固定の IP アドレスを割り当てられない。",
+            "en": "It is a previous-generation load balancer and cannot be assigned static IP addresses."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "NLB は、TCP、UDP、TLS の通信を低遅延で振り分け、急な変動にも強い。AZ ごとに Elastic IP アドレスを1つ割り当てられる。URL などの HTTP の内容で振り分けたいときは ALB を使う。",
+        "en": "An NLB distributes TCP, UDP, and TLS traffic with low latency and copes with sudden changes. You can assign one Elastic IP address per AZ. Use an ALB to route by HTTP content such as URLs."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+      ]
+    },
+    {
+      "id": "q0096",
+      "sectionId": "network-performance",
+      "type": "single",
+      "question": {
+        "ja": "50の VPC とオンプレミスのネットワークを、相互に通信できるようにしたい。VPC は今後も増える。VPC ピアリングでは接続の数が多くなりすぎて、管理できない。適切な方法はどれか。",
+        "en": "A company wants 50 VPCs and its on-premises network to communicate with one another. More VPCs will be added. With VPC peering, there would be too many connections to manage. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "1つの VPC を中継用に決め、ほかのすべての VPC とピアリング接続する",
+            "en": "Choose one VPC as a relay and peer it with the others."
+          },
+          "explanation": {
+            "ja": "VPC ピアリングは推移的なルーティングに対応しないので、中継できない。",
+            "en": "VPC peering does not support transitive routing, so a VPC cannot act as a relay."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Transit Gateway に、各 VPC とオンプレミスを接続する",
+            "en": "Use AWS Transit Gateway as a hub and attach each VPC and the on-premises network."
+          },
+          "explanation": {
+            "ja": "正解。それぞれをハブに1回つなぐだけで、相互に通信できる。",
+            "en": "Correct. Each network connects to the hub once and can then reach the others."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "各 VPC に NAT ゲートウェイを置き、インターネット経由で通信する",
+            "en": "Place a NAT gateway in each VPC and communicate over the internet."
+          },
+          "explanation": {
+            "ja": "プライベートな相互通信にならず、外からの接続も受けられない。",
+            "en": "This is not private connectivity, and NAT gateways do not accept inbound connections."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "各 VPC にゲートウェイエンドポイントを作り、互いに接続する",
+            "en": "Create gateway endpoints in each VPC and connect them to one another."
+          },
+          "explanation": {
+            "ja": "S3 と DynamoDB への接続に使うもので、VPC どうしはつなげない。",
+            "en": "Gateway endpoints connect to S3 and DynamoDB and cannot link VPCs."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "Transit Gateway は、VPC、VPN、Direct Connect をつなぐ中継の拠点になる。ルートテーブルを分けて、通信できる相手を制御することもできる。",
+        "en": "Transit Gateway is a hub that connects VPCs, VPNs, and Direct Connect. You can also use separate route tables to control which networks can communicate."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/vpc-peering.html"
+      ]
+    },
+    {
+      "id": "q0097",
+      "sectionId": "network-performance",
+      "type": "single",
+      "question": {
+        "ja": "SaaS の会社が、自社の VPC の API を、数百の顧客の VPC に非公開で提供したい。顧客側から API を呼ぶだけで、逆向きの通信は不要である。顧客の VPC の IP アドレス範囲は、自社と重なることがある。適切な方法はどれか。",
+        "en": "A SaaS company wants to offer an API in its VPC privately to hundreds of customer VPCs. Customers only call the API, and no traffic is needed in the other direction. Customer IP address ranges may overlap with the company's. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "すべての顧客の VPC と、VPC ピアリングで接続する",
+            "en": "Connect to every customer VPC with VPC peering."
+          },
+          "explanation": {
+            "ja": "IP アドレスの範囲が重なる VPC とは、ピアリングできない。",
+            "en": "VPCs with overlapping IP address ranges cannot be peered."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "すべての顧客の VPC を、自社の Transit Gateway にアタッチしてもらう",
+            "en": "Have every customer attach its VPC to the company's Transit Gateway."
+          },
+          "explanation": {
+            "ja": "IP アドレスが重なるとルーティングできず、必要以上に広く接続することにもなる。",
+            "en": "Overlapping addresses cannot be routed, and this connects networks more broadly than needed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "API をインターネットに公開し、顧客の IP アドレスだけを許可する",
+            "en": "Publish the API on the internet and allow only customers' IP addresses."
+          },
+          "explanation": {
+            "ja": "通信がインターネットに公開されたエンドポイントを通り、非公開にならない。",
+            "en": "Traffic uses an endpoint exposed to the internet, so access is not private."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS PrivateLink で、API をエンドポイントサービスとして公開する",
+            "en": "Publish the API as an endpoint service with AWS PrivateLink."
+          },
+          "explanation": {
+            "ja": "正解。顧客は自分の VPC のエンドポイントから接続し、IP アドレスが重なっていても使える。",
+            "en": "Correct. Customers connect from an endpoint in their own VPC, and overlapping IP addresses are not a problem."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "PrivateLink は、サービスを1つの方向に、非公開で提供する仕組みである。ネットワーク全体をつなぐのではなく、特定のサービスだけを公開できる。",
+        "en": "PrivateLink offers a service privately in one direction. It exposes only a specific service instead of connecting entire networks."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html"
+      ]
+    },
+    {
+      "id": "q0098",
+      "sectionId": "network-performance",
+      "type": "single",
+      "question": {
+        "ja": "データセンターと AWS の間で、毎日数十 TB のデータを続けて転送する。今の VPN は時間帯によって速度が変わり、転送が終わらない日がある。長期の利用を前提に、安定した帯域を確保したい。適切な方法はどれか。",
+        "en": "A company continuously transfers tens of terabytes a day between its data center and AWS. Its current VPN varies in speed by time of day, and transfers sometimes do not finish. It wants consistent bandwidth for long-term use. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Direct Connect で専用の接続を用意する",
+            "en": "Set up a dedicated connection with AWS Direct Connect."
+          },
+          "explanation": {
+            "ja": "正解。インターネットを通らないので、帯域と遅延が安定する。",
+            "en": "Correct. It bypasses the internet, so bandwidth and latency are consistent."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "今の VPN に加えて、AWS Client VPN を使う",
+            "en": "Add AWS Client VPN to the current VPN."
+          },
+          "explanation": {
+            "ja": "個々の端末から接続するためのもので、インターネットを通ることも変わらない。",
+            "en": "This is for individual devices and still goes over the internet."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "VPC に NAT ゲートウェイを追加する",
+            "en": "Add a NAT gateway to the VPC."
+          },
+          "explanation": {
+            "ja": "VPC から外への通信に使うもので、データセンターとの帯域は変わらない。",
+            "en": "This is for outbound traffic from a VPC and does not change bandwidth to the data center."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "S3 のバケットを、データセンターに近いリージョンへ移す",
+            "en": "Move the S3 bucket to a Region closer to the data center."
+          },
+          "explanation": {
+            "ja": "距離は縮まるが、インターネット経由の変動は残る。",
+            "en": "The distance is shorter, but the variability of the internet remains."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "Direct Connect は、オンプレミスと AWS を専用のネットワークでつなぐ。開通までに時間がかかるので、急ぐときは Site-to-Site VPN を先に使い、後で切り替えたり、予備の経路にしたりする。",
+        "en": "Direct Connect links on-premises networks to AWS over a dedicated connection. It takes time to set up, so when you are in a hurry you can start with Site-to-Site VPN and later switch or keep it as a backup path."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect.html"
+      ]
+    },
+    {
+      "id": "q0099",
+      "sectionId": "data-ingestion",
+      "type": "single",
+      "question": {
+        "ja": "通販サイトのクリックの記録を、毎秒数万件取り込む。不正検知と推薦の2つのアプリケーションが同じデータを別々に読み、1秒程度で処理を始めたい。障害の後は、過去のデータを読み直せるようにしたい。適切なサービスはどれか。",
+        "en": "An online store ingests tens of thousands of click records per second. A fraud detection application and a recommendation application each read the same data and must start processing within about a second. After a failure, they must be able to reread past data. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Data Firehose",
+            "en": "Amazon Data Firehose"
+          },
+          "explanation": {
+            "ja": "S3 などの保存先に届けるサービスで、複数のアプリケーションが直接読んで処理するものではない。",
+            "en": "It delivers to destinations such as S3. Applications do not read and process data from it directly."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon SQS の標準キュー",
+            "en": "An Amazon SQS standard queue"
+          },
+          "explanation": {
+            "ja": "処理して削除したメッセージは読み直せず、2つのアプリケーションが同じデータを読むのにも向かない。",
+            "en": "Deleted messages cannot be reread, and it does not suit two applications reading the same data."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon Kinesis Data Streams",
+            "en": "Amazon Kinesis Data Streams"
+          },
+          "explanation": {
+            "ja": "正解。複数のアプリケーションが同じデータを独立して読め、保持期間の中なら読み直せる。",
+            "en": "Correct. Multiple applications can read the same data independently and reread it within the retention period."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS DataSync",
+            "en": "AWS DataSync"
+          },
+          "explanation": {
+            "ja": "ストレージの間でファイルを転送するサービスで、クリックのような連続したデータの取り込みには使わない。",
+            "en": "It transfers files between storage systems and is not for ingesting continuous data such as clicks."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "Kinesis Data Streams は、ストリーミングデータをリアルタイムで取り込む。データは保持期間の間残るので、複数のコンシューマーが並行して読み、障害の後にも再処理できる。",
+        "en": "Kinesis Data Streams ingests streaming data in real time. Data remains for the retention period, so multiple consumers can read in parallel and reprocess after a failure."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+        "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+      ]
+    },
+    {
+      "id": "q0100",
+      "sectionId": "data-ingestion",
+      "type": "single",
+      "question": {
+        "ja": "アプリケーションが出す JSON のログを、列指向の Parquet に変換して S3 に継続して保存したい。保存までに数分の遅れがあってもよい。サーバーの管理とコードをできるだけ減らせる方法はどれか。",
+        "en": "A company wants to continuously convert JSON logs from its applications to columnar Parquet and store them in S3. A delay of a few minutes is acceptable. Which approach minimizes servers and code?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Kinesis Data Streams から読み、EC2 のプログラムで変換する",
+            "en": "Read from Amazon Kinesis Data Streams and convert with a program on EC2."
+          },
+          "explanation": {
+            "ja": "サーバーの管理と、変換のコードが必要になる。",
+            "en": "This requires managing servers and writing conversion code."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon SQS にログを入れ、Lambda 関数で1件ずつ変換する",
+            "en": "Put logs in Amazon SQS and convert them one at a time with a Lambda function."
+          },
+          "explanation": {
+            "ja": "コードが必要で、1件ごとの小さなファイルが大量にできる。",
+            "en": "This needs code and creates a large number of tiny files."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon EMR のクラスターを常に動かし、Spark で変換する",
+            "en": "Keep an Amazon EMR cluster running and convert with Spark."
+          },
+          "explanation": {
+            "ja": "クラスターの管理と Spark のコードが必要で、この用途には大がかりである。",
+            "en": "This needs cluster management and Spark code, which is excessive for this use."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon Data Firehose の、レコード形式の変換を使う",
+            "en": "Use record format conversion in Amazon Data Firehose."
+          },
+          "explanation": {
+            "ja": "正解。JSON を Parquet に変換してから、S3 に届ける設定ができる。",
+            "en": "Correct. You can configure it to convert JSON to Parquet before delivering to S3."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Data Firehose は、ストリーミングデータを S3 や Redshift などに届けるフルマネージドのサービスである。変換のスキーマは AWS Glue Data Catalog で定義する。Parquet にすると、保管する量と分析の時間を減らせる。",
+        "en": "Data Firehose is a fully managed service that delivers streaming data to S3, Redshift, and other destinations. The schema for conversion is defined in the AWS Glue Data Catalog. Parquet reduces storage and query time."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+        "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+      ]
+    },
+    {
+      "id": "q0101",
+      "sectionId": "data-ingestion",
+      "type": "single",
+      "question": {
+        "ja": "取引先から毎日 S3 に届く大量の CSV を、毎晩、不要な行を除いて Parquet に変換する。サーバーは管理せず、前日までに処理したファイルは飛ばしたい。適切な方法はどれか。",
+        "en": "Large volumes of CSV files arrive in S3 from partners every day. Each night, unneeded rows must be removed and the data converted to Parquet. The company wants no servers to manage and wants to skip files that were already processed. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Athena で、毎晩すべての CSV を検索して結果を保存する",
+            "en": "Query all the CSV files every night with Amazon Athena and save the results."
+          },
+          "explanation": {
+            "ja": "処理済みのファイルを飛ばす仕組みは、自分で作る必要がある。",
+            "en": "You would have to build the logic to skip processed files yourself."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Glue の ETL ジョブを、ジョブブックマークを有効にして実行する",
+            "en": "Run an AWS Glue ETL job with job bookmarks enabled."
+          },
+          "explanation": {
+            "ja": "正解。サーバーレスで変換でき、処理済みのデータを記録して新しい分だけを処理する。",
+            "en": "Correct. It transforms data serverlessly and tracks what has been processed, so only new data is handled."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS DataSync で、CSV を別のバケットに転送する",
+            "en": "Transfer the CSV files to another bucket with AWS DataSync."
+          },
+          "explanation": {
+            "ja": "ファイルを転送するだけで、行の除外や形式の変換はしない。",
+            "en": "This only transfers files. It does not filter rows or convert formats."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon EC2 で、変換スクリプトを cron で動かす",
+            "en": "Run a conversion script with cron on Amazon EC2."
+          },
+          "explanation": {
+            "ja": "サーバーの管理が必要で、処理済みの記録も自分で作ることになる。",
+            "en": "This requires managing a server and building your own record of processed files."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "AWS Glue は、サーバーレスのデータ統合サービスである。ETL ジョブは Spark で動き、ジョブブックマークが前回までの処理の状態を保存して、古いデータの再処理を防ぐ。",
+        "en": "AWS Glue is a serverless data integration service. ETL jobs run on Spark, and job bookmarks keep state from previous runs to prevent reprocessing old data."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html"
+      ]
+    },
+    {
+      "id": "q0102",
+      "sectionId": "data-ingestion",
+      "type": "single",
+      "question": {
+        "ja": "S3 のデータレイクを、複数の部署が Amazon Athena や Amazon Redshift Spectrum で分析している。顧客テーブルのうち、電話番号の列はサポート部門にだけ見せたい。権限を1か所で管理する方法はどれか。",
+        "en": "Several departments analyze an S3 data lake with Amazon Athena and Amazon Redshift Spectrum. In the customer table, only the support department may see the phone number column. Which approach manages these permissions in one place?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "S3 のバケットポリシーで、電話番号の列への読み取りを拒否する",
+            "en": "Deny reads of the phone number column in an S3 bucket policy."
+          },
+          "explanation": {
+            "ja": "バケットポリシーはオブジェクト単位で働き、ファイルの中の列は区別できない。",
+            "en": "Bucket policies work at the object level and cannot distinguish columns inside a file."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "電話番号を除いたテーブルのコピーを、部署ごとに作る",
+            "en": "Create a copy of the table without phone numbers for each department."
+          },
+          "explanation": {
+            "ja": "データの重複と更新の手間が増え、権限の管理も分散する。",
+            "en": "This duplicates data, adds update work, and scatters permission management."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Lake Formation で、列単位の権限を設定する",
+            "en": "Set column-level permissions in AWS Lake Formation."
+          },
+          "explanation": {
+            "ja": "正解。列、行、セルの単位で権限を決められ、対応する分析サービスに共通で適用される。",
+            "en": "Correct. It controls access at the column, row, and cell level and applies across the supported analytics services."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS KMS のキーを部署ごとに分けて、バケットを暗号化する",
+            "en": "Encrypt the bucket with a separate AWS KMS key for each department."
+          },
+          "explanation": {
+            "ja": "キーはオブジェクト全体に使うもので、列ごとの表示は制御できない。",
+            "en": "Keys apply to whole objects and cannot control visibility by column."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "Lake Formation は、データレイクの構築と権限の管理を行う。データベースのように、許可と取り消しで細かいアクセス制御ができる。",
+        "en": "Lake Formation helps build data lakes and manage their permissions. It provides fine-grained access control with grants and revokes, much like a database."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+        "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html"
+      ]
+    },
+    {
+      "id": "q0103",
+      "sectionId": "data-ingestion",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスの NFS サーバーにある 50 TB のファイルを、既存の 1 Gbps の専用線で Amazon EFS に移す。移行の期間中も更新が続くので、切り替えまで差分を繰り返し転送し、内容が正しく届いたことも確かめたい。最も手間の少ない方法はどれか。",
+        "en": "A company is moving 50 TB of files from an on-premises NFS server to Amazon EFS over an existing 1 Gbps dedicated line. Files keep changing during the migration, so changes must be transferred repeatedly until cutover, with verification that data arrived correctly. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS DataSync のタスクを、スケジュールを決めて実行する",
+            "en": "Run an AWS DataSync task on a schedule."
+          },
+          "explanation": {
+            "ja": "正解。変わったファイルだけを転送でき、暗号化とデータの整合性の検証も自動で行う。",
+            "en": "Correct. It transfers only changed files and handles encryption and data integrity validation automatically."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon S3 Transfer Acceleration を有効にして送る",
+            "en": "Send the data with Amazon S3 Transfer Acceleration enabled."
+          },
+          "explanation": {
+            "ja": "S3 のバケットへの転送を速くする機能で、NFS から EFS への移行には使えない。",
+            "en": "This speeds up transfers to S3 buckets and cannot migrate NFS data to EFS."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "rsync のスクリプトを作り、EC2 を経由して毎晩実行する",
+            "en": "Write an rsync script and run it every night through EC2."
+          },
+          "explanation": {
+            "ja": "実現はできるが、スクリプトとサーバーの運用、失敗時の対応を自分で行う。",
+            "en": "This works, but you would operate the script and server and handle failures yourself."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Database Migration Service で継続的に複製する",
+            "en": "Replicate continuously with AWS Database Migration Service."
+          },
+          "explanation": {
+            "ja": "データベースの移行のためのサービスで、ファイルは扱わない。",
+            "en": "It is for migrating databases, not files."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "DataSync は、NFS、SMB、HDFS などのストレージから、S3、EFS、FSx へデータを転送する。並列の転送、差分の検出、検証、スケジュールの機能を備えている。",
+        "en": "DataSync transfers data from storage such as NFS, SMB, and HDFS to S3, EFS, and FSx. It includes parallel transfer, change detection, verification, and scheduling."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+        "https://docs.aws.amazon.com/datasync/latest/userguide/configure-metadata.html",
+        "https://docs.aws.amazon.com/datasync/latest/userguide/task-scheduling.html"
+      ]
+    },
+    {
+      "id": "q0104",
+      "sectionId": "data-ingestion",
+      "type": "single",
+      "question": {
+        "ja": "S3 に保存した売上データを、SQL で必要なときだけ集計し、その結果を経営層向けのグラフのダッシュボードで見せたい。分析用のサーバーやクラスターは管理したくない。適切な組み合わせはどれか。",
+        "en": "A company wants to aggregate sales data in S3 with SQL only when needed and show the results to executives in a dashboard with charts. It does not want to manage servers or clusters for analysis. Which combination is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon EMR と AWS Glue",
+            "en": "Amazon EMR and AWS Glue"
+          },
+          "explanation": {
+            "ja": "大規模なデータの処理や変換には使えるが、経営層向けのダッシュボードは作らない。",
+            "en": "They process and transform large data sets but do not create dashboards for executives."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon RDS と Amazon CloudWatch",
+            "en": "Amazon RDS and Amazon CloudWatch"
+          },
+          "explanation": {
+            "ja": "S3 のデータを取り込む必要があり、CloudWatch は主に運用の監視に使う。",
+            "en": "Data would have to be loaded from S3, and CloudWatch is mainly for operational monitoring."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon Athena と Quick Sight",
+            "en": "Amazon Athena and Quick Sight"
+          },
+          "explanation": {
+            "ja": "正解。Athena が S3 のデータを SQL で直接集計し、Quick Sight がダッシュボードにする。",
+            "en": "Correct. Athena aggregates data in S3 directly with SQL, and Quick Sight turns it into a dashboard."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Lambda と Amazon SNS",
+            "en": "AWS Lambda and Amazon SNS"
+          },
+          "explanation": {
+            "ja": "処理の実行と通知のサービスで、SQL での集計もグラフの表示も自作になる。",
+            "en": "They run code and send notifications, so you would have to build SQL aggregation and charts yourself."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "Athena は、S3 のデータに標準の SQL で問い合わせるサーバーレスのサービスである。Quick Sight は、データソースに接続してダッシュボードを作る BI の機能で、以前は Amazon QuickSight という名前だった。",
+        "en": "Athena is a serverless service that queries data in S3 with standard SQL. Quick Sight is a BI capability that connects to data sources and builds dashboards. It was formerly named Amazon QuickSight."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2234 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q0040",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "写真共有サイトの Web サーバーが、受け取った画像の変換も自分で行っている。アクセスが集中すると変換が追いつかず、アップロードも失敗する。アップロードを止めずに、変換の処理だけを需要に合わせて増減させたい。適切な構成はどれか。",
+        "en": "The web servers of a photo sharing site also convert the images they receive. When traffic surges, conversion falls behind and uploads fail. The company wants uploads to keep working and conversion capacity to scale with demand on its own. Which design is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Web サーバーをより大きなインスタンスタイプに変更し、変換も同じサーバーで続ける",
+            "en": "Move the web servers to a larger instance type and keep converting on the same servers."
+          },
+          "explanation": {
+            "ja": "受付と変換が結び付いたままなので、さらに集中すると同じ問題が起きる。",
+            "en": "Receiving and converting stay coupled, so the same problem returns at higher load."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Web サーバーから変換用サーバーを直接呼び出し、変換が終わるまで待ってから応答する",
+            "en": "Have the web servers call a conversion server directly and wait for the result before responding."
+          },
+          "explanation": {
+            "ja": "同期の呼び出しなので、変換の遅れがアップロードに影響する。",
+            "en": "The call is synchronous, so slow conversion still affects uploads."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "画像を Amazon CloudFront にキャッシュし、変換前の画像を配信する",
+            "en": "Cache the images in Amazon CloudFront and deliver the unconverted images."
+          },
+          "explanation": {
+            "ja": "配信は速くなるが、変換の処理能力は変わらない。",
+            "en": "Delivery becomes faster, but conversion capacity does not change."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "変換の依頼を Amazon SQS に入れ、滞留量に応じて変換用サーバーを増減する",
+            "en": "Put conversion requests in Amazon SQS, and scale the conversion servers based on the queue backlog."
+          },
+          "explanation": {
+            "ja": "正解。受付と変換が分かれ、変換が遅れても依頼はキューに残る。",
+            "en": "Correct. Receiving and converting are separated, and requests stay in the queue even if conversion is slow."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "SQS を間に置くと、送る側と処理する側を独立して増減できる。Auto Scaling では、キューのメッセージ数を台数で割った「1台あたりの滞留量」を指標にできる。",
+        "en": "Placing SQS in between lets senders and processors scale independently. With Auto Scaling, you can use the backlog per instance, which is the number of queued messages divided by the number of instances, as the metric."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      ]
+    },
+    {
+      "id": "q0041",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "注文が確定すると、在庫、請求、配送の3つのシステムがそれぞれ処理を始める。今は注文システムが3つを順番に呼び出しており、1つが止まると注文も止まる。どれかが停止していても、復旧した後に処理できるようにしたい。適切な構成はどれか。",
+        "en": "When an order is confirmed, the inventory, billing, and shipping systems each start processing. Today the order system calls the three in turn, and if one is down, orders stop. If a system is down, it should be able to process the orders after it recovers. Which design is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "1つの Amazon SQS キューに入れ、3つのシステムが同じキューから読み取る",
+            "en": "Put orders in one Amazon SQS queue that all three systems read from."
+          },
+          "explanation": {
+            "ja": "1つのメッセージは通常、1つの受信者が処理して削除するので、3つすべてには届かない。",
+            "en": "A message is normally processed and deleted by one consumer, so it does not reach all three."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon SNS トピックに発行し、システムごとの Amazon SQS キューに配信する",
+            "en": "Publish to an Amazon SNS topic that delivers to a separate Amazon SQS queue for each system."
+          },
+          "explanation": {
+            "ja": "正解。注文は1回の発行で済み、停止中のシステム宛てのメッセージはキューに残る。",
+            "en": "Correct. The order system publishes once, and messages for a stopped system wait in its queue."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon SNS トピックに発行し、担当者にメールで知らせて手作業で登録する",
+            "en": "Publish to an Amazon SNS topic that emails staff, who enter the orders manually."
+          },
+          "explanation": {
+            "ja": "手作業になり、システムの連携にならない。",
+            "en": "This is manual work, not system integration."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "注文システムの中で、3つの呼び出しを並列に実行し、全部の完了を待つ",
+            "en": "Run the three calls in parallel inside the order system and wait for all of them to finish."
+          },
+          "explanation": {
+            "ja": "待ち時間は短くなるが、1つが止まると注文も止まることは変わらない。",
+            "en": "This shortens the wait, but orders still stop when one system is down."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "SNS から複数の SQS キューに配信する形をファンアウトと呼ぶ。同じメッセージを、複数のシステムがそれぞれのペースで独立して処理できる。",
+        "en": "Delivering from SNS to multiple SQS queues is called fanout. Multiple systems can process the same message independently and at their own pace."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      ]
+    },
+    {
+      "id": "q0042",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "銀行のシステムが、口座への入金と出金の指示をキューで受け渡す。同じ口座の指示は送った順に処理し、同じ指示を二重にキューへ入れることは避けたい。違う口座どうしは並行して処理してよい。適切な構成はどれか。",
+        "en": "A banking system passes deposit and withdrawal instructions through a queue. Instructions for the same account must be processed in the order sent, and the same instruction must not be introduced into the queue twice. Different accounts can be processed in parallel. Which design is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon SQS の標準キューを使い、受信側の台数を1台に固定する",
+            "en": "Use an Amazon SQS standard queue and limit the consumers to a single server."
+          },
+          "explanation": {
+            "ja": "標準キューは順序を保証せず、同じメッセージが複数回届くこともある。",
+            "en": "Standard queues do not guarantee order and can deliver a message more than once."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon SQS の標準キューを使い、可視性タイムアウトを最大にする",
+            "en": "Use an Amazon SQS standard queue and set the visibility timeout to the maximum."
+          },
+          "explanation": {
+            "ja": "処理中のメッセージが再び見えるまでの時間が延びるだけで、順序は保証されない。",
+            "en": "This only delays when an in-process message reappears. It does not guarantee order."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon SQS の FIFO キューを使い、口座番号をメッセージグループ ID にする",
+            "en": "Use an Amazon SQS FIFO queue with the account number as the message group ID."
+          },
+          "explanation": {
+            "ja": "正解。グループの中では順序が守られ、別のグループは並行して処理できる。",
+            "en": "Correct. Order is preserved within a group, and different groups can be processed in parallel."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon SQS の FIFO キューを使い、全部の口座に同じグループ ID を付ける",
+            "en": "Use an Amazon SQS FIFO queue with the same message group ID for all accounts."
+          },
+          "explanation": {
+            "ja": "順序は守られるが、すべての口座が1列で処理され、並行処理ができない。",
+            "en": "Order is preserved, but all accounts are processed in a single line with no parallelism."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "FIFO キューは、メッセージグループの中で順序を守り、重複排除の期間内に同じメッセージが再び送られてもキューに入れない。順序を守りたい単位をグループ ID にすると、並行処理もできる。",
+        "en": "FIFO queues preserve order within a message group and do not introduce duplicates sent within the deduplication interval. Using the unit that needs ordering as the group ID also allows parallel processing."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html"
+      ]
+    },
+    {
+      "id": "q0043",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "Amazon SQS の標準キューから動画の変換依頼を取り出して処理している。1件の処理には約5分かかる。可視性タイムアウトは30秒のままで、同じ動画が何度も変換されている。最も適切な対応はどれか。",
+        "en": "An application takes video conversion requests from an Amazon SQS standard queue. Each one takes about 5 minutes. The visibility timeout is still 30 seconds, and the same video is converted several times. What is the most appropriate fix?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "可視性タイムアウトを、処理にかかる時間より長くする",
+            "en": "Set the visibility timeout longer than the processing time."
+          },
+          "explanation": {
+            "ja": "正解。処理中のメッセージが、ほかの受信者に再び見えることを防げる。",
+            "en": "Correct. This keeps an in-process message from becoming visible to other consumers."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "メッセージの保持期間を、今より長い14日にする",
+            "en": "Extend the message retention period to 14 days."
+          },
+          "explanation": {
+            "ja": "保持期間は未処理のメッセージを残しておく期間で、二重の処理とは関係しない。",
+            "en": "The retention period is how long unprocessed messages are kept. It is unrelated to duplicate processing."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "受信する前に、ロングポーリングを有効にする",
+            "en": "Enable long polling before receiving messages."
+          },
+          "explanation": {
+            "ja": "空の応答を減らす機能で、処理中のメッセージの再表示は防げない。",
+            "en": "This reduces empty responses. It does not stop in-process messages from reappearing."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "変換用サーバーの台数を増やして、処理を早く終わらせる",
+            "en": "Add more conversion servers to finish processing sooner."
+          },
+          "explanation": {
+            "ja": "1件の処理時間は変わらず、30秒後に別のサーバーが同じ依頼を受け取ってしまう。",
+            "en": "The time per video does not change, and another server would still receive the same request after 30 seconds."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "受信したメッセージは、可視性タイムアウトの間だけほかの受信者から見えなくなる。その間に処理して削除しないと、再び受信される。処理時間が読めないときは、処理の途中で延長する。",
+        "en": "A received message is hidden from other consumers only during the visibility timeout. If it is not processed and deleted in that time, it can be received again. When processing time is hard to predict, extend the timeout during processing."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+      ]
+    },
+    {
+      "id": "q0044",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "Amazon SQS のキューで受けた依頼の一部に、形式の壊れたものが混ざっている。壊れた依頼は何度処理しても失敗し、キューに戻り続けている。正常な依頼の処理を妨げず、壊れた依頼を後から調べられるようにする方法はどれか。",
+        "en": "Some requests in an Amazon SQS queue are malformed. They fail every time and keep returning to the queue. How can the company keep them from interfering with valid requests and still examine them later?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "処理に失敗したメッセージを、受信した側がすぐに削除する",
+            "en": "Have the consumer delete a message as soon as processing fails."
+          },
+          "explanation": {
+            "ja": "キューからはなくなるが、後から原因を調べられない。",
+            "en": "It leaves the queue, but you can no longer investigate the cause."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "可視性タイムアウトを0秒にして、失敗したメッセージをすぐに再処理する",
+            "en": "Set the visibility timeout to 0 seconds so that failed messages are retried at once."
+          },
+          "explanation": {
+            "ja": "壊れた依頼が休みなく再処理され、状況が悪くなる。",
+            "en": "Malformed requests would be retried constantly, making things worse."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "デッドレターキューを設定し、決めた回数を超えて失敗したメッセージを移す",
+            "en": "Configure a dead-letter queue that receives messages after a set number of failed attempts."
+          },
+          "explanation": {
+            "ja": "正解。maxReceiveCount を超えたメッセージが別のキューに分けられ、原因を調べられる。",
+            "en": "Correct. Messages that exceed maxReceiveCount move to a separate queue where you can investigate the cause."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "キューを FIFO キューに変更して、依頼を届いた順に処理する",
+            "en": "Switch to a FIFO queue and process the requests in the order they arrive."
+          },
+          "explanation": {
+            "ja": "壊れた依頼が失敗し続けると、同じグループの後ろの依頼が待たされる。",
+            "en": "If a malformed request keeps failing, later requests in the same group have to wait."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "デッドレターキューは、処理できなかったメッセージを分けて保管する。原因の調査に使え、直した後で元のキューに戻すこともできる。",
+        "en": "A dead-letter queue sets aside messages that could not be processed. It helps you investigate the cause, and you can move the messages back to the source queue after a fix."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      ]
+    },
+    {
+      "id": "q0045",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "多数の社内アプリケーションと外部の SaaS から出るイベントを、種類や内容に応じて、別々の処理に振り分けたい。送る側は受け取る側を知らなくてよく、受け取る側は後から増やせるようにしたい。最も適したサービスはどれか。",
+        "en": "A company wants to route events from many internal applications and external SaaS products to different processing based on their type and content. Senders should not need to know the receivers, and receivers can be added later. Which service is the best fit?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon EventBridge",
+            "en": "Amazon EventBridge"
+          },
+          "explanation": {
+            "ja": "正解。イベントバスが、SaaS を含む多くの発生元のイベントを、内容に基づいて必要な宛先に届ける。",
+            "en": "Correct. Its event buses take events from many sources, including SaaS, and deliver them to the right destinations based on content."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon Kinesis Data Streams",
+            "en": "Amazon Kinesis Data Streams"
+          },
+          "explanation": {
+            "ja": "大量のストリーミングデータを続けて取り込むサービスで、SaaS との連携や内容による振り分けは自分で作る。",
+            "en": "It continuously ingests large volumes of streaming data. You would have to build SaaS integration and content-based routing yourself."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon SQS",
+            "en": "Amazon SQS"
+          },
+          "explanation": {
+            "ja": "送信側と受信側をつなぐキューで、イベントの内容を見て複数の宛先に振り分けることはしない。",
+            "en": "It is a queue between senders and consumers. It does not route events to multiple destinations by content."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Step Functions",
+            "en": "AWS Step Functions"
+          },
+          "explanation": {
+            "ja": "決まった手順のワークフローを実行するサービスで、多くの発生元のイベントの振り分けには向かない。",
+            "en": "It runs workflows with defined steps and is not meant for routing events from many sources."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "EventBridge は、AWS のサービス、自作のアプリケーション、SaaS のイベントを受け取り、条件に合うものだけを宛先に届ける。送る側と受け取る側が互いを知らない、疎結合な構成を作れる。",
+        "en": "EventBridge receives events from AWS services, your own applications, and SaaS products, and delivers only the matching ones to each destination. Senders and receivers do not need to know about each other, which keeps the design loosely coupled."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html"
+      ]
+    },
+    {
+      "id": "q0046",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "保険の申し込みを、書類の確認、審査、担当者の承認、契約の登録という順で処理する。承認には数日かかることがある。途中で失敗した手順は再試行し、どこまで進んだかを目で確かめたい。自作のコードを最も減らせる方法はどれか。",
+        "en": "Insurance applications go through document checks, screening, staff approval, and contract registration, in that order. Approval can take several days. Failed steps should be retried, and staff should be able to see how far each application has progressed. Which approach minimizes custom code?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "承認が終わるまで、1つの通常の AWS Lambda 関数を実行したまま待たせる",
+            "en": "Keep one standard AWS Lambda function running until the approval is complete."
+          },
+          "explanation": {
+            "ja": "待つ間も実行時間に数えられるので、数日たつ前に上限に達して止まる。",
+            "en": "Waiting counts toward the run time, so the function reaches its limit long before several days pass."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "手順ごとに Amazon SQS のキューを作り、進み具合をデータベースに記録する",
+            "en": "Create an Amazon SQS queue for each step and record progress in a database."
+          },
+          "explanation": {
+            "ja": "疎結合にはなるが、進み具合の記録や再試行の管理を自分で作ることになる。",
+            "en": "This is loosely coupled, but you would have to build progress tracking and retry management yourself."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon EC2 の cron で、手順を進めるスクリプトを毎分実行する",
+            "en": "Use cron on Amazon EC2 to run a script every minute that advances the steps."
+          },
+          "explanation": {
+            "ja": "状態の管理もエラー処理も自作になり、サーバーの運用も必要になる。",
+            "en": "You would have to build state management and error handling and also operate a server."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Step Functions の標準ワークフローで、各手順と再試行を定義する",
+            "en": "Define the steps and retries in an AWS Step Functions Standard workflow."
+          },
+          "explanation": {
+            "ja": "正解。順序、再試行、人の承認の待機を定義でき、実行の状況を画面で確認できる。",
+            "en": "Correct. You can define order, retries, and waiting for human approval, and view execution progress visually."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Step Functions は、複数の手順をワークフローとしてつなぐサービスである。標準ワークフローは長時間の処理に向き、人の承認を待つ手順も入れられる。",
+        "en": "Step Functions connects multiple steps as a workflow. Standard workflows suit long-running processes and can include steps that wait for human approval."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+      ]
+    },
+    {
+      "id": "q0047",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "EC ショップの Web サーバーが、ログイン状態とカートの内容を各サーバーのメモリに保存している。Auto Scaling で台数が減ると、利用者がログアウトされ、カートも空になる。最も適切な対応はどれか。",
+        "en": "The web servers of an online shop keep login state and cart contents in each server's memory. When Auto Scaling removes servers, users are logged out and their carts are emptied. What is the most appropriate fix?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "ロードバランサーのスティッキーセッションを有効にし、同じサーバーに送り続ける",
+            "en": "Enable sticky sessions on the load balancer so that users stay on the same server."
+          },
+          "explanation": {
+            "ja": "そのサーバーが削除されると、セッションの情報も失われる。",
+            "en": "When that server is removed, its session data is still lost."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "セッションの情報を Amazon ElastiCache などの外部のデータストアに保存する",
+            "en": "Store session data in an external data store such as Amazon ElastiCache."
+          },
+          "explanation": {
+            "ja": "正解。サーバーがステートレスになり、どのサーバーが減っても情報が残る。",
+            "en": "Correct. The servers become stateless, and the data survives when any server is removed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Auto Scaling グループの最小台数と最大台数を同じ値にして、台数を固定する",
+            "en": "Set the Auto Scaling group's minimum and maximum size to the same value."
+          },
+          "explanation": {
+            "ja": "需要に合わせた増減ができなくなり、サーバーの故障時には情報が失われる。",
+            "en": "This gives up scaling with demand, and data is still lost if a server fails."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "各サーバーの EBS ボリュームに、セッションの情報を書き込む",
+            "en": "Write session data to each server's EBS volume."
+          },
+          "explanation": {
+            "ja": "ほかのサーバーからは読めず、別のサーバーに割り当てられた利用者の情報は引き継げない。",
+            "en": "Other servers cannot read it, so a user sent to another server loses the session."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "サーバーに状態を持たせない（ステートレスにする）と、台数を自由に増減できる。セッションは、ElastiCache や DynamoDB のように、どのサーバーからも使える場所に置く。",
+        "en": "Keeping no state on the servers (making them stateless) lets you add and remove them freely. Put session data where every server can reach it, such as ElastiCache or DynamoDB."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp06.html"
+      ]
+    },
+    {
+      "id": "q0048",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "新しい予約 API を作る。利用は昼に集中し、夜はほとんどない。データは予約 ID をキーにした単純な読み書きである。サーバーの管理をせず、使わない時間の費用も抑えたい。適切な構成はどれか。",
+        "en": "A company is building a new reservation API. Use peaks at midday and is almost zero at night. Data access is simple reads and writes by reservation ID. The company wants no servers to manage and low cost when idle. Which design is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Application Load Balancer、Amazon EC2、Amazon RDS を組み合わせる",
+            "en": "Combine an Application Load Balancer, Amazon EC2, and Amazon RDS."
+          },
+          "explanation": {
+            "ja": "EC2 の管理が必要で、夜もサーバーとデータベースの費用がかかる。",
+            "en": "EC2 must be managed, and servers and the database cost money at night too."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon API Gateway、AWS Lambda、Amazon DynamoDB を組み合わせる",
+            "en": "Combine Amazon API Gateway, AWS Lambda, and Amazon DynamoDB."
+          },
+          "explanation": {
+            "ja": "正解。どれもサーバーの管理がいらず、リクエストの量に応じて伸び縮みする。",
+            "en": "Correct. None of them requires server management, and they scale with the number of requests."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon API Gateway、Amazon EC2、Amazon Redshift を組み合わせる",
+            "en": "Combine Amazon API Gateway, Amazon EC2, and Amazon Redshift."
+          },
+          "explanation": {
+            "ja": "Redshift は分析用のデータウェアハウスで、1件ずつの読み書きには向かない。",
+            "en": "Redshift is a data warehouse for analytics and is not suited to single-item reads and writes."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon CloudFront、Amazon S3、Amazon Athena を組み合わせる",
+            "en": "Combine Amazon CloudFront, Amazon S3, and Amazon Athena."
+          },
+          "explanation": {
+            "ja": "Athena は S3 のデータを SQL で分析するサービスで、API のデータベースには向かない。",
+            "en": "Athena analyzes data in S3 with SQL and is not suited to being an API's database."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "API Gateway が HTTP のリクエストを受け、Lambda が処理し、DynamoDB が保存する構成は、サーバーレス API の基本の形である。需要の差が大きいほど利点が大きい。",
+        "en": "API Gateway receives HTTP requests, Lambda processes them, and DynamoDB stores the data. This is the basic serverless API pattern, and it pays off most when demand varies widely."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      ]
+    },
+    {
+      "id": "q0049",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "Docker コンテナで動くアプリケーションを AWS に移す。Kubernetes は使っておらず、少人数のチームなので、コンテナを動かすサーバーの OS の更新や台数の管理はしたくない。適切な構成はどれか。",
+        "en": "A company is moving an application that runs in Docker containers to AWS. It does not use Kubernetes, and its small team does not want to patch or scale the servers that host the containers. Which option is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon ECS を、自分で管理する Amazon EC2 で動かす",
+            "en": "Amazon ECS on self-managed Amazon EC2 instances"
+          },
+          "explanation": {
+            "ja": "コンテナは動くが、EC2 インスタンスの更新と台数の管理が残る。",
+            "en": "The containers run, but patching and scaling the EC2 instances remain."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon EC2 に Docker を入れて動かす",
+            "en": "Docker installed on Amazon EC2"
+          },
+          "explanation": {
+            "ja": "サーバーもコンテナの配置も、すべて自分で管理することになる。",
+            "en": "You would manage both the servers and container placement yourself."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon ECR にイメージを置いて動かす",
+            "en": "Running the images from Amazon ECR alone"
+          },
+          "explanation": {
+            "ja": "ECR はイメージを保管する場所で、コンテナを実行する機能はない。",
+            "en": "ECR stores images and does not run containers."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon ECS を AWS Fargate で動かす",
+            "en": "Amazon ECS on AWS Fargate"
+          },
+          "explanation": {
+            "ja": "正解。コンテナに必要な CPU とメモリを指定するだけで、サーバーの管理はいらない。",
+            "en": "Correct. You only specify the CPU and memory for the containers, with no servers to manage."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Fargate は、ECS や EKS のコンテナをサーバーの管理なしで動かす仕組みである。インスタンスタイプの選択やクラスターの台数の調整がいらない。",
+        "en": "Fargate runs ECS and EKS containers without server management. You do not choose instance types or adjust the size of a cluster."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      ]
+    },
+    {
+      "id": "q0050",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスで Kubernetes を自社運用している会社が、AWS に移行する。今のマニフェストはそのまま使う。コントロールプレーンの運用をなくし、ワーカーノードの用意と更新の手間も減らしたい。ノードのインスタンスタイプは自社で選ぶ。適切な構成はどれか。",
+        "en": "A company that runs its own Kubernetes on premises is migrating to AWS. It will keep using its current manifests. It wants to stop operating the control plane and reduce the work of provisioning and updating worker nodes, while still choosing the instance types. Which option is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon EKS のクラスターを作り、マネージド型ノードグループを使う",
+            "en": "Create an Amazon EKS cluster and use managed node groups."
+          },
+          "explanation": {
+            "ja": "正解。コントロールプレーンは AWS が管理し、ノードの作成、更新、終了も自動化される。",
+            "en": "Correct. AWS manages the control plane, and creating, updating, and terminating nodes is automated."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "EC2 に Kubernetes を導入し、ノードを Auto Scaling グループで増減する",
+            "en": "Install Kubernetes on EC2 and scale the nodes with an Auto Scaling group."
+          },
+          "explanation": {
+            "ja": "マニフェストは使えるが、コントロールプレーンの運用が自社に残る。",
+            "en": "The manifests work, but the company still operates the control plane."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon ECS のタスク定義に書き換えて、AWS Fargate で動かす",
+            "en": "Rewrite the manifests as Amazon ECS task definitions and run them on AWS Fargate."
+          },
+          "explanation": {
+            "ja": "サーバーの管理は減るが、ECS は Kubernetes のマニフェストをそのまま使えない。",
+            "en": "There are fewer servers to manage, but ECS cannot use Kubernetes manifests as they are."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon EKS Anywhere を導入し、今のデータセンターのサーバーで動かす",
+            "en": "Install Amazon EKS Anywhere and run it on servers in the current data center."
+          },
+          "explanation": {
+            "ja": "自社の設備で動かす製品で、クラスターの運用も自社の責任になる。",
+            "en": "It runs on the company's own infrastructure, and the company remains responsible for operating the cluster."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "EKS は標準の Kubernetes をマネージドで提供し、既存のマニフェストやツールを使える。マネージド型ノードグループは、ノードになる EC2 インスタンスの用意と更新を自動化する。",
+        "en": "EKS provides standard Kubernetes as a managed service, so existing manifests and tools work. Managed node groups automate provisioning and updating the EC2 instances that serve as nodes."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html",
+        "https://docs.aws.amazon.com/eks/latest/userguide/eks-deployment-options.html"
+      ]
+    },
+    {
+      "id": "q0051",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "1つのドメインで公開しているサービスを、商品（/products）と注文（/orders）のマイクロサービスに分けた。利用者の URL は変えずに、パスに応じて別々のコンテナ群に HTTP リクエストを送りたい。適切な構成はどれか。",
+        "en": "A service on a single domain has been split into microservices for products (/products) and orders (/orders). Without changing users' URLs, HTTP requests must go to different groups of containers based on the path. Which option is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Network Load Balancer の TCP リスナー",
+            "en": "A TCP listener on a Network Load Balancer"
+          },
+          "explanation": {
+            "ja": "レイヤー4で動くので、TCP リスナーは URL のパスを見て振り分けない。",
+            "en": "It works at layer 4, so a TCP listener does not route by URL path."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon Route 53 の加重ルーティング",
+            "en": "Weighted routing in Amazon Route 53"
+          },
+          "explanation": {
+            "ja": "DNS の応答を割合で分けるもので、URL のパスは区別できない。",
+            "en": "It splits DNS responses by proportion and cannot see URL paths."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Application Load Balancer のパスベースのルーティング",
+            "en": "Path-based routing on an Application Load Balancer"
+          },
+          "explanation": {
+            "ja": "正解。URL のパスを条件にして、別のターゲットグループに転送できる。",
+            "en": "Correct. It can forward to different target groups based on the URL path."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Gateway Load Balancer のエンドポイント",
+            "en": "A Gateway Load Balancer endpoint"
+          },
+          "explanation": {
+            "ja": "ファイアウォールなどの仮想アプライアンスに通信を通すためのものである。",
+            "en": "It is for passing traffic through virtual appliances such as firewalls."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "ALB はレイヤー7（HTTP/HTTPS）で動き、パス、ホスト名、ヘッダーなどを条件に転送先を選べる。1つのロードバランサーで複数のマイクロサービスを公開できる。",
+        "en": "An ALB works at layer 7 (HTTP/HTTPS) and can choose targets by path, host name, headers, and more. One load balancer can front multiple microservices."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+      ]
+    },
+    {
+      "id": "q0052",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "Amazon RDS for MySQL を使う業務システムで、月末の集計レポートの重い SELECT が、通常の注文処理を遅くしている。レポートのデータは数秒古くてもよい。注文処理への影響をなくす方法はどれか。",
+        "en": "A business system uses Amazon RDS for MySQL. At month end, heavy SELECT queries for reports slow down normal order processing. Report data can be a few seconds old. How can the company remove the impact on order processing?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "マルチ AZ DB インスタンス配置にし、スタンバイに問い合わせる",
+            "en": "Use a Multi-AZ DB instance deployment and query the standby."
+          },
+          "explanation": {
+            "ja": "この配置のスタンバイは切り替えのための待機用で、読み取りには使えない。",
+            "en": "The standby in this deployment is for failover and cannot serve reads."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "自動バックアップの保持期間を延ばし、月末に備える",
+            "en": "Extend the automated backup retention period before month end."
+          },
+          "explanation": {
+            "ja": "復元できる期間が延びるだけで、負荷は減らない。",
+            "en": "This only extends how far back you can restore. It does not reduce load."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ストレージの自動スケーリングを有効にし、空き容量を増やす",
+            "en": "Enable storage autoscaling to increase free space."
+          },
+          "explanation": {
+            "ja": "容量不足を防ぐ機能で、重い問い合わせの影響は減らない。",
+            "en": "This prevents running out of space and does not reduce the impact of heavy queries."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "リードレプリカを作り、レポートの問い合わせをそちらに送る",
+            "en": "Create a read replica and send the report queries to it."
+          },
+          "explanation": {
+            "ja": "正解。読み取りの負荷が、注文を処理するインスタンスから離れる。",
+            "en": "Correct. The read load moves away from the instance that processes orders."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "リードレプリカは非同期で複製される読み取り用のコピーで、レポートや読み取りの多い処理を分けるのに向く。複製の遅れがあるので、常に最新のデータが必要な処理には使わない。",
+        "en": "A read replica is an asynchronously replicated copy for reads. It suits reporting and read-heavy work. Because replication can lag, do not use it where the latest data is always required."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+      ]
+    },
+    {
+      "id": "q0053",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "東京リージョンの S3 に置いたニュースサイトの画像と CSS を、世界中の利用者が読む。遠い地域で表示が遅く、話題のニュースが出るとオリジンへのリクエストも急増する。両方を改善する方法はどれか。",
+        "en": "Users around the world read a news site whose images and CSS are stored in S3 in the Tokyo Region. Pages load slowly in distant regions, and requests to the origin spike when a story goes viral. Which approach improves both?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "S3 Transfer Acceleration を有効にし、専用の URL で画像を配信する",
+            "en": "Enable S3 Transfer Acceleration and serve the images from its dedicated URL."
+          },
+          "explanation": {
+            "ja": "S3 との長距離の転送を速くする機能で、キャッシュはしないのでオリジンへのリクエストは減らない。",
+            "en": "This speeds up long-distance transfers with S3 but does not cache, so origin requests are not reduced."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon CloudFront を前に置き、エッジロケーションでキャッシュする",
+            "en": "Put Amazon CloudFront in front and cache content at edge locations."
+          },
+          "explanation": {
+            "ja": "正解。利用者の近くから配信され、キャッシュで応えた分はオリジンに届かない。",
+            "en": "Correct. Content is delivered from near the user, and cached responses never reach the origin."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "東京リージョンで、より大きな Web サーバーから画像を配信する",
+            "en": "Serve the images from a larger web server in the Tokyo Region."
+          },
+          "explanation": {
+            "ja": "利用者との距離は変わらず、遠い地域での遅さは残る。",
+            "en": "The distance to users does not change, so distant regions stay slow."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "画像を S3 Glacier Flexible Retrieval に移し、取り出してから配信する",
+            "en": "Move the images to S3 Glacier Flexible Retrieval and restore them before delivery."
+          },
+          "explanation": {
+            "ja": "アーカイブ用で、取り出しに時間がかかるので配信には使えない。",
+            "en": "This is for archives, and retrieval takes time, so it cannot be used for delivery."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "CloudFront は、世界中のエッジロケーションにコンテンツをキャッシュして配信する。遅延を減らすと同時に、オリジンを急な負荷から守る。",
+        "en": "CloudFront caches and delivers content from edge locations around the world. It reduces latency and also protects the origin from sudden load."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      ]
+    },
+    {
+      "id": "q0054",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスの業務アプリケーションが、Apache ActiveMQ を介して JMS と AMQP でメッセージをやり取りしている。メッセージ処理のコードを書き換えずに AWS へ移し、ブローカーの運用の手間も減らしたい。適切な移行先はどれか。",
+        "en": "On-premises business applications exchange messages through Apache ActiveMQ using JMS and AMQP. The company wants to move to AWS without rewriting messaging code and to reduce the work of operating the broker. Which target is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon SQS",
+            "en": "Amazon SQS"
+          },
+          "explanation": {
+            "ja": "マネージドなキューだが独自の API を使うので、AMQP などを使うコードは書き換えが必要になる。",
+            "en": "It is a managed queue with its own API, so code that uses protocols such as AMQP would need changes."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon SNS",
+            "en": "Amazon SNS"
+          },
+          "explanation": {
+            "ja": "発行と購読のサービスで、AMQP のブローカーの代わりにはそのまま使えない。",
+            "en": "It is a publish/subscribe service and cannot directly replace an AMQP broker."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon MQ",
+            "en": "Amazon MQ"
+          },
+          "explanation": {
+            "ja": "正解。ActiveMQ と RabbitMQ のマネージドなブローカーで、今の API やプロトコルを使い続けられる。",
+            "en": "Correct. It is a managed broker for ActiveMQ and RabbitMQ, so existing APIs and protocols keep working."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon MSK",
+            "en": "Amazon MSK"
+          },
+          "explanation": {
+            "ja": "Apache Kafka のマネージドサービスで、ActiveMQ とは API もプロトコルも異なる。",
+            "en": "It is managed Apache Kafka, whose API and protocol differ from ActiveMQ."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "標準のプロトコルやブローカーに依存する既存のアプリケーションの移行には、Amazon MQ が向く。新しく作るアプリケーションなら、SQS や SNS が第一の候補になる。",
+        "en": "Amazon MQ suits migrating existing applications that depend on standard protocols or brokers. For new applications, SQS and SNS are the first choices."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+      ]
+    },
+    {
+      "id": "q0055",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "取引先の数十社が、毎日 SFTP で売上ファイルを送ってくる。今は自社で SFTP サーバーを運用している。取引先の手順を変えずに、サーバーの管理をやめ、ファイルを S3 に保存したい。適切な方法はどれか。",
+        "en": "Dozens of business partners send sales files by SFTP every day to a server the company operates. The company wants to stop managing the server and store the files in S3 without changing how partners send them. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Transfer Family で SFTP のエンドポイントを用意し、保存先を S3 にする",
+            "en": "Create an SFTP endpoint with AWS Transfer Family that stores files in S3."
+          },
+          "explanation": {
+            "ja": "正解。取引先は今の SFTP クライアントを使い続けられ、ファイルは S3 に直接入る。",
+            "en": "Correct. Partners keep their current SFTP clients, and files go directly into S3."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS DataSync のエージェントを取引先ごとに配り、S3 に同期してもらう",
+            "en": "Distribute an AWS DataSync agent to each partner and have them sync to S3."
+          },
+          "explanation": {
+            "ja": "取引先に新しい仕組みを入れてもらう必要があり、手順が変わる。",
+            "en": "Partners would have to install something new, which changes their process."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon EC2 に SFTP サーバーを作り、ファイルを定期的に S3 へコピーする",
+            "en": "Build an SFTP server on Amazon EC2 and copy files to S3 periodically."
+          },
+          "explanation": {
+            "ja": "手順は変わらないが、サーバーの管理が残る。",
+            "en": "The process stays the same, but there is still a server to manage."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "S3 の署名付き URL を毎日発行し、取引先にブラウザから送ってもらう",
+            "en": "Issue S3 presigned URLs daily and have partners upload from a browser."
+          },
+          "explanation": {
+            "ja": "SFTP が使えなくなり、取引先の手順が変わる。",
+            "en": "Partners could no longer use SFTP, which changes their process."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "Transfer Family は、SFTP、FTPS、FTP、AS2 などでのファイル転送をマネージドで提供し、S3 や EFS に保存する。",
+        "en": "Transfer Family provides managed file transfer over protocols such as SFTP, FTPS, FTP, and AS2, and stores files in S3 or EFS."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+      ]
+    },
+    {
+      "id": "q0056",
+      "sectionId": "loose-coupling",
+      "type": "single",
+      "question": {
+        "ja": "通販サイトに届く毎日数千件のレビューについて、好意的か否定的かを自動で判定し、問い合わせ窓口に知らせたい。社内に機械学習の専門家はいない。最も手早く始められる方法はどれか。",
+        "en": "An online store receives thousands of reviews a day. It wants to automatically determine whether each is positive or negative and notify its support desk. It has no machine learning specialists. Which approach gets started the fastest?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon SageMaker AI で、感情分析のモデルを一から学習させる",
+            "en": "Train a sentiment analysis model from scratch in Amazon SageMaker AI."
+          },
+          "explanation": {
+            "ja": "学習データの準備とモデルの運用が必要で、専門知識と時間がかかる。",
+            "en": "This requires preparing training data and operating a model, which takes expertise and time."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon Rekognition で、レビューの本文を分析する",
+            "en": "Analyze the review text with Amazon Rekognition."
+          },
+          "explanation": {
+            "ja": "画像と動画を分析するサービスで、文章の感情は判定しない。",
+            "en": "It analyzes images and videos, not the sentiment of text."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon Comprehend の感情分析を、AWS Lambda から呼び出す",
+            "en": "Call Amazon Comprehend sentiment analysis from AWS Lambda."
+          },
+          "explanation": {
+            "ja": "正解。学習済みの自然言語処理を API で使え、モデルを作る必要がない。",
+            "en": "Correct. It offers pretrained natural language processing through an API, so there is no model to build."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon Polly で、レビューの本文を分析する",
+            "en": "Analyze the review text with Amazon Polly."
+          },
+          "explanation": {
+            "ja": "文章を音声に変換するサービスである。",
+            "en": "It converts text into speech."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "目的に合ったマネージドな AI サービスを使うと、モデルを作らずに機能を加えられる。文章の分析は Comprehend、画像は Rekognition、音声の文字起こしは Transcribe、音声合成は Polly が担う。",
+        "en": "Purpose-built managed AI services let you add features without building models. Comprehend analyzes text, Rekognition handles images, Transcribe turns speech into text, and Polly synthesizes speech."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ]
+    },
+    {
+      "id": "q0057",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "Amazon RDS for PostgreSQL の DB インスタンスを1つのアベイラビリティーゾーン（AZ）で動かしている。AZ に障害が起きても、データを失わず、人の操作なしで数分以内に復旧させたい。最も手間の少ない方法はどれか。",
+        "en": "An Amazon RDS for PostgreSQL DB instance runs in a single Availability Zone (AZ). If the AZ fails, the database must recover within minutes, without data loss or manual action. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "マルチ AZ 配置に変更し、別の AZ にスタンバイを置く",
+            "en": "Convert to a Multi-AZ deployment with a standby in another AZ."
+          },
+          "explanation": {
+            "ja": "正解。同期で複製され、障害のときは自動でスタンバイに切り替わる。",
+            "en": "Correct. Data is replicated synchronously, and failover to the standby is automatic."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "別の AZ にリードレプリカを作り、障害のときに手動で昇格する",
+            "en": "Create a read replica in another AZ and promote it manually on failure."
+          },
+          "explanation": {
+            "ja": "非同期の複製なのでデータを失う可能性があり、人の操作も必要になる。",
+            "en": "Replication is asynchronous, so data could be lost, and manual action is needed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "自動バックアップを有効にし、障害のときに別の AZ に復元する",
+            "en": "Enable automated backups and restore to another AZ on failure."
+          },
+          "explanation": {
+            "ja": "復元には人の操作と時間が必要で、直前のデータを失う可能性がある。",
+            "en": "Restoring takes manual action and time, and the most recent data could be lost."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "DB インスタンスクラスを大きくし、障害を起きにくくする",
+            "en": "Use a larger DB instance class to make failures less likely."
+          },
+          "explanation": {
+            "ja": "性能は上がるが、1つの AZ に依存することは変わらない。",
+            "en": "Performance improves, but it still depends on a single AZ."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "マルチ AZ 配置は可用性のため、リードレプリカは読み取り性能のために使う。アプリケーションは同じエンドポイントを使い続けられる。",
+        "en": "Multi-AZ deployments are for availability, and read replicas are for read performance. Applications keep using the same endpoint after failover."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      ]
+    },
+    {
+      "id": "q0058",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "Application Load Balancer と Auto Scaling グループで Web サイトを動かしている。アプリケーションが固まって HTTP に応答しなくなっても、EC2 インスタンスは起動中のままなので、入れ替わらない。自動で入れ替わるようにする方法はどれか。",
+        "en": "A website runs behind an Application Load Balancer with an Auto Scaling group. When the application hangs and stops answering HTTP, the EC2 instance is still running, so it is not replaced. How can the company make replacement automatic?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Auto Scaling グループの希望する台数を、今の2倍に増やす",
+            "en": "Double the Auto Scaling group's desired capacity."
+          },
+          "explanation": {
+            "ja": "固まったインスタンスが残ることは変わらない。",
+            "en": "Hung instances would still remain in the group."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "EC2 インスタンスの詳細モニタリングを有効にし、指標を1分ごとに記録する",
+            "en": "Enable detailed monitoring on the EC2 instances at 1-minute intervals."
+          },
+          "explanation": {
+            "ja": "指標を細かく記録するだけで、入れ替えは起きない。",
+            "en": "This only records metrics more often. It does not trigger replacement."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ロードバランサーの登録解除の遅延を、短い時間に変更する",
+            "en": "Shorten the load balancer's deregistration delay."
+          },
+          "explanation": {
+            "ja": "切り離すときの待ち時間の設定で、異常の判定には関係しない。",
+            "en": "This is the wait time when removing a target and has nothing to do with detecting failures."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Auto Scaling グループで、ELB のヘルスチェックを有効にする",
+            "en": "Turn on Elastic Load Balancing health checks for the Auto Scaling group."
+          },
+          "explanation": {
+            "ja": "正解。ロードバランサーが異常と判定したインスタンスも、入れ替えの対象になる。",
+            "en": "Correct. Instances that the load balancer finds unhealthy are then replaced as well."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Auto Scaling は、既定では EC2 のステータスを基に異常を判定する。ELB のヘルスチェックも使うと、アプリケーションが応答しない状態も検知して入れ替えられる。",
+        "en": "By default, Auto Scaling judges health from EC2 status. Adding ELB health checks also detects and replaces instances whose application does not respond."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+      ]
+    },
+    {
+      "id": "q0059",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "3つの AZ のプライベートサブネットで動くサーバーが、1つの AZ に置いた1つのゾーン単位の NAT ゲートウェイから外部の API に接続している。その AZ で障害が起き、全サーバーが外部に接続できなくなった。再発を防ぐ構成はどれか。",
+        "en": "Servers in private subnets in three AZs reach external APIs through a single zonal NAT gateway in one AZ. A failure in that AZ cut off all servers from the outside. Which configuration prevents this from happening again?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "同じ AZ に NAT ゲートウェイをもう1つ置き、サブネットごとに使い分ける",
+            "en": "Add a second NAT gateway in the same AZ and split the subnets between them."
+          },
+          "explanation": {
+            "ja": "その AZ に障害が起きると、両方とも使えなくなる。",
+            "en": "If that AZ fails, both become unavailable."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "各 AZ に NAT ゲートウェイを置き、同じ AZ のものを使うようにルートを設定する",
+            "en": "Place a NAT gateway in each AZ and route each subnet to the one in its own AZ."
+          },
+          "explanation": {
+            "ja": "正解。1つの AZ の障害が、ほかの AZ の通信に影響しない。",
+            "en": "Correct. A failure in one AZ does not affect connectivity in the others."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "NAT ゲートウェイに、Elastic IP アドレスを追加で関連付ける",
+            "en": "Associate additional Elastic IP addresses with the NAT gateway."
+          },
+          "explanation": {
+            "ja": "同時接続数は増やせるが、AZ の障害には耐えられない。",
+            "en": "This raises the number of simultaneous connections but does not survive an AZ failure."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "NAT ゲートウェイのあるサブネットのネットワーク ACL で、全通信を許可する",
+            "en": "Allow all traffic in the network ACL of the NAT gateway's subnet."
+          },
+          "explanation": {
+            "ja": "通信の許可の設定で、AZ の障害とは関係しない。",
+            "en": "This is a traffic permission setting and is unrelated to AZ failures."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "ゾーン単位の NAT ゲートウェイは、1つの AZ の中でだけ冗長化されている。AZ ごとに置くと単一障害点をなくせる。複数の AZ に自動で広がる、リージョン単位の NAT ゲートウェイもある。",
+        "en": "A zonal NAT gateway is redundant only within its own AZ. Placing one in each AZ removes the single point of failure. There are also regional NAT gateways that expand across AZs automatically."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+      ]
+    },
+    {
+      "id": "q0060",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "災害対策として、別リージョンでの復旧を計画している。目標復旧時間（RTO）は数十分で、平常時の費用はできるだけ抑えたい。データベースは常に複製しておくが、アプリケーションのサーバーは災害のときに起動すればよい。この戦略はどれか。",
+        "en": "A company is planning disaster recovery in another Region. The recovery time objective (RTO) is tens of minutes, and cost in normal times should be low. The database is replicated continuously, but application servers can be started when a disaster occurs. Which strategy is this?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "バックアップと復元",
+            "en": "Backup and restore"
+          },
+          "explanation": {
+            "ja": "平常時に DR リージョンでデータベースを動かさず、復元から始めるので、復旧に時間がかかる。",
+            "en": "No database runs in the DR Region in normal times. Recovery starts with a restore, so it takes longer."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "パイロットライト",
+            "en": "Pilot light"
+          },
+          "explanation": {
+            "ja": "正解。データなどの中核だけを動かしておき、災害のときに残りを起動して広げる。",
+            "en": "Correct. Only the core, such as data, runs in normal times. The rest is started and scaled out during a disaster."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ウォームスタンバイ",
+            "en": "Warm standby"
+          },
+          "explanation": {
+            "ja": "縮小した構成のアプリケーションも平常時から動かしておくので、費用が増える。",
+            "en": "A scaled-down version of the application also runs in normal times, which costs more."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "マルチサイトのアクティブ/アクティブ",
+            "en": "Multi-site active/active"
+          },
+          "explanation": {
+            "ja": "両方のリージョンで常に本番の通信を処理するので、費用が最も高い。",
+            "en": "Both Regions always serve production traffic, which costs the most."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "パイロットライトは、追加の操作をしないとリクエストを処理できない。ウォームスタンバイは、縮小した規模ですぐに処理できる。必要な RTO と RPO、かけられる費用で選ぶ。",
+        "en": "Pilot light cannot process requests without additional action, while warm standby can handle traffic right away at reduced capacity. Choose based on the RTO, RPO, and budget you need."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      ]
+    },
+    {
+      "id": "q0061",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "予約サイトの災害対策で、別リージョンへ切り替えた直後から、縮小した規模でもリクエストを処理できることが求められた。その後、数分で本番の規模まで広げる。両方のリージョンで常に本番の通信を受けるほどの予算はない。適切な戦略はどれか。",
+        "en": "For disaster recovery, a booking site must be able to handle requests at reduced capacity immediately after switching to another Region, then scale to full size within minutes. The budget does not allow serving production traffic from both Regions at all times. Which strategy is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "パイロットライト",
+            "en": "Pilot light"
+          },
+          "explanation": {
+            "ja": "サーバーを起動するまでは、リクエストを処理できない。",
+            "en": "It cannot process requests until the servers are started."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "バックアップと復元",
+            "en": "Backup and restore"
+          },
+          "explanation": {
+            "ja": "環境の作成とデータの復元から始めるので、直後には処理できない。",
+            "en": "It starts with building the environment and restoring data, so it cannot serve requests immediately."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "マルチサイトのアクティブ/アクティブ",
+            "en": "Multi-site active/active"
+          },
+          "explanation": {
+            "ja": "条件は満たすが、常に両方で本番の通信を処理するので予算に合わない。",
+            "en": "It meets the technical needs but always serves production traffic in both Regions, which exceeds the budget."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ウォームスタンバイ",
+            "en": "Warm standby"
+          },
+          "explanation": {
+            "ja": "正解。縮小した完全な構成を常に動かしておくので、切り替えの直後から処理できる。",
+            "en": "Correct. A complete but scaled-down environment is always running, so it can serve requests right after the switch."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "ウォームスタンバイでは、DR リージョンにすべての部品が動いており、切り替えの後は規模を広げるだけで済む。パイロットライトより費用は高いが、復旧は速い。",
+        "en": "With warm standby, every component is already running in the DR Region, and you only need to scale up after the switch. It costs more than pilot light but recovers faster."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      ]
+    },
+    {
+      "id": "q0062",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "社内の文書管理システムの災害対策を決める。リージョン全体が止まった場合、復旧は24時間以内、失ってよいデータは最大で1日分である。平常時の費用を最も抑えられる方法はどれか。",
+        "en": "A company is choosing disaster recovery for an internal document system. If an entire Region goes down, recovery within 24 hours and up to 1 day of data loss are acceptable. Which approach has the lowest cost in normal times?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "毎日のバックアップを別リージョンにコピーし、災害のときに環境を作って復元する",
+            "en": "Copy daily backups to another Region, then build the environment with CloudFormation and restore during a disaster."
+          },
+          "explanation": {
+            "ja": "正解。平常時の費用は、主にバックアップの保管分だけで済む。",
+            "en": "Correct. In normal times, the cost is mainly backup storage."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "別リージョンに縮小した環境を常に動かし、データベースを複製し続けて、災害のときに規模を広げる",
+            "en": "Keep a scaled-down environment running in another Region with continuous replication, and scale it up during a disaster."
+          },
+          "explanation": {
+            "ja": "復旧は速いが、求められる以上の費用がかかる。",
+            "en": "Recovery is fast, but it costs more than the requirements justify."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "別リージョンに同じ規模の環境を作り、両方で利用者のリクエストを処理する",
+            "en": "Build an environment of the same size in another Region and serve users from both."
+          },
+          "explanation": {
+            "ja": "最も速く復旧できるが、費用も最も高い。",
+            "en": "This recovers fastest but costs the most."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "同じリージョンの別の AZ に、毎日のバックアップを復元しておく",
+            "en": "Restore the daily backup to another AZ in the same Region every day."
+          },
+          "explanation": {
+            "ja": "リージョン全体が止まると、この環境も使えない。",
+            "en": "If the entire Region goes down, this environment is unavailable too."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "RTO と RPO に余裕があるときは、バックアップと復元が最も安い。環境をコード（IaC）で作れるようにしておくと、復旧を速く確実にできる。",
+        "en": "When RTO and RPO are relaxed, backup and restore costs the least. Defining the environment as code (IaC) makes recovery faster and more reliable."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      ]
+    },
+    {
+      "id": "q0063",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "世界中で遊ばれるゲームが、プレイヤーの情報を Amazon DynamoDB に保存している。東京とバージニア北部の両方のリージョンで読み書きし、片方のリージョンが止まっても、もう片方で続けたい。適切な方法はどれか。",
+        "en": "A game played worldwide stores player data in Amazon DynamoDB. It must read and write in both the Tokyo and N. Virginia Regions and keep running in one if the other fails. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "DynamoDB のポイントインタイムリカバリを、両方のリージョンで有効にする",
+            "en": "Enable DynamoDB point-in-time recovery in both Regions."
+          },
+          "explanation": {
+            "ja": "過去の時点に復元する機能で、リージョン間の複製はしない。",
+            "en": "This restores to an earlier point in time. It does not replicate between Regions."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "DynamoDB Accelerator（DAX）のクラスターを、両方のリージョンに置く",
+            "en": "Place a DynamoDB Accelerator (DAX) cluster in both Regions."
+          },
+          "explanation": {
+            "ja": "読み取りを速くするキャッシュで、テーブルは1つのリージョンのままである。",
+            "en": "DAX is a cache that speeds up reads. The table would still be in a single Region."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "DynamoDB グローバルテーブルを使い、両方のリージョンにレプリカを置く",
+            "en": "Use DynamoDB global tables with a replica in both Regions."
+          },
+          "explanation": {
+            "ja": "正解。どのレプリカにも書き込め、変更はほかのリージョンに自動で複製される。",
+            "en": "Correct. You can write to any replica, and changes replicate to the other Region automatically."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "テーブルのバックアップを毎時間作り、もう片方のリージョンに復元する",
+            "en": "Back up the table every hour and restore it in the other Region."
+          },
+          "explanation": {
+            "ja": "最大で1時間分の変更が失われ、両方での同時の書き込みもできない。",
+            "en": "Up to an hour of changes could be lost, and writing in both Regions at once is not possible."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "グローバルテーブルは、複数リージョンのどこでも読み書きできる、マルチアクティブのデータベースである。利用者に近いリージョンで処理でき、リージョン障害にも強い。",
+        "en": "Global tables are a multi-active database that you can read and write in any of multiple Regions. Requests are handled near users, and the design tolerates Region failures."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+      ]
+    },
+    {
+      "id": "q0064",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "Amazon Aurora MySQL を使う決済システムに、リージョン障害への備えが必要になった。失うデータは数秒以内、復旧は数分で済ませたい。別リージョンでの低遅延の読み取りにも使いたい。適切な方法はどれか。",
+        "en": "A payment system on Amazon Aurora MySQL needs protection against a Region failure. Data loss must be within seconds and recovery within minutes. The company also wants low-latency reads in the other Region. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "同じリージョンの3つの AZ に、Aurora レプリカを追加する",
+            "en": "Add Aurora Replicas in three AZs of the same Region."
+          },
+          "explanation": {
+            "ja": "AZ の障害には強いが、リージョン全体の障害には備えられない。",
+            "en": "This tolerates AZ failures but not the failure of the whole Region."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "毎日のスナップショットを別リージョンにコピーし、障害のときに復元する",
+            "en": "Copy daily snapshots to another Region and restore them in a failure."
+          },
+          "explanation": {
+            "ja": "最大で1日分のデータを失う可能性があり、復元にも時間がかかる。",
+            "en": "Up to a day of data could be lost, and restoring takes time."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Aurora のバックトラックを有効にし、障害の前の時点に戻す",
+            "en": "Enable Aurora Backtrack and rewind to before the failure."
+          },
+          "explanation": {
+            "ja": "同じクラスターを過去の状態に戻す機能で、リージョン障害には使えない。",
+            "en": "This rewinds the same cluster to an earlier state and does not help in a Region failure."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Aurora Global Database で、別リージョンにセカンダリクラスターを置く",
+            "en": "Use Aurora Global Database with a secondary cluster in another Region."
+          },
+          "explanation": {
+            "ja": "正解。複製の遅れは通常1秒未満で、障害のときはセカンダリを昇格できる。",
+            "en": "Correct. Replication lag is typically under a second, and the secondary can be promoted in a failure."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Aurora Global Database は、専用の基盤でリージョン間の複製を行う。RPO は通常は秒単位、RTO は分単位で、セカンダリは読み取りにも使える。",
+        "en": "Aurora Global Database replicates across Regions on dedicated infrastructure. RPO is typically measured in seconds and RTO in minutes, and secondaries can also serve reads."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html"
+      ]
+    },
+    {
+      "id": "q0065",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "会社の Web サイトは、通常は ALB の背後のサーバーで動いている。サーバーがすべて応答しなくなったら、S3 に置いた「メンテナンス中」の静的ページに自動で切り替えたい。DNS で実現する方法はどれか。",
+        "en": "A company's website normally runs on servers behind an ALB. If all servers stop responding, traffic should automatically switch to a static \"under maintenance\" page in S3. How can this be done with DNS?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Route 53 の加重ルーティングで、ALB と S3 に半分ずつ振り分ける",
+            "en": "Use Route 53 weighted routing to split traffic evenly between the ALB and S3."
+          },
+          "explanation": {
+            "ja": "正常なときも、半分の利用者にメンテナンスのページが表示される。",
+            "en": "Half of the users would see the maintenance page even in normal times."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Route 53 のフェイルオーバールーティングで、S3 をセカンダリにする",
+            "en": "Use Route 53 failover routing with S3 as the secondary."
+          },
+          "explanation": {
+            "ja": "正解。プライマリが異常と判定されると、セカンダリの応答に切り替わる。",
+            "en": "Correct. When the primary is judged unhealthy, responses switch to the secondary."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Route 53 の位置情報ルーティングで、国ごとに ALB と S3 を分ける",
+            "en": "Use Route 53 geolocation routing to send different countries to the ALB and S3."
+          },
+          "explanation": {
+            "ja": "利用者の場所で分けるもので、障害による切り替えにはならない。",
+            "en": "This splits by user location and does not switch on failure."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Route 53 のシンプルルーティングで、障害のときに担当者がレコードを変える",
+            "en": "Use Route 53 simple routing and change the record manually on failure."
+          },
+          "explanation": {
+            "ja": "人の操作が必要で、自動で切り替えるという条件を満たさない。",
+            "en": "This needs manual action, so it is not automatic."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "フェイルオーバールーティングは、プライマリが正常な間はプライマリを、異常になるとセカンダリを返す。正常かどうかは、ヘルスチェックやエイリアスのターゲットの評価で判定する。",
+        "en": "Failover routing returns the primary while it is healthy and the secondary when it is not. Health is determined by health checks or by evaluating the alias target."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html"
+      ]
+    },
+    {
+      "id": "q0066",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "多数の接続を開くアプリケーションが、マルチ AZ の Amazon RDS for MySQL を使っている。データベースが切り替わるたびに接続エラーが長く続く。アプリケーションのコードをほとんど変えずに、切り替えの影響を減らす方法はどれか。",
+        "en": "An application that opens many connections uses a Multi-AZ Amazon RDS for MySQL database. Every failover causes a long period of connection errors. How can the company reduce the impact of failovers with almost no code changes?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "データベースの前に、Application Load Balancer を置く",
+            "en": "Put an Application Load Balancer in front of the database."
+          },
+          "explanation": {
+            "ja": "ALB は HTTP と HTTPS のためのもので、MySQL の接続は扱えない。",
+            "en": "An ALB is for HTTP and HTTPS and cannot handle MySQL connections."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "アプリケーションの接続先を、プライマリの IP アドレスに固定する",
+            "en": "Point the application to the primary's fixed IP address."
+          },
+          "explanation": {
+            "ja": "切り替えの後は別のインスタンスがプライマリになるので、つながらなくなる。",
+            "en": "After failover a different instance is primary, so connections would fail."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon RDS Proxy を間に置いて接続する",
+            "en": "Put Amazon RDS Proxy in between and point the application to the proxy."
+          },
+          "explanation": {
+            "ja": "正解。接続を保ったまま新しいプライマリへつなぎ直すので、切り替えの影響が小さくなる。",
+            "en": "Correct. It reconnects to the new primary while preserving application connections, so the impact is smaller."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "DB インスタンスの最大接続数を、パラメータグループで増やす",
+            "en": "Raise the maximum connections of the DB instance in its parameter group."
+          },
+          "explanation": {
+            "ja": "接続できる数が増えるだけで、切り替えのときのエラーは減らない。",
+            "en": "This only allows more connections and does not reduce errors during failover."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "RDS Proxy は接続をプールして使い回し、フェイルオーバーのときは新しい DB インスタンスへ自動でつなぎ直す。DNS の変更が広がるのを待たずに済む。",
+        "en": "RDS Proxy pools and reuses connections and automatically connects to the new DB instance during failover. Applications do not have to wait for DNS changes to propagate."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
+      ]
+    },
+    {
+      "id": "q0067",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "規制により、S3 に保存する医療記録の複製を、数百 km 以上離れた別のリージョンにも自動で保管することになった。新しく保存されるオブジェクトが対象である。最も手間の少ない方法はどれか。",
+        "en": "Regulations require that copies of medical records stored in S3 also be kept automatically in another Region hundreds of kilometers away. This applies to newly stored objects. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "両方のバケットでバージョニングを有効にし、クロスリージョンレプリケーションを設定する",
+            "en": "Enable versioning on both buckets and configure Cross-Region Replication."
+          },
+          "explanation": {
+            "ja": "正解。新しいオブジェクトが、別リージョンのバケットに自動で複製される。",
+            "en": "Correct. New objects are automatically replicated to the bucket in the other Region."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ストレージクラスを S3 標準にする。複数の AZ に保存されるので、条件を満たす",
+            "en": "Use the S3 Standard storage class, because it stores data in multiple AZs."
+          },
+          "explanation": {
+            "ja": "AZ は同じリージョンの中にあるので、別のリージョンには保管されない。",
+            "en": "AZs are within the same Region, so nothing is stored in another Region."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "EC2 で毎晩 AWS CLI の同期コマンドを実行し、別リージョンのバケットにコピーする",
+            "en": "Run an AWS CLI sync command on EC2 every night to copy to a bucket in another Region."
+          },
+          "explanation": {
+            "ja": "実現はできるが、サーバーとスクリプトの運用が必要になる。",
+            "en": "This works but requires operating a server and a script."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "S3 Transfer Acceleration を有効にし、別リージョンから読めるようにする",
+            "en": "Enable S3 Transfer Acceleration so that the data can be read from another Region."
+          },
+          "explanation": {
+            "ja": "転送を速くする機能で、複製は作らない。",
+            "en": "This speeds up transfers and does not create copies."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "S3 レプリケーションには、送信元と送信先の両方でバージョニングが必要である。設定する前からあるオブジェクトは、S3 バッチレプリケーションで複製する。",
+        "en": "S3 replication requires versioning on both the source and destination buckets. Use S3 Batch Replication for objects that existed before the configuration."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+      ]
+    },
+    {
+      "id": "q0068",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "ある Web サービスは、ピーク時に EC2 インスタンスが6台必要である。3つの AZ を使い、1つの AZ が止まった瞬間にも、新しいインスタンスの起動を待たずに6台を確保したい。この条件を満たし、台数が最も少ない構成はどれか。",
+        "en": "A web service needs 6 EC2 instances at peak. Using three AZs, it must still have 6 instances the moment one AZ fails, without waiting for new instances to launch. Which configuration meets this with the fewest instances?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "各 AZ に2台ずつ、合計6台",
+            "en": "2 instances in each AZ, 6 in total"
+          },
+          "explanation": {
+            "ja": "1つの AZ が止まると4台になり、不足する。",
+            "en": "If one AZ fails, only 4 remain, which is not enough."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "各 AZ に4台ずつ、合計12台",
+            "en": "4 instances in each AZ, 12 in total"
+          },
+          "explanation": {
+            "ja": "条件は満たすが、必要以上に台数が多い。",
+            "en": "This meets the requirement but uses more instances than needed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "各 AZ に3台ずつ、合計9台",
+            "en": "3 instances in each AZ, 9 in total"
+          },
+          "explanation": {
+            "ja": "正解。1つの AZ が止まっても、残りの2つの AZ に6台ある。",
+            "en": "Correct. If one AZ fails, 6 instances remain in the other two."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "各 AZ に6台ずつ、合計18台",
+            "en": "6 instances in each AZ, 18 in total"
+          },
+          "explanation": {
+            "ja": "条件は満たすが、2つの AZ が同時に止まることまで想定した台数になる。",
+            "en": "This meets the requirement but is sized for two AZs failing at once."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "障害が起きてから起動するのではなく、あらかじめ余裕を持たせておく考え方を静的安定性と呼ぶ。復旧が、新しいインスタンスを起動できるかどうかに左右されない。",
+        "en": "Provisioning spare capacity in advance, instead of launching it after a failure, is called static stability. Recovery does not depend on being able to launch new instances."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/static-stability.html"
+      ]
+    },
+    {
+      "id": "q0069",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "Auto Scaling グループの EC2 インスタンスに、担当者が個別にログインしてパッチを当てている。サーバーごとに設定がずれ、障害の原因になっている。サービスを止めずに、全サーバーを同じ状態に保つ方法はどれか。",
+        "en": "Staff log in to individual EC2 instances in an Auto Scaling group to apply patches. Configurations have drifted apart and are causing failures. How can the company keep all servers identical without stopping the service?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "パッチ済みの AMI を作り、インスタンスの更新機能で順に入れ替える",
+            "en": "Build a new patched AMI and replace instances gradually with an instance refresh."
+          },
+          "explanation": {
+            "ja": "正解。動いているサーバーは変更せず、同じイメージから作ったものに置き換える。",
+            "en": "Correct. Running servers are not modified. They are replaced with ones built from the same image."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "パッチの手順書を詳しくし、担当者が全サーバーで同じ作業をしたことを確認する",
+            "en": "Write more detailed patching instructions and verify that staff did the same work on every server."
+          },
+          "explanation": {
+            "ja": "手作業が残り、作業漏れや新しく起動したサーバーとのずれを防げない。",
+            "en": "Manual work remains, so missed steps and differences from newly launched servers are still possible."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "全サーバーを夜間に一度停止し、担当者がパッチを当ててから起動し直す",
+            "en": "Stop all servers at night, patch them, and start them again."
+          },
+          "explanation": {
+            "ja": "サービスが止まり、個別に変更する方法なのでずれも起こりうる。",
+            "en": "The service stops, and since servers are changed individually, drift is still possible."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Auto Scaling グループの最大台数を増やし、不調なサーバーの分を補う",
+            "en": "Increase the Auto Scaling group's maximum size to cover for faulty servers."
+          },
+          "explanation": {
+            "ja": "台数が増えるだけで、設定のずれはなくならない。",
+            "en": "This only adds capacity. It does not remove configuration drift."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "動いているサーバーを直接変更せず、新しいイメージのサーバーに入れ替える方法を、イミュータブルインフラストラクチャと呼ぶ。設定のずれを防ぎ、問題があれば前の版に戻しやすい。",
+        "en": "Replacing servers with ones built from a new image, instead of modifying running servers, is called immutable infrastructure. It prevents drift and makes it easier to roll back."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08-bp04.html"
+      ]
+    },
+    {
+      "id": "q0070",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "別リージョンにパイロットライトの DR 環境を用意した会社が、切り替えの訓練をした。CloudFormation で本番と同じ台数の EC2 インスタンスを起動しようとしたところ、途中で上限に達して失敗した。本番のリージョンでは起きたことがない。事前にしておくべきだったことはどれか。",
+        "en": "A company with a pilot light DR environment in another Region ran a failover drill. When CloudFormation tried to launch the same number of EC2 instances as production, it hit a limit and failed. This has never happened in the production Region. What should the company have done in advance?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "本番のリージョンのサービスクォータを、さらに引き上げておく",
+            "en": "Raise the service quotas in the production Region even further."
+          },
+          "explanation": {
+            "ja": "失敗したのは DR リージョンなので、本番側を変えても解決しない。",
+            "en": "The failure was in the DR Region, so changing production does not help."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "DR リージョンに、本番とは別の IAM ユーザーを作っておく",
+            "en": "Create separate IAM users for the DR Region."
+          },
+          "explanation": {
+            "ja": "IAM はグローバルなサービスで、インスタンスの台数の上限とは関係しない。",
+            "en": "IAM is a global service and is unrelated to instance limits."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "CloudFormation のテンプレートを、DR リージョン用に書き直しておく",
+            "en": "Rewrite the CloudFormation template for the DR Region."
+          },
+          "explanation": {
+            "ja": "テンプレートの書き方ではなく、アカウントの上限が原因である。",
+            "en": "The cause is the account's limit, not how the template is written."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "DR リージョンのサービスクォータを確認し、本番と同じ値まで引き上げておく",
+            "en": "Check the service quotas in the DR Region and raise them to match production."
+          },
+          "explanation": {
+            "ja": "正解。多くのクォータはリージョンごとに決まり、本番で引き上げた値は別リージョンに引き継がれない。",
+            "en": "Correct. Many quotas are set per Region, and increases in the production Region do not carry over."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "待機側の環境のクォータは、切り替えた後の規模で見積もる。平常時は使わないので気付きにくい。Service Quotas で確認と引き上げの申請ができる。",
+        "en": "Size quotas in a standby environment for the scale needed after failover. They are easy to overlook because the capacity is not used in normal times. You can check quotas and request increases in Service Quotas."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp02.html",
+        "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+      ]
+    },
+    {
+      "id": "q0071",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "API Gateway、複数の Lambda 関数、DynamoDB で作ったサービスで、ときどき応答が遅くなる。どの部分で時間がかかっているかを、1つのリクエストの流れに沿って調べたい。適切なサービスはどれか。",
+        "en": "A service built with API Gateway, several Lambda functions, and DynamoDB is sometimes slow. The team wants to follow a single request and see where the time is spent. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS CloudTrail",
+            "en": "AWS CloudTrail"
+          },
+          "explanation": {
+            "ja": "誰がどの API を呼び出したかの記録で、処理の所要時間の内訳は分からない。",
+            "en": "It records who called which API and does not break down processing time."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS X-Ray",
+            "en": "AWS X-Ray"
+          },
+          "explanation": {
+            "ja": "正解。リクエストの経路を追跡し、サービスごとの所要時間とエラーを示す。",
+            "en": "Correct. It traces the path of a request and shows the time and errors for each service."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Config",
+            "en": "AWS Config"
+          },
+          "explanation": {
+            "ja": "リソースの設定と変更の履歴を記録するサービスで、性能は調べられない。",
+            "en": "It records resource configurations and their changes. It does not analyze performance."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Health Dashboard",
+            "en": "AWS Health Dashboard"
+          },
+          "explanation": {
+            "ja": "AWS 側の障害や予定された変更を知らせるもので、自分のアプリケーションの処理は追跡しない。",
+            "en": "It reports AWS service events and planned changes. It does not trace your application's requests."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "X-Ray は、分散したアプリケーションのリクエストを追跡する。サービス間のつながりと、遅延やエラーが起きている場所を見つけられる。",
+        "en": "X-Ray traces requests through distributed applications. It shows how services connect and helps find where latency or errors occur."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      ]
+    },
+    {
+      "id": "q0072",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "運用担当者が、誤ったスクリプトで Amazon DynamoDB のテーブルの多くの項目を書き換えてしまった。今後は、誤操作の直前の状態に、秒単位の時刻を指定して戻せるようにしたい。適切な方法はどれか。",
+        "en": "An operator ran a faulty script that overwrote many items in an Amazon DynamoDB table. In the future, the company wants to restore the table to its state just before a mistake, specifying the time to the second. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "DynamoDB グローバルテーブルで、別リージョンに複製しておく",
+            "en": "Replicate to another Region with DynamoDB global tables."
+          },
+          "explanation": {
+            "ja": "誤った書き換えも複製されるので、元に戻す手段にはならない。",
+            "en": "Faulty writes are replicated too, so this is not a way to undo them."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ポイントインタイムリカバリ（PITR）を有効にしておく",
+            "en": "Enable point-in-time recovery (PITR)."
+          },
+          "explanation": {
+            "ja": "正解。最大35日前までの任意の時点の状態を、新しいテーブルに復元できる。",
+            "en": "Correct. You can restore any point within up to the last 35 days to a new table."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "毎週日曜日に、オンデマンドバックアップを取っておく",
+            "en": "Take an on-demand backup every Sunday."
+          },
+          "explanation": {
+            "ja": "バックアップの時点にしか戻せず、直前の状態にはできない。",
+            "en": "You can only return to the time of the backup, not to just before the mistake."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "テーブルの削除保護を有効にしておく",
+            "en": "Enable deletion protection on the table."
+          },
+          "explanation": {
+            "ja": "テーブルの削除を防ぐもので、項目の書き換えは防げない。",
+            "en": "This prevents the table from being deleted, not items from being overwritten."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "PITR は、テーブルの継続的なバックアップを自動で取り、秒単位の精度で復元できる。復元先は新しいテーブルになるので、アプリケーションの接続先の切り替えも考えておく。",
+        "en": "PITR takes continuous backups automatically and restores with per-second granularity. The restore creates a new table, so plan for switching the application to it."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html"
+      ]
+    },
+    {
+      "id": "q0073",
+      "sectionId": "high-availability",
+      "type": "single",
+      "question": {
+        "ja": "古い業務アプリケーションは、仕様上1台のサーバーでしか動かせず、改修もできない。データは共有ファイルシステムに置ける。サーバーや AZ に障害が起きても、人の操作なしで復旧させたい。費用も抑えられる方法はどれか。",
+        "en": "A legacy business application can run on only one server at a time and cannot be modified. Its data can be placed on a shared file system. It must recover from a server or AZ failure without manual action, at low cost. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "2つの AZ に1台ずつ置き、Application Load Balancer で両方にリクエストを振り分け続ける",
+            "en": "Run one server in each of two AZs and distribute requests to both with an Application Load Balancer."
+          },
+          "explanation": {
+            "ja": "同時に2台が動くことになり、1台でしか動かせない制約に反する。",
+            "en": "Two servers would run at once, which violates the single-server restriction."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "1台の大きな EC2 インスタンスに移し、データを EBS ボリュームに置いて毎日スナップショットを取る",
+            "en": "Move to one large EC2 instance with data on an EBS volume, and take a snapshot every day."
+          },
+          "explanation": {
+            "ja": "AZ の障害では、別の AZ への復元を人が行う必要がある。",
+            "en": "In an AZ failure, someone would have to restore it in another AZ."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "1台の EC2 インスタンスで動かし、CloudWatch アラームで障害を担当者に知らせる",
+            "en": "Run on one EC2 instance and notify staff of failures with a CloudWatch alarm."
+          },
+          "explanation": {
+            "ja": "知らせるだけで、復旧には人の操作が必要になる。",
+            "en": "This only sends a notification. Recovery still needs manual action."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "最小と最大が1台の Auto Scaling グループを複数の AZ に設定し、データを EFS に置く",
+            "en": "Use an Auto Scaling group across multiple AZs with a minimum and maximum of 1, and keep data on Amazon EFS."
+          },
+          "explanation": {
+            "ja": "正解。障害のときは別の AZ で新しい1台が起動し、同じデータを使える。",
+            "en": "Correct. After a failure, a new instance starts in another AZ and uses the same data."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Auto Scaling グループは、増減のためだけでなく、決めた台数を保つためにも使える。データを EFS のような複数の AZ で使える場所に置けば、改修できないアプリケーションの可用性も高められる。",
+        "en": "Auto Scaling groups can also maintain a fixed number of instances, not just scale. With data in a place available across AZs, such as EFS, you can improve the availability of applications that cannot be changed."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+        "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      ]
+    }
+  ]
+}

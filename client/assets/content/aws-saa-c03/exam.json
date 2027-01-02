@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "aws-saa-c03",
+  "code": "SAA-C03",
+  "vendor": "AWS",
+  "title": { "ja": "AWS認定ソリューションアーキテクト – アソシエイト", "en": "AWS Certified Solutions Architect – Associate" },
+  "languages": ["ja", "en"],
+  "questionFiles": [
+    "questions-secure.json",
+    "questions-resilient.json",
+    "questions-high-performing.json",
+    "questions-cost-optimized.json"
+  ],
+  "chapters": [
+    {
+      "id": "secure-architectures",
+      "title": { "ja": "セキュアなアーキテクチャの設計", "en": "Design Secure Architectures" },
+      "weight": 30,
+      "sections": [
+        { "id": "access-control", "title": { "ja": "アクセス管理", "en": "Access Management" } },
+        { "id": "workload-security", "title": { "ja": "ワークロードの保護", "en": "Workload Security" } },
+        { "id": "data-security", "title": { "ja": "データの保護", "en": "Data Security" } }
+      ]
+    },
+    {
+      "id": "resilient-architectures",
+      "title": { "ja": "弾力性に優れたアーキテクチャの設計", "en": "Design Resilient Architectures" },
+      "weight": 26,
+      "sections": [
+        { "id": "loose-coupling", "title": { "ja": "疎結合とスケーリング", "en": "Loose Coupling and Scaling" } },
+        { "id": "high-availability", "title": { "ja": "高可用性と耐障害性", "en": "High Availability and Fault Tolerance" } }
+      ]
+    },
+    {
+      "id": "high-performing-architectures",
+      "title": { "ja": "高性能なアーキテクチャの設計", "en": "Design High-Performing Architectures" },
+      "weight": 24,
+      "sections": [
+        { "id": "storage-performance", "title": { "ja": "ストレージの性能", "en": "Storage Performance" } },
+        { "id": "compute-performance", "title": { "ja": "コンピューティングの性能", "en": "Compute Performance" } },
+        { "id": "database-performance", "title": { "ja": "データベースの性能", "en": "Database Performance" } },
+        { "id": "network-performance", "title": { "ja": "ネットワークの性能", "en": "Network Performance" } },
+        { "id": "data-ingestion", "title": { "ja": "データの取り込みと変換", "en": "Data Ingestion and Transformation" } }
+      ]
+    },
+    {
+      "id": "cost-optimized-architectures",
+      "title": { "ja": "コストを最適化したアーキテクチャの設計", "en": "Design Cost-Optimized Architectures" },
+      "weight": 20,
+      "sections": [
+        { "id": "storage-cost", "title": { "ja": "ストレージのコスト", "en": "Storage Cost" } },
+        { "id": "compute-cost", "title": { "ja": "コンピューティングのコスト", "en": "Compute Cost" } },
+        { "id": "database-cost", "title": { "ja": "データベースのコスト", "en": "Database Cost" } },
+        { "id": "network-cost", "title": { "ja": "ネットワークのコスト", "en": "Network Cost" } }
+      ]
+    }
+  ]
+}
