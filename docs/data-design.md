@@ -92,11 +92,11 @@ assets/content/
 | 範囲 | 項目 |
 |---|---|
 | 試験ごと | 習熟度、解答履歴、間違えた問題、復習時期、ブックマーク（章バッジは習熟度から決まるので保存しない） |
-| アプリ全体 | 選択中の試験、言語、試験日（試験IDごと）。テーマは持たない |
+| アプリ全体 | 選択中の試験、言語、試験日（試験IDごと）、ストリーク。テーマは持たない |
 
-ストリークは、試験が1つの間は試験ごとの保存データに持つ（#5）。ジェムは廃止した。試験が増えたときにアプリ全体へ移すかは、そのときに決める。
+ストリークはアプリ全体で1つにし、独立したキー（`itcertexam.streak`）に持つ。どの試験の演習でも続き、学習履歴を削除しても残る（[design/7-exam-switching.md](design/7-exam-switching.md)）。ジェムは廃止した。
 
-保存キーには試験IDを含める（`itcertexam.progress.aws-clf-c02`）。解答履歴は件数が増えるので、別のキー（`itcertexam.history.aws-clf-c02`）に持つ（[design/3-answer-history.md](design/3-answer-history.md)）。保存データにもバージョン番号を持たせ、形式を変えるときに移行できるようにする。形式は [design/5-study-history-progress.md](design/5-study-history-progress.md)。言語と試験日は、学習データとは別の設定ドキュメント（キー `itcertexam.settings`、バージョン番号つき）に持ち、学習履歴を削除しても残す（[design/7-profile-tab.md](design/7-profile-tab.md)）。
+保存キーには試験IDを含める（`itcertexam.progress.aws-clf-c02`）。解答履歴は件数が増えるので、別のキー（`itcertexam.history.aws-clf-c02`）に持つ（[design/3-answer-history.md](design/3-answer-history.md)）。保存データにもバージョン番号を持たせ、形式を変えるときに移行できるようにする。形式は [design/5-study-history-progress.md](design/5-study-history-progress.md)。選択中の試験、言語、試験日は、学習データとは別の設定ドキュメント（キー `itcertexam.settings`、バージョン番号つき）に持ち、学習履歴を削除しても残す（[design/7-profile-tab.md](design/7-profile-tab.md)）。
 
 将来、有料層の模擬試験の結果と分析を足せるよう、項目の追加は版を上げて行う（ui.md 8章のマネタイズ方針。実装はしない）。
 
@@ -106,7 +106,7 @@ assets/content/
 |---|---|
 | `ContentRepository` | 試験一覧と、指定した試験の章・節・問題を読む |
 | `ProgressRepository` | 試験IDを指定して学習データを読み書きする |
-| `selectedExamProvider` | 選択中の試験ID |
+| `selectedExamIdProvider` | 選択中の試験ID |
 | 画面用の Provider | 選択中の試験に追従して内容と進捗を作り直す |
 
 - 画面は章と節の件数を固定せず、データから組み立てる。
@@ -115,7 +115,7 @@ assets/content/
 ## 5. 画面
 
 - 試験が1つの間は、切り替えのUIを表示しない。
-- 2つ以上になったら、ホームのヘッダーに試験名を出し、タップで切り替える（仮）。
+- 2つ以上になったら、ホームのヘッダーに試験名を出し、タップで開く試験選択画面で切り替える。初めて使う人には、起動時にも試験選択画面を出す（[design/7-exam-switching.md](design/7-exam-switching.md)）。
 - 表示言語の本文がない試験では、`languages` の先頭の言語で表示する。
 
 ## 6. 試験を追加する手順

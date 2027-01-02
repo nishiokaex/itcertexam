@@ -7,12 +7,14 @@ import 'progress_snapshot.dart';
 /// ホーム画面の表示内容。文字列は表示言語で解決済み。
 class HomeModel {
   const HomeModel({
+    required this.examId,
     required this.chapters,
     required this.continueEntry,
     required this.streak,
     required this.daysToExam,
   });
 
+  final String examId;
   final List<ChapterEntry> chapters;
 
   /// おすすめの節が無ければ null（続きからを出さない）。
@@ -91,6 +93,7 @@ HomeModel buildHomeModel(Exam exam, ProgressSnapshot progress, String lang) {
   ];
 
   return HomeModel(
+    examId: exam.id,
     chapters: chapters,
     continueEntry: activeChapter == null
         ? null

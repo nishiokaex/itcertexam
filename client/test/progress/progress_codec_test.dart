@@ -14,7 +14,6 @@ const _progress = ExamProgress(
   },
   wrongStreaks: {'q0003': 1, 'q0001': 0},
   bookmarkedQuestionIds: {'q0009', 'q0002'},
-  streak: StreakRecord(count: 3, lastDay: Day(2026, 12, 8)),
 );
 
 Map<String, dynamic> _valid() =>
@@ -35,8 +34,6 @@ void main() {
     expect(restored.sections['ec2']!.reviewFrom, isNull);
     expect(restored.wrongStreaks, {'q0001': 0, 'q0003': 1});
     expect(restored.bookmarkedQuestionIds, {'q0002', 'q0009'});
-    expect(restored.streak.count, 3);
-    expect(restored.streak.lastDay, const Day(2026, 12, 8));
     expect(encoded(restored), encoded(_progress));
   });
 
@@ -47,7 +44,7 @@ void main() {
       'mastery': 2,
       'reviewFrom': '2026-12-08',
     });
-    expect((json['streak'] as Map)['lastDay'], '2026-12-08');
+    expect(json.containsKey('streak'), isFalse, reason: '全試験で1つの保存データに持つ');
   });
 
   test('空のデータも往復できる', () {
@@ -57,8 +54,6 @@ void main() {
     expect(restored.sections, isEmpty);
     expect(restored.wrongStreaks, isEmpty);
     expect(restored.bookmarkedQuestionIds, isEmpty);
-    expect(restored.streak.count, 0);
-    expect(restored.streak.lastDay, isNull);
   });
 
   test('保存データが無い（null）なら空', () {
@@ -79,8 +74,46 @@ void main() {
     expect(restored.wrongStreaks, {'q0001': 0, 'q0003': 0});
     expect(restored.bookmarkedQuestionIds, isEmpty);
     expect(restored.sections['iam']!.mastery, 2);
-    expect(restored.streak.count, 3);
-    expect(jsonDecode(encoded(restored))['version'], 2);
+    expect(jsonDecode(encoded(restored))['version'], 3);
+  });
+
+  test('版2は、ストリークのほかをそのまま読む', () {
+    final json = _valid()
+      ..['version'] = 2
+      ..['streak'] = {'count': 3, 'lastDay': '2026-12-08'};
+    final restored = ProgressCodec.decode(jsonEncode(json));
+    expect(encoded(restored), encoded(_progress));
+  });
+
+  group('旧版のストリーク', () {
+    StreakRecord? read(Object? streak, {Object? version = 2}) =>
+        ProgressCodec.decodeLegacyStreak(
+          jsonEncode({'version': version, 'sections': {}, 'streak': streak}),
+        );
+
+    test('版1と版2から読む', () {
+      for (final version in [1, 2]) {
+        final streak = read({
+          'count': 3,
+          'lastDay': '2026-12-08',
+        }, version: version)!;
+        expect((streak.count, streak.lastDay), (3, const Day(2026, 12, 8)));
+      }
+      expect(read({'count': 0})!.lastDay, isNull);
+    });
+
+    test('版3、壊れたデータ、範囲外の値は無し', () {
+      expect(read({'count': 3, 'lastDay': '2026-12-08'}, version: 3), isNull);
+      expect(read(3), isNull);
+      expect(read({'count': -1}), isNull);
+      expect(read({'count': 1.5}), isNull);
+      for (final bad in ['2026-02-30', 'yesterday', 20261208]) {
+        expect(read({'count': 1, 'lastDay': bad}), isNull, reason: '$bad');
+      }
+      expect(ProgressCodec.decodeLegacyStreak(null), isNull);
+      expect(ProgressCodec.decodeLegacyStreak('{broken'), isNull);
+      expect(ProgressCodec.decodeLegacyStreak('[]'), isNull);
+    });
   });
 
   test('版1の壊れたデータは空', () {
@@ -93,7 +126,7 @@ void main() {
   });
 
   test('新しすぎる版や不明な版は空', () {
-    _expectEmpty({..._valid(), 'version': 3});
+    _expectEmpty({..._valid(), 'version': 4});
     _expectEmpty({..._valid(), 'version': 0});
     _expectEmpty({..._valid(), 'version': '2'});
     _expectEmpty(_valid()..remove('version'));
@@ -123,7 +156,6 @@ void main() {
       ..._valid(),
       'bookmarkedQuestionIds': [1],
     });
-    _expectEmpty({..._valid(), 'streak': 3});
     _expectEmpty({
       ..._valid(),
       'sections': {'a': 'x'},
@@ -134,23 +166,10 @@ void main() {
         'a': {'mastery': '1'},
       },
     });
-    _expectEmpty({
-      ..._valid(),
-      'streak': {'count': 1.5},
-    });
-    _expectEmpty({
-      ..._valid(),
-      'streak': {'count': 1, 'lastDay': 20261208},
-    });
   });
 
   test('必須の項目が無いと空', () {
-    for (final key in [
-      'sections',
-      'wrongStreaks',
-      'bookmarkedQuestionIds',
-      'streak',
-    ]) {
+    for (final key in ['sections', 'wrongStreaks', 'bookmarkedQuestionIds']) {
       _expectEmpty(_valid()..remove(key));
     }
   });
@@ -173,15 +192,7 @@ void main() {
         },
       });
     }
-    _expectEmpty({
-      ..._valid(),
-      'streak': {'count': -1},
-    });
     for (final bad in ['2026-02-30', '2026-13-01', '2026-1-1', 'yesterday']) {
-      _expectEmpty({
-        ..._valid(),
-        'streak': {'count': 1, 'lastDay': bad},
-      });
       _expectEmpty({
         ..._valid(),
         'sections': {
@@ -192,11 +203,8 @@ void main() {
   });
 
   test('未知の項目は無視して読む', () {
-    final json = _valid()
-      ..['mockExams'] = [1, 2]
-      ..['streak'] = {'count': 2, 'lastDay': '2026-12-08', 'best': 9};
+    final json = _valid()..['mockExams'] = [1, 2];
     final restored = ProgressCodec.decode(jsonEncode(json));
-    expect(restored.streak.count, 2);
     expect(restored.sections['iam']!.mastery, 2);
   });
 }

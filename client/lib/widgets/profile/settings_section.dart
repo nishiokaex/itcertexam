@@ -1,11 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/exam.dart';
 import '../../l10n/app_localizations.dart';
+import '../../providers/content_provider.dart';
 import '../../providers/progress_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/app_colors.dart';
+import '../option_row.dart';
 import 'section_heading.dart';
 
 /// 言語と学習履歴の削除。テーマは持たない（ダークテーマは初版に入れない）。
@@ -17,6 +20,7 @@ class SettingsSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final selected =
         ref.watch(settingsProvider).value?.language ?? AppLanguage.system;
+    final exam = ref.watch(examContentProvider).value?.exam;
     final labels = {
       AppLanguage.system: l10n.languageSystem,
       AppLanguage.ja: l10n.languageJa,
@@ -38,76 +42,45 @@ class SettingsSection extends ConsumerWidget {
           ),
         ),
         for (final language in AppLanguage.values)
-          _LanguageOption(
+          OptionRow(
             label: labels[language]!,
             selected: language == selected,
             onTap: () =>
                 ref.read(settingsProvider.notifier).setLanguage(language),
           ),
         const Divider(),
-        _DeleteHistoryRow(onTap: () => _confirmDelete(context, ref)),
+        _DeleteHistoryRow(
+          // 試験を読めていない間は、消す対象が決まらない。
+          onTap: exam == null ? null : () => _confirmDelete(context, ref, exam),
+        ),
       ],
     );
   }
 
-  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    Exam exam,
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => const _DeleteHistoryDialog(),
+      builder: (context) => _DeleteHistoryDialog(
+        examTitle: exam.title.resolve(lang, exam.languages),
+      ),
     );
     if (confirmed != true) return;
-    await ref.read(progressProvider.notifier).clear();
+    await ref.read(progressProvider(exam.id).notifier).clear();
     messenger.showSnackBar(SnackBar(content: Text(l10n.historyDeleted)));
   }
-}
-
-class _LanguageOption extends StatelessWidget {
-  const _LanguageOption({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    inMutuallyExclusiveGroup: true,
-    checked: selected,
-    child: InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-            if (selected)
-              const Icon(Icons.check, size: 24, color: AppColors.primary),
-          ],
-        ),
-      ),
-    ),
-  );
 }
 
 class _DeleteHistoryRow extends StatelessWidget {
   const _DeleteHistoryRow({required this.onTap});
 
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +129,9 @@ class _DeleteHistoryRow extends StatelessWidget {
 
 /// 削除の確認。赤は不正解だけに使うので、削除のボタンも青。
 class _DeleteHistoryDialog extends StatelessWidget {
-  const _DeleteHistoryDialog();
+  const _DeleteHistoryDialog({required this.examTitle});
+
+  final String examTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +155,7 @@ class _DeleteHistoryDialog extends StatelessWidget {
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
-      content: Text(l10n.historyDeleteBody),
+      content: Text(l10n.historyDeleteBody(examTitle)),
       contentTextStyle: textTheme.bodyMedium!.copyWith(
         fontSize: 14,
         color: AppColors.textPrimary,

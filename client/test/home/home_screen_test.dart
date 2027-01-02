@@ -63,6 +63,7 @@ void main() {
           const Day(2026, 12, 8),
         ),
       },
+      streak: seededStreak(const Day(2026, 12, 8)),
       overrides: [
         examContentProvider.overrideWith((ref) async => _realContent),
         clockProvider.overrideWithValue(() => now),
@@ -285,10 +286,9 @@ void main() {
     await pumpHome(
       tester,
       overrides: [
-        emptyContent(_exam),
-        currentExamProvider.overrideWith((ref) async {
+        examContentProvider.overrideWith((ref) async {
           if (calls++ == 0) throw Exception('load failed');
-          return _exam;
+          return ExamContent(exam: _exam, questions: const []);
         }),
         progressSnapshotProvider.overrideWith((ref) async => _progress),
       ],

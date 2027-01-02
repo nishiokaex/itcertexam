@@ -51,6 +51,7 @@ Future<void> _launch(
     settings: SettingsCodec.encode(
       AppSettings(examDates: {_realContent.exam.id: ?examDate}),
     ),
+    streak: seededStreak(Day.fromDateTime(fixedNow)),
   );
   await launchApp(
     tester,

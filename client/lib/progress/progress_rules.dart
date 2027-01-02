@@ -106,7 +106,6 @@ abstract final class ProgressRules {
       },
       wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
       bookmarkedQuestionIds: progress.bookmarkedQuestionIds,
-      streak: streakAfter(progress.streak, today),
     );
   }
 
@@ -132,17 +131,13 @@ abstract final class ProgressRules {
     return next;
   }
 
-  /// 復習の演習の結果。連続正解の回数とストリークを更新し、習熟度と基準日は変えない。
+  /// 復習の演習の結果。連続正解の回数だけ更新し、習熟度と基準日は変えない。
   static ExamProgress recordReview(
     ExamProgress progress, {
     required List<Answer> answers,
-    required Day today,
-  }) => answers.isEmpty
-      ? progress
-      : progress.copyWith(
-          wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
-          streak: streakAfter(progress.streak, today),
-        );
+  }) => progress.copyWith(
+    wrongStreaks: applyAnswers(progress.wrongStreaks, answers),
+  );
 
   /// 復習時期の節の演習の結果。[recordReview] に加えて、正答率が基準以上の節の
   /// 基準日を今日にする。習熟度は変えない。
@@ -155,7 +150,7 @@ abstract final class ProgressRules {
     for (final a in answers) {
       (bySection[a.item.question.sectionId] ??= []).add(a);
     }
-    return recordReview(progress, answers: answers, today: today).copyWith(
+    return recordReview(progress, answers: answers).copyWith(
       sections: {
         ...progress.sections,
         for (final MapEntry(key: id, value: group) in bySection.entries)
@@ -263,6 +258,7 @@ abstract final class ProgressRules {
     Exam exam,
     List<Question> questions,
     Day today, {
+    required StreakRecord streak,
     Day? examDate,
   }) => ProgressSnapshot(
     sections: {
@@ -274,7 +270,7 @@ abstract final class ProgressRules {
               reviewDue: isReviewDue(record, today),
             ),
     },
-    streak: activeStreak(progress.streak, today),
+    streak: activeStreak(streak, today),
     daysToExam: daysToExam(examDate, today),
     reviewQuestionCount: reviewQuestionCount(progress, questions, today),
   );

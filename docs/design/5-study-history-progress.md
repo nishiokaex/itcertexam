@@ -59,7 +59,7 @@ Issue: #5
 ```
 
 - `sections` のキーは節ID。無ければ未学習。`reviewFrom` は復習の基準日（`yyyy-MM-dd`、端末の暦の日付）。習熟度0なら無し。
-- `streak.lastDay` は最後に演習を終えた日。
+- `streak.lastDay` は最後に演習を終えた日。ストリークは、のちに全試験で1つの保存データへ移した（[7-exam-switching.md](7-exam-switching.md)）。
 - 日付は時刻を持たない `Day`（年月日）で持ち、日数の差は UTC の暦で数える（夏時間で1日がずれない）。
 
 ### 型

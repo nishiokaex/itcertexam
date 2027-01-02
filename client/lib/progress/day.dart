@@ -1,3 +1,9 @@
+import '../data/json_fields.dart';
+
+/// 保存データの日付の項目。無ければ null、日付でなければ [FormatException]。
+Day? readOptionalDay(JsonMap json, String key) =>
+    json.containsKey(key) ? Day.parse(readField<String>(json, key)) : null;
+
 /// 時刻を持たない暦の日付（端末の年月日）。
 class Day implements Comparable<Day> {
   const Day(this.year, this.month, this.day);

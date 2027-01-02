@@ -10,7 +10,15 @@ class ProgressStore {
 
   final SharedPreferencesAsync _preferences;
 
-  static String keyFor(String examId) => 'itcertexam.progress.$examId';
+  static const _keyPrefix = 'itcertexam.progress.';
+
+  static String keyFor(String examId) => '$_keyPrefix$examId';
+
+  /// 学習データを保存している全試験のキー。読めなければ投げる。
+  Future<List<String>> savedKeys() async => [
+    for (final key in await _preferences.getKeys())
+      if (key.startsWith(_keyPrefix)) key,
+  ];
 
   /// 読めなければ未学習として返す。投げない。
   Future<ExamProgress> load(String examId) async {

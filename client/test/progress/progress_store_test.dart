@@ -12,7 +12,6 @@ const _a = ExamProgress(
   sections: {'s1': SectionRecord(mastery: 3, reviewFrom: Day(2026, 12, 8))},
   wrongStreaks: {'q1': 0},
   bookmarkedQuestionIds: {'q2'},
-  streak: StreakRecord(count: 2, lastDay: Day(2026, 12, 8)),
 );
 const _b = ExamProgress(sections: {'s1': SectionRecord(mastery: 1)});
 
@@ -35,7 +34,6 @@ void main() {
   test('保存が無ければ未学習', () async {
     final progress = await _launch().load('never-saved');
     expect(progress.sections, isEmpty);
-    expect(progress.streak.count, 0);
   });
 
   test('試験IDごとに分かれる', () async {

@@ -366,10 +366,12 @@ void main() {
       expect(find.text('67%'), findsOneWidget);
     });
 
-    testWidgets('確認の文言に解答の記録とブックマークが含まれる（日英）', (tester) async {
+    testWidgets('確認の文言に試験名、解答の記録、ブックマークが含まれる（日英）', (tester) async {
       await pumpProfile(tester);
       await openDialog(tester);
+      expect(find.textContaining('「試験」の習熟度'), findsOneWidget);
       expect(find.textContaining('解答の記録、ブックマーク'), findsOneWidget);
+      expect(find.textContaining('ストリークと、試験日・言語の設定は残ります'), findsOneWidget);
 
       await pumpProfile(tester, deviceLanguage: 'en');
       await tester.tap(find.text('Delete study history'));
@@ -389,7 +391,7 @@ void main() {
       expect(raw, isNotNull);
     });
 
-    testWidgets('削除すると、ストリークと習熟度が初期状態に戻り、試験日と言語は残る', (tester) async {
+    testWidgets('削除すると、習熟度が初期状態に戻り、ストリーク、試験日、言語は残る', (tester) async {
       await pumpProfile(
         tester,
         settings: settingsJson(
@@ -408,7 +410,7 @@ void main() {
       expect(find.text('獲得済み'), findsNothing);
 
       await openTab(tester, 'ホーム');
-      expect(_headerText('0'), findsOneWidget);
+      expect(_headerText('3'), findsOneWidget);
       expect(_headerText('試験まで18日'), findsOneWidget);
       expect(find.text('67%'), findsNothing);
       expect(find.text('未開始'), findsNWidgets(3));
@@ -417,7 +419,7 @@ void main() {
       // 再起動しても初期状態のまま、設定は残る。
       await closeApp(tester);
       await launchApp(tester, overrides: profileOverrides());
-      expect(_headerText('0'), findsOneWidget);
+      expect(_headerText('3'), findsOneWidget);
       expect(_headerText('試験まで18日'), findsOneWidget);
       expect(find.text('未開始'), findsNWidgets(3));
     });

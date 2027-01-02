@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../home/home_model.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import 'exam_switcher.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.model});
@@ -26,6 +27,7 @@ class HomeHeader extends StatelessWidget {
                   color: AppColors.textPrimary,
                 ),
               ),
+              ExamSwitcher(examId: model.examId),
               if (model.daysToExam case final days?)
                 Text(
                   days == 0 ? l10n.examToday : l10n.daysToExam(days),
@@ -37,6 +39,7 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(width: 8),
         _Stat(
           icon: Icons.local_fire_department,
           color: AppColors.flame,

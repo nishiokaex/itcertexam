@@ -17,7 +17,7 @@ import '../preferences.dart';
 
 /// 実データの試験に、位置で決めた学習データを作る（節IDをテストに書かない）。
 /// 1章の先頭4節が習熟度3,3,2,1（バッジ獲得、復習時期は先）、2章の最初の節が
-/// 習熟度1で復習時期、ストリーク3。保存形式の文字列で返す。
+/// 習熟度1で復習時期。保存形式の文字列で返す。ストリークは [seededStreak]。
 String seededProgress(Exam exam, Day today) {
   const firstChapterMastery = [3, 3, 2, 1];
   final yesterday = Day.fromDateTime(
@@ -36,10 +36,18 @@ String seededProgress(Exam exam, Day today) {
           reviewFrom: yesterday,
         ),
       },
-      streak: StreakRecord(count: 3, lastDay: today),
     ),
   );
 }
+
+/// [seededProgress] とあわせて使う、今日まで3日のストリーク。
+StreakRecord seededStreak(Day today) => StreakRecord(count: 3, lastDay: today);
+
+/// 起動時の試験選択画面を出さない。判定は実データの一覧を読むので、testWidgets では
+/// 終わらない。
+final noExamSelection = needsExamSelectionProvider.overrideWith(
+  (ref) async => false,
+);
 
 /// 問題の無い試験データ。復習タブが試験データを読むので、ホームだけを差し替えるテストは
 /// これも渡す（実データの読み込みは testWidgets の中で終わらない）。
@@ -101,8 +109,9 @@ Future<void> pumpHome(
   double textScale = 1,
   double height = 1600,
   Map<String, String> saved = const {},
+  StreakRecord? streak,
 }) async {
-  useInMemoryPreferences(saved: saved);
+  useInMemoryPreferences(saved: saved, streak: streak);
   tester.view.physicalSize = Size(390, height);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -111,7 +120,7 @@ Future<void> pumpHome(
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: overrides,
+      overrides: [noExamSelection, ...overrides],
       retry: (_, _) => null,
       child: const App(),
     ),

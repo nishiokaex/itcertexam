@@ -22,11 +22,14 @@ class BookmarkEntry {
 /// 復習タブの入力。
 class ReviewModel {
   const ReviewModel({
+    required this.examId,
     required this.wrongCount,
     required this.dueCount,
     required this.totalCount,
     required this.bookmarks,
   });
+
+  final String examId;
 
   /// 区分ごとの件数は重ねて数える。
   final int wrongCount;
@@ -43,7 +46,7 @@ final reviewModelProvider = FutureProvider.family<ReviewModel, String>((
   lang,
 ) async {
   final content = await ref.watch(examContentProvider.future);
-  final progress = await ref.watch(progressProvider.future);
+  final progress = await ref.watch(progressProvider(content.exam.id).future);
   final today = Day.fromDateTime(ref.watch(clockProvider)());
   final languages = content.exam.languages;
   final sectionTitles = {
@@ -53,6 +56,7 @@ final reviewModelProvider = FutureProvider.family<ReviewModel, String>((
   };
   final questions = content.questions;
   return ReviewModel(
+    examId: content.exam.id,
     wrongCount: ProgressRules.wrongQuestions(progress, questions).length,
     dueCount: ProgressRules.dueQuestions(progress, questions, today).length,
     totalCount: ProgressRules.reviewQuestionCount(progress, questions, today),

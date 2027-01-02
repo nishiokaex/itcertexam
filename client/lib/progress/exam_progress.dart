@@ -11,6 +11,7 @@ class SectionRecord {
   final Day? reviewFrom;
 }
 
+/// 演習を続けた日数。全試験で1つ。
 class StreakRecord {
   const StreakRecord({this.count = 0, this.lastDay});
 
@@ -26,7 +27,6 @@ class ExamProgress {
     this.sections = const {},
     this.wrongStreaks = const {},
     this.bookmarkedQuestionIds = const {},
-    this.streak = const StreakRecord(),
   });
 
   static const empty = ExamProgress();
@@ -39,18 +39,15 @@ class ExamProgress {
 
   /// ブックマークした問題のID。試験データに無いIDも残す。
   final Set<String> bookmarkedQuestionIds;
-  final StreakRecord streak;
 
   ExamProgress copyWith({
     Map<String, SectionRecord>? sections,
     Map<String, int>? wrongStreaks,
     Set<String>? bookmarkedQuestionIds,
-    StreakRecord? streak,
   }) => ExamProgress(
     sections: sections ?? this.sections,
     wrongStreaks: wrongStreaks ?? this.wrongStreaks,
     bookmarkedQuestionIds: bookmarkedQuestionIds ?? this.bookmarkedQuestionIds,
-    streak: streak ?? this.streak,
   );
 
   Set<String> get wrongQuestionIds => wrongStreaks.keys.toSet();
