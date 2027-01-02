@@ -62,10 +62,12 @@ void main() {
     expect(errorsOfAllExams(checkChapterWeights), isEmpty);
   });
 
-  test('CLF-C02 の問題は選択肢が4件', () {
-    final clf = contents.singleWhere((c) => c.exam.id == 'aws-clf-c02');
-    for (final q in clf.questions) {
-      expect(q.choices, hasLength(4), reason: q.id);
-    }
-  });
+  for (final examId in ['aws-clf-c02', 'aws-saa-c03']) {
+    test('$examId の問題は選択肢が4件', () {
+      final content = contents.singleWhere((c) => c.exam.id == examId);
+      for (final q in content.questions) {
+        expect(q.choices, hasLength(4), reason: q.id);
+      }
+    });
+  }
 }

@@ -1,0 +1,2557 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q0001",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "ある会社が AWS アカウントを新しく作った。管理者は日常の作業もルートユーザーで行っており、ルートユーザーのアクセスキーをスクリプトで使っている。セキュリティのベストプラクティスに沿う対応はどれか。",
+        "en": "A company has just created an AWS account. The administrator does daily work as the root user and uses the root user's access key in scripts. Which action follows security best practices?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "ルートユーザーのアクセスキーを90日ごとに更新し、スクリプトでは新しいキーを使い続ける",
+            "en": "Rotate the root user's access key every 90 days and keep using the new key in the scripts."
+          },
+          "explanation": {
+            "ja": "更新しても、すべてを操作できる長期の認証情報が残る。ルートユーザーのアクセスキーは持たないことが推奨される。",
+            "en": "Rotation still leaves a long-term credential that can do anything. The recommendation is to have no root access keys."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ルートユーザーのパスワードを長くして、管理者チームの全員で共有する",
+            "en": "Set a longer root user password and share it with everyone on the administration team."
+          },
+          "explanation": {
+            "ja": "共有すると、誰が操作したかを追跡できない。ルートユーザーの認証情報は共有しない。",
+            "en": "Sharing makes it impossible to tell who did what. Root user credentials should not be shared."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ルートユーザーに最小権限の IAM ポリシーを付けて、操作を制限する",
+            "en": "Attach a least-privilege IAM policy to the root user to limit what it can do."
+          },
+          "explanation": {
+            "ja": "ルートユーザーに IAM ポリシーは付けられない。",
+            "en": "You cannot attach IAM policies to the root user."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ルートユーザーに MFA を設定してアクセスキーを削除し、日常の作業では使わない",
+            "en": "Enable MFA for the root user, delete its access keys, and stop using it for daily work."
+          },
+          "explanation": {
+            "ja": "正解。ルートユーザーは、ルートユーザーでしかできない作業に限って使う。MFA で保護し、アクセスキーは持たせない。",
+            "en": "Correct. The root user is reserved for tasks that only it can perform. Protect it with MFA and keep no access keys for it."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "ルートユーザーはアカウントのすべてを操作できる。MFA で保護し、アクセスキーを作らず、日常の作業には使わない。普段の操作は、IAM Identity Center などの一時的な認証情報で行う。",
+        "en": "The root user can do everything in the account. Protect it with MFA, do not create access keys for it, and do not use it for everyday tasks. Use temporary credentials, for example through IAM Identity Center, for daily work."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      ]
+    },
+    {
+      "id": "q0002",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "EC2 インスタンスで動くアプリケーションが、S3 バケットのファイルを読み書きする。今は IAM ユーザーのアクセスキーを設定ファイルに書いている。長期の認証情報をインスタンスに置かずに済む方法はどれか。",
+        "en": "An application on EC2 instances reads and writes files in an S3 bucket. It currently keeps an IAM user's access key in a configuration file. Which approach avoids storing long-term credentials on the instances?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "必要な S3 の権限だけを持つ IAM ロールを、インスタンスプロファイルでインスタンスに割り当てる",
+            "en": "Assign the instances an IAM role that has only the required S3 permissions, by using an instance profile."
+          },
+          "explanation": {
+            "ja": "正解。アプリケーションは、ロールが渡す一時的な認証情報で S3 を呼び出せる。",
+            "en": "Correct. The application calls S3 with the temporary credentials that the role supplies."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "アクセスキーを暗号化してから AMI に含め、起動時に復号する",
+            "en": "Encrypt the access key, include it in the AMI, and decrypt it at startup."
+          },
+          "explanation": {
+            "ja": "暗号化しても、長期の認証情報がインスタンスに残ることは変わらない。",
+            "en": "Even when encrypted, a long-term credential still resides on the instance."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "アクセスキーを EC2 のユーザーデータに書いておき、インスタンスの起動時に環境変数へ設定する",
+            "en": "Put the access key in EC2 user data and set it as an environment variable at launch."
+          },
+          "explanation": {
+            "ja": "ユーザーデータはインスタンスから読めるので、認証情報の保管には向かない。",
+            "en": "User data can be read from the instance, so it is not suitable for storing credentials."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "インスタンスのセキュリティグループに、S3 への書き込みを許可するルールを追加する",
+            "en": "Add a rule to the instances' security group that allows writes to S3."
+          },
+          "explanation": {
+            "ja": "セキュリティグループは通信を制御するもので、S3 の API の権限は与えない。",
+            "en": "Security groups control network traffic. They do not grant S3 API permissions."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "EC2 のアプリケーションには IAM ロールを使う。一時的な認証情報が自動で提供されるので、アクセスキーの配布や更新がいらない。",
+        "en": "Use an IAM role for applications on EC2. Temporary credentials are supplied automatically, so there are no access keys to distribute or rotate."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html"
+      ]
+    },
+    {
+      "id": "q0003",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "開発用アカウントの開発者が、本番用アカウントの特定の S3 バケットをときどき更新する必要がある。本番用アカウントに、開発者ごとの IAM ユーザーは作りたくない。適切な方法はどれか。",
+        "en": "Developers in a development account occasionally need to update a specific S3 bucket in the production account. The company does not want to create an IAM user for each developer in the production account. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "本番用アカウントに共有の IAM ユーザーを1つ作り、そのアクセスキーを開発者に配る",
+            "en": "Create one shared IAM user in the production account and give its access key to the developers."
+          },
+          "explanation": {
+            "ja": "長期の認証情報を共有することになり、誰が操作したかも分かりにくい。",
+            "en": "This shares a long-term credential and makes it hard to tell who performed an action."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "2つのアカウントの VPC をピアリング接続し、開発用アカウントから S3 にアクセスする",
+            "en": "Peer the VPCs of the two accounts and access S3 from the development account."
+          },
+          "explanation": {
+            "ja": "VPC ピアリングはネットワークをつなぐだけで、別アカウントのバケットを操作する権限は与えない。",
+            "en": "VPC peering only connects networks. It does not grant permission to another account's bucket."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "本番用アカウントに開発用アカウントを信頼する IAM ロールを作り、開発者がそのロールを引き受ける",
+            "en": "Create an IAM role in the production account that trusts the development account, and have developers assume it."
+          },
+          "explanation": {
+            "ja": "正解。信頼ポリシーで相手を、アクセス許可ポリシーでバケットを限定でき、開発者は一時的な認証情報で操作する。",
+            "en": "Correct. The trust policy limits who can assume it, the permissions policy limits access to the bucket, and developers work with temporary credentials."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "開発用アカウントの IAM グループに、本番用アカウントのバケットへの書き込みを許可するポリシーだけを付ける",
+            "en": "Attach only a policy that allows writes to the production bucket to an IAM group in the development account."
+          },
+          "explanation": {
+            "ja": "別アカウントのリソースには、所有する側の許可も必要である。自分のアカウントのポリシーだけでは足りない。",
+            "en": "Access to a resource in another account also requires permission from the owning account. A policy in your own account is not enough."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "アカウントをまたぐアクセスには IAM ロールを使う。本番側が信頼ポリシーで引き受けられる相手を決め、開発者は AWS STS から一時的な認証情報を受け取る。",
+        "en": "Use IAM roles for cross-account access. The production side decides in the trust policy who can assume the role, and developers receive temporary credentials from AWS STS."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
+      ]
+    },
+    {
+      "id": "q0004",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "外部の監視サービス会社に、自社の AWS アカウントの情報を読み取らせたい。この会社は多くの顧客のアカウントにも同じ仕組みでアクセスしている。別の顧客が自社のロールの ARN を使い、監視サービスを通じて自社の情報を見ることを防ぐ方法はどれか。",
+        "en": "A company wants to let an external monitoring vendor read information in its AWS account. The vendor accesses many customers' accounts in the same way. How can the company prevent another customer from using the company's role ARN to view its information through the vendor?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "ロールの名前を推測しにくい長い文字列にして、監視サービス会社の担当者だけに伝える",
+            "en": "Give the role a name that is hard to guess and tell it only to the vendor."
+          },
+          "explanation": {
+            "ja": "ロールの ARN は秘密の情報ではない。知られた時点で防げなくなる。",
+            "en": "A role ARN is not a secret. The protection fails as soon as someone learns it."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ロールの最大セッション時間を1時間に短縮する",
+            "en": "Shorten the role's maximum session duration to 1 hour."
+          },
+          "explanation": {
+            "ja": "セッションが短くなるだけで、誰の依頼でロールを引き受けるかは区別できない。",
+            "en": "This only shortens sessions. It does not distinguish on whose behalf the role is assumed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "監視サービス会社ごとに IAM ユーザーを作り、アクセスキーを渡す",
+            "en": "Create an IAM user for the vendor and hand over its access key."
+          },
+          "explanation": {
+            "ja": "長期の認証情報を社外に渡すことになる。第三者にはロールを使うのが推奨される。",
+            "en": "This gives a long-term credential to an outside party. Roles are recommended for third parties."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ロールの信頼ポリシーで、会社ごとに一意の外部 ID を条件に指定する",
+            "en": "In the role's trust policy, require the unique external ID that the vendor assigned to the company."
+          },
+          "explanation": {
+            "ja": "正解。監視サービス会社が自社のために動いているときだけ、ロールを引き受けられる。",
+            "en": "Correct. The role can be assumed only when the vendor is acting on the company's behalf."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "第三者が持つ権限を別の顧客に悪用される問題を「混乱した代理」と呼ぶ。外部 ID を信頼ポリシーの条件にすると、この問題を防げる。外部 ID はパスワードのような秘密ではなく、顧客ごとに一意であることが大切である。",
+        "en": "When another customer misuses the permissions a third party holds, it is called the confused deputy problem. Requiring an external ID in the trust policy prevents it. An external ID is not a secret like a password. What matters is that it is unique to each customer."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+      ]
+    },
+    {
+      "id": "q0005",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "AWS Organizations で30のメンバーアカウントを管理している。法令に対応するため、どのメンバーアカウントでも、承認した2つのリージョン以外でリソースを作れないようにしたい。各アカウントの管理者にも破れない制限にする方法はどれか。",
+        "en": "A company manages 30 member accounts in AWS Organizations. To meet regulations, no member account may create resources outside two approved Regions. Which approach enforces a limit that even each account's administrators cannot bypass?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "承認したリージョンだけを許可する IAM ポリシーを、各アカウントの管理者に作ってもらい、全員に付ける",
+            "en": "Ask each account's administrator to create an IAM policy that allows only the approved Regions."
+          },
+          "explanation": {
+            "ja": "管理者は自分のアカウントの IAM ポリシーを変更できるので、強制にならない。",
+            "en": "Administrators can change IAM policies in their own accounts, so this is not enforced."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "承認したリージョン以外での操作を拒否するサービスコントロールポリシー（SCP）を、組織に適用する",
+            "en": "Apply a service control policy (SCP) to the organization that denies actions outside the approved Regions."
+          },
+          "explanation": {
+            "ja": "正解。SCP は、ルートユーザーを含むメンバーアカウントの権限の上限を決める。",
+            "en": "Correct. An SCP sets the maximum permissions for member accounts, including their root users."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS CloudTrail で全リージョンの操作を記録し、違反を毎週確認する",
+            "en": "Record activity in all Regions with AWS CloudTrail and review violations weekly."
+          },
+          "explanation": {
+            "ja": "記録は後からの確認に役立つが、リソースの作成は防げない。",
+            "en": "Logs help with later review but do not prevent resources from being created."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "一括請求を有効にして、承認していないリージョンの請求を止める",
+            "en": "Turn on consolidated billing and stop charges for the unapproved Regions."
+          },
+          "explanation": {
+            "ja": "一括請求は支払いをまとめる機能で、リージョンの利用は制限しない。",
+            "en": "Consolidated billing combines payments. It does not restrict the use of Regions."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "SCP は、組織のメンバーアカウントで使える権限の上限を決める。SCP 自体は権限を与えないので、実際の操作には IAM ポリシーなどの許可も必要になる。管理アカウントのユーザーとロールには影響しない。",
+        "en": "SCPs set the maximum available permissions in an organization's member accounts. They do not grant permissions themselves, so an allow from IAM policies or similar is still needed. They do not affect users and roles in the management account."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      ]
+    },
+    {
+      "id": "q0006",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "事業部ごとに AWS アカウントを分けることにした会社が、今後50ほどのアカウントを作る。ログの集約、統制、新しいアカウントの作成手順を、ベストプラクティスに沿って、できるだけ自作せずに整えたい。適切なサービスはどれか。",
+        "en": "A company is giving each business unit its own AWS account and expects to create about 50 accounts. It wants log aggregation, governance controls, and account provisioning set up according to best practices with as little custom work as possible. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Resource Access Manager",
+            "en": "AWS Resource Access Manager"
+          },
+          "explanation": {
+            "ja": "サブネットなどのリソースをアカウント間で共有するサービスで、アカウントの作成や統制は行わない。",
+            "en": "It shares resources such as subnets between accounts. It does not create or govern accounts."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Systems Manager",
+            "en": "AWS Systems Manager"
+          },
+          "explanation": {
+            "ja": "サーバーなどの運用を管理するサービスで、複数アカウントの環境の土台は作らない。",
+            "en": "It helps operate servers and other resources. It does not build the foundation for a multi-account environment."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Control Tower",
+            "en": "AWS Control Tower"
+          },
+          "explanation": {
+            "ja": "正解。ランディングゾーンを構築し、コントロール（ガードレール）の適用と、Account Factory によるアカウント作成をまとめて行える。",
+            "en": "Correct. It sets up a landing zone, applies controls (guardrails), and provisions accounts through Account Factory."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Trusted Advisor",
+            "en": "AWS Trusted Advisor"
+          },
+          "explanation": {
+            "ja": "ベストプラクティスに基づく推奨を示すが、アカウントの作成や統制の仕組みは用意しない。",
+            "en": "It gives recommendations based on best practices but does not provision accounts or enforce governance."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "AWS Control Tower は、AWS Organizations、AWS Service Catalog、IAM Identity Center などを組み合わせて、複数アカウントの環境（ランディングゾーン）を用意し、継続して統制する。",
+        "en": "AWS Control Tower orchestrates services such as AWS Organizations, AWS Service Catalog, and IAM Identity Center to set up a multi-account environment (landing zone) and govern it on an ongoing basis."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      ]
+    },
+    {
+      "id": "q0007",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "社員の ID をオンプレミスの Active Directory で管理している会社が、20の AWS アカウントを使っている。社員が今の ID とパスワードで一度サインインすれば、許可されたアカウントに入れるようにしたい。運用の手間が最も少ない方法はどれか。",
+        "en": "A company manages employee identities in an on-premises Active Directory and uses 20 AWS accounts. Employees should sign in once with their existing credentials and reach the accounts they are allowed to use. Which approach requires the least operational effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "IAM Identity Center に Active Directory を接続し、許可セットを割り当てる",
+            "en": "Connect Active Directory to IAM Identity Center and assign permission sets."
+          },
+          "explanation": {
+            "ja": "正解。社員の ID を1か所で管理したまま、複数アカウントへのアクセスをまとめて割り当てられる。",
+            "en": "Correct. Identities stay in one place, and access to multiple accounts is assigned centrally."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "20のアカウントそれぞれに社員の IAM ユーザーを作り、同じパスワードを設定してもらう",
+            "en": "Create IAM users for employees in each of the 20 accounts and ask them to set the same password."
+          },
+          "explanation": {
+            "ja": "アカウントの数だけユーザーの管理が必要になり、退職時の削除漏れも起きやすい。",
+            "en": "User management multiplies by the number of accounts, and it is easy to miss removals when people leave."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon Cognito のユーザープールに社員を登録し、マネジメントコンソールにサインインしてもらう",
+            "en": "Register employees in an Amazon Cognito user pool and have them sign in to the AWS Management Console."
+          },
+          "explanation": {
+            "ja": "Cognito は主に、自分で作る Web やモバイルのアプリにサインイン機能を加えるサービスである。",
+            "en": "Cognito is mainly for adding sign-in to the web and mobile apps that you build."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "1つのアカウントに管理者権限の IAM ロールを作り、全社員に引き受けてもらう",
+            "en": "Create one IAM role with administrator permissions in a single account and have all employees assume it."
+          },
+          "explanation": {
+            "ja": "全員に過剰な権限を与えることになり、残りの19のアカウントへのアクセスも用意できない。",
+            "en": "This grants everyone excessive permissions and does not provide access to the other 19 accounts."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "IAM Identity Center は、社員が複数の AWS アカウントやアプリケーションに入るための窓口になる。自己管理の Active Directory は、AWS Directory Service の AD Connector や AWS Managed Microsoft AD を通じて接続できる。",
+        "en": "IAM Identity Center is the entry point for workforce access to multiple AWS accounts and applications. A self-managed Active Directory can be connected through AD Connector or AWS Managed Microsoft AD in AWS Directory Service."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-ad.html"
+      ]
+    },
+    {
+      "id": "q0008",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "ある IAM ユーザーには、すべての S3 バケットの読み取りを許可する IAM ポリシーが付いている。同じアカウントの給与バケットのバケットポリシーには、このユーザーの読み取りを Deny する記述がある。ユーザーが給与バケットのファイルを読もうとするとどうなるか。",
+        "en": "An IAM user has an IAM policy that allows reading all S3 buckets. In the same account, the bucket policy of the payroll bucket contains a statement that denies reads by this user. What happens when the user tries to read a file in the payroll bucket?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "許可される。IAM ポリシーは、リソースに付けたポリシーより常に優先される",
+            "en": "The request is allowed, because IAM policies take priority over policies attached to resources."
+          },
+          "explanation": {
+            "ja": "ポリシーの種類による優先はない。どこにあっても明示的な拒否が優先される。",
+            "en": "Policy type does not decide priority. An explicit deny wins wherever it appears."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "許可される。許可と拒否が1つずつあるときは、許可が優先される",
+            "en": "The request is allowed, because an allow wins when there is one allow and one deny."
+          },
+          "explanation": {
+            "ja": "数は関係しない。明示的な拒否が1つでもあれば拒否になる。",
+            "en": "The count does not matter. A single explicit deny results in denial."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "拒否される。明示的な拒否は、許可より優先される",
+            "en": "The request is denied, because an explicit deny in any policy overrides an allow."
+          },
+          "explanation": {
+            "ja": "正解。適用されるポリシーのどれかに Deny があれば、リクエストは拒否される。",
+            "en": "Correct. If any applicable policy contains a Deny for the request, the request is denied."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ポリシーの作成日で決まる。後から作ったほうのポリシーが有効になる",
+            "en": "It depends on the creation dates, because the most recently created policy takes effect."
+          },
+          "explanation": {
+            "ja": "評価の結果は、ポリシーを設定した順番に左右されない。",
+            "en": "The result of evaluation does not depend on when the policies were created."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "ポリシーの評価では、まず明示的な拒否が確認される。拒否がなく、許可があるときだけ操作できる。どちらもなければ暗黙的に拒否される。",
+        "en": "Policy evaluation checks for an explicit deny first. An action succeeds only if there is no deny and there is an allow. With neither, the request is implicitly denied."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_AccessPolicyLanguage_Interplay.html"
+      ]
+    },
+    {
+      "id": "q0009",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "開発チームに、Lambda 関数用の IAM ロールを自分たちで作れるようにしたい。ただし、開発者が自分の権限を超えるロールを作り、それを使って権限を広げることは防ぎたい。適切な方法はどれか。",
+        "en": "A company wants its developers to create IAM roles for Lambda functions on their own. It must prevent developers from creating roles more powerful than intended and using them to escalate their privileges. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "決められたアクセス許可の境界を付けることを条件に、ロールの作成を許可する",
+            "en": "Allow developers to create roles only on the condition that a specified permissions boundary is attached."
+          },
+          "explanation": {
+            "ja": "正解。作られたロールは、境界を超える権限を持てない。",
+            "en": "Correct. The roles they create cannot have permissions beyond the boundary."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "開発者に管理者権限を与え、作ったロールの一覧を毎月セキュリティ担当者に提出してもらう",
+            "en": "Give developers administrator permissions and have them submit a list of created roles each month."
+          },
+          "explanation": {
+            "ja": "権限を広げることを事前に防げず、最小権限にも反する。",
+            "en": "This does not prevent escalation in advance and violates least privilege."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ロール名の先頭に「dev-」を付けるという命名規則を、社内の手順書で決める",
+            "en": "Define a naming rule in internal documentation that role names must start with \"dev-\"."
+          },
+          "explanation": {
+            "ja": "名前を決めても、ロールに付ける権限の強さは制限できない。",
+            "en": "A naming rule does not limit how powerful the roles' permissions are."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "開発者の IAM ユーザーに MFA を必須にして、ロールの作成を許可する",
+            "en": "Require MFA for the developers' IAM users and allow them to create roles."
+          },
+          "explanation": {
+            "ja": "本人確認は強くなるが、作れるロールの権限は制限されない。",
+            "en": "This strengthens authentication but does not limit the permissions of the roles they create."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "アクセス許可の境界は、IAM ユーザーやロールが持てる権限の上限を決める。境界を付けることを条件にすれば、権限の管理を安全に任せられる。境界だけでは権限は与えられない。",
+        "en": "A permissions boundary sets the maximum permissions that an IAM user or role can have. By making the boundary a condition, you can delegate permission management safely. A boundary alone does not grant permissions."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      ]
+    },
+    {
+      "id": "q0010",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "AWS Organizations の組織に属するすべてのアカウントから、共有の S3 バケットを読めるようにしたい。アカウントは今後も増える。アカウントが増えてもポリシーを直さずに済み、組織の外からは読めない方法はどれか。",
+        "en": "All accounts in an AWS Organizations organization need to read a shared S3 bucket. More accounts will be added. Which approach requires no policy changes as accounts are added and blocks access from outside the organization?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "バケットポリシーの Principal に、全アカウントの ID を並べる",
+            "en": "List the IDs of all accounts in the Principal element of the bucket policy."
+          },
+          "explanation": {
+            "ja": "アカウントが増えるたびに、ポリシーを更新する必要がある。",
+            "en": "The policy must be updated every time an account is added."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "バケットポリシーの Principal を * にして、条件を付けずに読み取りを許可する",
+            "en": "Set Principal to * in the bucket policy and allow reads without any condition."
+          },
+          "explanation": {
+            "ja": "組織の外の誰でも読めるようになってしまう。",
+            "en": "This lets anyone outside the organization read the bucket."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "アカウントごとに専用のバケットを作り、共有バケットのオブジェクトを毎日コピーする",
+            "en": "Copy the objects and create a dedicated bucket for each account."
+          },
+          "explanation": {
+            "ja": "アカウントが増えるたびに作業が必要で、データの重複も増える。",
+            "en": "This requires work for each new account and duplicates data."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "バケットポリシーの条件で、aws:PrincipalOrgID に組織の ID を指定する",
+            "en": "Specify the organization ID for aws:PrincipalOrgID in a condition of the bucket policy."
+          },
+          "explanation": {
+            "ja": "正解。組織に加わったアカウントは、自動で条件を満たすようになる。",
+            "en": "Correct. Accounts that join the organization automatically satisfy the condition."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "aws:PrincipalOrgID は、リクエストした主体が属する組織の ID を比べる条件キーである。アカウント ID を列挙する代わりに使え、メンバーの増減に自動で追従する。",
+        "en": "aws:PrincipalOrgID is a condition key that compares the organization ID of the requesting principal. It replaces a list of account IDs and follows membership changes automatically."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+      ]
+    },
+    {
+      "id": "q0011",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "多くのプロジェクトが1つの AWS アカウントを共有している。社員には、自分のプロジェクトのリソースだけを操作させたい。プロジェクトは頻繁に増えるので、そのたびに IAM ポリシーを作り直すことは避けたい。適切な方法はどれか。",
+        "en": "Many projects share one AWS account. Employees should be able to work only with their own project's resources. Projects are added often, and the company wants to avoid creating new IAM policies each time. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "プロジェクトごとに IAM グループを分け、リソースの ARN を列挙した IAM ポリシーを付ける",
+            "en": "Create an IAM policy for each project that lists the ARNs of its resources."
+          },
+          "explanation": {
+            "ja": "プロジェクトやリソースが増えるたびに、ポリシーの追加と更新が必要になる。",
+            "en": "Policies must be added and updated whenever projects or resources are added."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "IAM ロールとリソースの project タグが一致する操作だけを、ポリシーで許可する",
+            "en": "Tag IAM roles and resources with a project tag, and allow actions only when the two values match."
+          },
+          "explanation": {
+            "ja": "正解。タグで判断する属性ベースのアクセス制御（ABAC）なら、同じポリシーを新しいプロジェクトにも使える。",
+            "en": "Correct. With attribute-based access control (ABAC), the same policy works for new projects."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "全社員を1つの IAM グループに入れ、全リソースの操作を許可する",
+            "en": "Put all employees in one IAM group and allow actions on all resources."
+          },
+          "explanation": {
+            "ja": "ほかのプロジェクトのリソースも操作できてしまう。",
+            "en": "Employees could also work with other projects' resources."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "プロジェクトごとにセキュリティグループを分け、社員の IP アドレスを登録する",
+            "en": "Use a separate security group per project and register employees' IP addresses."
+          },
+          "explanation": {
+            "ja": "セキュリティグループは通信の制御に使うもので、AWS のリソースを操作する権限は分けられない。",
+            "en": "Security groups control network traffic. They cannot separate permissions to manage AWS resources."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "ABAC は、タグなどの属性に基づいて権限を決める。新しいリソースには正しいタグを付けるだけでよく、ポリシーの数を抑えられる。",
+        "en": "ABAC defines permissions based on attributes such as tags. New resources only need the right tag, and the number of policies stays small."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html"
+      ]
+    },
+    {
+      "id": "q0012",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "セキュリティ担当者が、S3 バケットや IAM ロールのうち、組織の外部と共有されているものを継続して洗い出したい。意図しない共有をすぐに見つけられるようにする方法はどれか。",
+        "en": "A security team wants to continuously identify S3 buckets, IAM roles, and similar resources that are shared outside the organization, so that unintended sharing is found quickly. Which approach meets this need?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Inspector で、EC2 インスタンスとコンテナイメージをスキャンする",
+            "en": "Scan EC2 instances and container images with Amazon Inspector."
+          },
+          "explanation": {
+            "ja": "Inspector はソフトウェアの脆弱性などを見つけるサービスで、リソースポリシーによる共有は調べない。",
+            "en": "Inspector finds issues such as software vulnerabilities. It does not check sharing through resource policies."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "IAM Access Analyzer で、外部アクセスアナライザーを作る",
+            "en": "Create an external access analyzer in IAM Access Analyzer."
+          },
+          "explanation": {
+            "ja": "正解。リソースのポリシーを分析し、信頼ゾーンの外と共有されているリソースを検出結果として示す。",
+            "en": "Correct. It analyzes resource policies and reports resources shared outside the zone of trust as findings."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "VPC フローログを有効にして、外部の IP アドレスとの通信を継続して調べる",
+            "en": "Turn on VPC Flow Logs and examine traffic with external IP addresses."
+          },
+          "explanation": {
+            "ja": "通信の記録からは、ポリシーで外部に共有されているかどうかは分からない。",
+            "en": "Traffic records do not show whether a resource is shared externally by policy."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Artifact から、最新のコンプライアンスレポートをダウンロードする",
+            "en": "Download the latest compliance reports from AWS Artifact."
+          },
+          "explanation": {
+            "ja": "Artifact は AWS 側のレポートを提供するもので、自分のリソースの共有状況は示さない。",
+            "en": "Artifact provides AWS's own reports. It does not show how your resources are shared."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "IAM Access Analyzer の外部アクセスアナライザーは、アカウントや組織を信頼ゾーンとして、外部のエンティティと共有されたリソースを見つける。使われていない権限を見つけるアナライザーもある。",
+        "en": "External access analyzers in IAM Access Analyzer use an account or organization as the zone of trust and identify resources shared with external entities. There are also analyzers that find unused access."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+      ]
+    },
+    {
+      "id": "q0013",
+      "sectionId": "access-control",
+      "type": "single",
+      "question": {
+        "ja": "EC2 インスタンスに MySQL を入れて運用している会社が、Amazon RDS for MySQL への移行を検討している。移行した後も、引き続き会社が担当する作業はどれか。",
+        "en": "A company runs MySQL on EC2 instances and is considering a move to Amazon RDS for MySQL. Which task remains the company's responsibility after the move?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "OS へのパッチの適用",
+            "en": "Patching the operating system"
+          },
+          "explanation": {
+            "ja": "RDS では AWS が担当する。",
+            "en": "AWS does this in RDS."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "データベースソフトウェアの導入",
+            "en": "Installing the database software"
+          },
+          "explanation": {
+            "ja": "RDS では、エンジンを選べば導入された状態で使える。",
+            "en": "In RDS, you choose an engine and it is already installed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "物理サーバーの保守",
+            "en": "Maintaining the physical servers"
+          },
+          "explanation": {
+            "ja": "EC2 でも RDS でも AWS が担当する。",
+            "en": "AWS does this for both EC2 and RDS."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "遅いクエリの調整",
+            "en": "Tuning slow queries"
+          },
+          "explanation": {
+            "ja": "正解。クエリの性能はデータの設計や量、使い方に左右されるので、利用者が調整する。",
+            "en": "Correct. Query performance depends on data design, data volume, and usage, so the customer tunes it."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "マネージドサービスに移すと、責任共有モデルの境界が動き、OS やデータベースソフトウェアの管理は AWS の担当になる。クエリの調整やアプリケーションの最適化、データへのアクセス管理は利用者に残る。",
+        "en": "Moving to a managed service shifts the boundary of the shared responsibility model: AWS takes over the operating system and database software. Query tuning, application optimization, and managing access to the data stay with the customer."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      ]
+    },
+    {
+      "id": "q0014",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "Web 層と DB 層がそれぞれ EC2 インスタンスで動いている。Web 層は Auto Scaling で台数と IP アドレスが変わる。DB 層の3306番ポートに、Web 層からの通信だけを通したい。設定の更新が最も少なくて済む方法はどれか。",
+        "en": "A web tier and a database tier each run on EC2 instances. The web tier uses Auto Scaling, so its instance count and IP addresses change. Only traffic from the web tier should reach port 3306 on the database tier. Which configuration needs the fewest updates?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "DB 層のセキュリティグループで、送信元に Web 層のセキュリティグループを指定して3306番を許可する",
+            "en": "In the database tier's security group, allow port 3306 with the web tier's security group as the source."
+          },
+          "explanation": {
+            "ja": "正解。Web 層のセキュリティグループが付いたインスタンスなら、IP アドレスが変わっても許可される。",
+            "en": "Correct. Any instance with the web tier's security group is allowed, even when IP addresses change."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "DB 層のセキュリティグループで、Web 層の各インスタンスの IP アドレスから3306番を許可する",
+            "en": "In the database tier's security group, allow port 3306 from the IP address of each web instance."
+          },
+          "explanation": {
+            "ja": "台数や IP アドレスが変わるたびに、ルールの更新が必要になる。",
+            "en": "The rules must be updated whenever instances or IP addresses change."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "DB 層のセキュリティグループで、0.0.0.0/0 から3306番を許可し、強いパスワードを設定する",
+            "en": "In the database tier's security group, allow port 3306 from 0.0.0.0/0 and set a strong password."
+          },
+          "explanation": {
+            "ja": "Web 層以外からの通信も通ってしまう。",
+            "en": "This also lets in traffic from sources other than the web tier."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Web 層のセキュリティグループで、3306番への送信を拒否するルールを追加する",
+            "en": "In the web tier's security group, add a rule that denies outbound traffic to port 3306."
+          },
+          "explanation": {
+            "ja": "セキュリティグループに拒否ルールは作れない。また、必要な通信を止める設定になっている。",
+            "en": "Security groups do not support deny rules, and this would block the traffic that is needed."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "セキュリティグループのルールでは、送信元に別のセキュリティグループを指定できる。層ごとにセキュリティグループを分けて参照すると、台数の増減に影響されない。",
+        "en": "A security group rule can use another security group as its source. Giving each tier its own security group and referencing it makes the rules independent of how many instances run."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+      ]
+    },
+    {
+      "id": "q0015",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "パブリックサブネットの Web サーバーに、特定の IP アドレス範囲から不正なアクセスが続いている。ほかの利用者の通信には影響を与えずに、この範囲からの通信だけをサブネットの入口で止めたい。適切な方法はどれか。",
+        "en": "Web servers in a public subnet are receiving malicious requests from a specific range of IP addresses. The company wants to block only this range at the subnet boundary without affecting other users. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Web サーバーのセキュリティグループに、その IP アドレス範囲からの通信を拒否するルールを追加する",
+            "en": "Add a security group rule that denies traffic from the range."
+          },
+          "explanation": {
+            "ja": "セキュリティグループには許可ルールしか作れない。",
+            "en": "Security groups support only allow rules."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ネットワーク ACL に、その範囲を拒否するルールを、許可ルールより大きい番号で追加する",
+            "en": "Add a network ACL rule that denies the range, with a higher number than the allow rules."
+          },
+          "explanation": {
+            "ja": "先に許可ルールに一致した時点で評価が終わるので、拒否ルールは働かない。",
+            "en": "Evaluation stops at the allow rule that matches first, so the deny rule never takes effect."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ネットワーク ACL に、その範囲を拒否するルールを、許可ルールより小さい番号で追加する",
+            "en": "Add a network ACL rule that denies the range, with a lower number than the allow rules."
+          },
+          "explanation": {
+            "ja": "正解。ネットワーク ACL は番号の小さい順に評価され、拒否ルールを作れる。",
+            "en": "Correct. Network ACLs are evaluated from the lowest number and support deny rules."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ルートテーブルから、インターネットゲートウェイへのルートを削除する",
+            "en": "Remove the route to the internet gateway from the route table."
+          },
+          "explanation": {
+            "ja": "すべての利用者の通信が止まってしまう。",
+            "en": "This would stop traffic for all users."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "特定の IP アドレス範囲を明示的に拒否したいときは、サブネット単位で働くネットワーク ACL を使う。ルールは番号の小さい順に調べられ、最初に一致したルールが適用される。",
+        "en": "To explicitly deny a range of IP addresses, use a network ACL, which works at the subnet level. Rules are checked from the lowest number, and the first match applies."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+      ]
+    },
+    {
+      "id": "q0016",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "カスタムのネットワーク ACL を付けたサブネットで Web サーバーを公開した。受信では443番を許可し、送信はすべて拒否している。セキュリティグループでは443番の受信を許可しているが、利用者に応答が届かない。原因と対応の組み合わせとして正しいものはどれか。",
+        "en": "A web server runs in a subnet with a custom network ACL. Inbound port 443 is allowed, and all outbound traffic is denied. The security group allows inbound port 443, but users get no response. Which cause and fix are correct?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "セキュリティグループはステートレスなので、443番への送信を許可する",
+            "en": "Security groups are stateless, so allow outbound traffic to port 443."
+          },
+          "explanation": {
+            "ja": "セキュリティグループはステートフルで、許可した受信への応答は自動で許可される。",
+            "en": "Security groups are stateful, so responses to allowed inbound traffic are allowed automatically."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ネットワーク ACL はインスタンス単位なので、サーバーに直接割り当てる",
+            "en": "Network ACLs apply per instance, so attach the ACL directly to the server."
+          },
+          "explanation": {
+            "ja": "ネットワーク ACL はサブネットに関連付ける。インスタンスには割り当てられない。",
+            "en": "Network ACLs are associated with subnets and cannot be attached to instances."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Web サーバーの応答は443番に返るので、443番への送信だけを許可する",
+            "en": "Web server responses go to port 443, so allow outbound traffic to port 443 only."
+          },
+          "explanation": {
+            "ja": "応答の宛先は443番ではなく、クライアントが選んだエフェメラルポートである。",
+            "en": "Responses go to the ephemeral port chosen by the client, not to port 443."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ネットワーク ACL はステートレスなので、エフェメラルポートへの送信を許可する",
+            "en": "Network ACLs are stateless, so allow outbound traffic to ephemeral ports."
+          },
+          "explanation": {
+            "ja": "正解。応答の通信は自動では許可されない。クライアントが使う一時的なポート範囲への送信が必要になる。",
+            "en": "Correct. Response traffic is not allowed automatically. Outbound traffic to the clients' temporary port range is needed."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "ネットワーク ACL は行きと帰りの通信を別々に評価する。公開サーバーでは、受信ポートに加えて、応答用にエフェメラルポート（例: 1024〜65535）への送信を許可する。",
+        "en": "Network ACLs evaluate each direction separately. For a public server, allow outbound traffic to ephemeral ports (for example, 1024-65535) for responses in addition to the inbound port."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      ]
+    },
+    {
+      "id": "q0017",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "プライベートサブネットのサーバーは、ソフトウェアの更新のために、承認した数個のドメインにだけ HTTPS で接続してよい。それ以外のドメインへの通信は VPC の出口で止めたい。宛先の IP アドレスは頻繁に変わる。適切な方法はどれか。",
+        "en": "Servers in private subnets may connect over HTTPS only to a few approved domains for software updates. Traffic to any other domain must be blocked as it leaves the VPC. The destination IP addresses change often. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "セキュリティグループの送信ルールに、承認したドメイン名を登録する",
+            "en": "Register the approved domain names in the security group's outbound rules."
+          },
+          "explanation": {
+            "ja": "セキュリティグループのルールには、ドメイン名を指定できない。",
+            "en": "Security group rules cannot use domain names."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Network Firewall を経由させ、承認したドメインのリストだけを許可する",
+            "en": "Route traffic through AWS Network Firewall and allow only a list of approved domains."
+          },
+          "explanation": {
+            "ja": "正解。ドメイン名のリストで送信を制御できるので、IP アドレスの変化に影響されない。",
+            "en": "Correct. It controls outbound traffic by domain name list, so changing IP addresses do not matter."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ネットワーク ACL で、承認したドメインの現在の IP アドレスだけを許可し、ほかを拒否する",
+            "en": "Allow only the current IP addresses of the approved domains in the network ACL."
+          },
+          "explanation": {
+            "ja": "IP アドレスが変わるたびに更新が必要で、通信が止まるおそれもある。",
+            "en": "This needs an update whenever an address changes and risks interrupting traffic."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS WAF のルールをサーバーに関連付け、送信先のドメインを検査する",
+            "en": "Associate AWS WAF rules with the servers and inspect destination domains."
+          },
+          "explanation": {
+            "ja": "WAF は、CloudFront や ALB などに届く Web リクエストを検査する。サーバーからの送信は制御しない。",
+            "en": "WAF inspects web requests that reach resources such as CloudFront and ALB. It does not control outbound traffic from servers."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "AWS Network Firewall は VPC のためのマネージドなファイアウォールで、ドメインリストのルールグループを使うと、許可または拒否するドメインを名前で指定できる。",
+        "en": "AWS Network Firewall is a managed firewall for VPCs. With a domain list rule group, you can specify allowed or denied domains by name."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/network-firewall/latest/developerguide/stateful-rule-groups-domain-names.html"
+      ]
+    },
+    {
+      "id": "q0018",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "プライベートサブネットの EC2 インスタンスから、同じリージョンの Amazon SQS キューにメッセージを送る。VPC にはインターネットゲートウェイも NAT もなく、規程により追加もできない。インターネットに出さずに SQS に接続する方法はどれか。",
+        "en": "EC2 instances in a private subnet need to send messages to an Amazon SQS queue in the same Region. The VPC has no internet gateway or NAT, and company policy forbids adding them. How can the instances reach SQS without using the internet?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "SQS 用のゲートウェイエンドポイントを作り、ルートテーブルに関連付ける",
+            "en": "Create a gateway endpoint for SQS and associate it with the route table."
+          },
+          "explanation": {
+            "ja": "ゲートウェイエンドポイントが対応するのは S3 と DynamoDB で、SQS には使えない。",
+            "en": "Gateway endpoints support S3 and DynamoDB. They are not available for SQS."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Egress-Only インターネットゲートウェイを追加し、外向きの通信だけを許可する",
+            "en": "Add an egress-only internet gateway and allow outbound traffic only."
+          },
+          "explanation": {
+            "ja": "IPv6 でインターネットに出るためのもので、規程に合わない。",
+            "en": "This sends IPv6 traffic out to the internet, which the policy forbids."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "SQS 用のインターフェイスエンドポイントを作り、443番の受信を許可する",
+            "en": "Create an interface endpoint for SQS and allow inbound traffic on port 443."
+          },
+          "explanation": {
+            "ja": "正解。サブネットにプライベート IP を持つ接続口ができ、インターネットを通らずに SQS に届く。",
+            "en": "Correct. This places an entry point with private IP addresses in the subnet, so traffic reaches SQS without the internet."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "SQS のキューポリシーで、この VPC の IP アドレスの範囲からの送信を許可する",
+            "en": "Allow the VPC's IP address range to send messages in the SQS queue policy."
+          },
+          "explanation": {
+            "ja": "ポリシーは権限を決めるだけで、SQS までの通信の経路は作らない。",
+            "en": "A policy only controls permissions. It does not create a network path to SQS."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "インターフェイスエンドポイントは AWS PrivateLink を使い、SQS など多くのサービスに VPC の中から非公開で接続できる。エンドポイントのセキュリティグループで、インスタンスからの HTTPS の受信を許可する。",
+        "en": "Interface endpoints use AWS PrivateLink to connect privately from a VPC to many services, including SQS. The endpoint's security group must allow inbound HTTPS from the instances."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-internetwork-traffic-privacy.html",
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+      ]
+    },
+    {
+      "id": "q0019",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "Application Load Balancer の背後の通販サイトに、AWS WAF のマネージドルールを導入し、SQL インジェクションなどを防ぎたい。ただし、正規の注文を誤って止めると損失が大きい。本番の通信で影響を確かめてから、防御を始める方法はどれか。",
+        "en": "A company wants to add AWS WAF managed rules to an online store behind an Application Load Balancer to stop SQL injection and similar attacks. Blocking legitimate orders by mistake would be costly. How can the company check the impact on production traffic before it starts blocking?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "ルールをカウントモードで関連付け、ログを見て調整してからブロックに切り替える",
+            "en": "Associate the rules in count mode, tune them using the logs, and then switch to block."
+          },
+          "explanation": {
+            "ja": "正解。リクエストを止めずに、どれがルールに一致するかを本番の通信で確かめられる。",
+            "en": "Correct. This shows which production requests match the rules without stopping any of them."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ルールを初めからブロックで関連付け、苦情が来たルールだけを後から無効にする",
+            "en": "Associate the rules in block mode from the start and disable any rule that causes complaints."
+          },
+          "explanation": {
+            "ja": "確かめる前に、正規の注文が止まるおそれがある。",
+            "en": "Legitimate orders could be blocked before the impact is known."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Shield Standard でリクエストの中身を検査し、結果を見てからブロックに切り替える",
+            "en": "Inspect request contents with AWS Shield Standard, review the results, and then switch to block."
+          },
+          "explanation": {
+            "ja": "Shield Standard は DDoS 攻撃への保護で、SQL インジェクションは検査しない。",
+            "en": "Shield Standard protects against DDoS attacks. It does not inspect for SQL injection."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon GuardDuty でルールの誤検知を調べ、問題がなければブロックに切り替える",
+            "en": "Check the rules for false positives with Amazon GuardDuty and switch to block if there are none."
+          },
+          "explanation": {
+            "ja": "GuardDuty は脅威を検知するサービスで、WAF のルールに一致するリクエストは調べられない。",
+            "en": "GuardDuty detects threats. It does not show which requests match WAF rules."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "カウントは、リクエストを数えるだけで、許可も拒否も決めないアクションである。新しいルールは、テスト環境で試した後、本番の通信でもカウントモードで確かめてから有効にすることが推奨されている。",
+        "en": "Count is an action that counts a request without deciding whether to allow or block it. The recommendation is to try new rules in a test environment, then check them in count mode with production traffic before enabling them."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-action.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+      ]
+    },
+    {
+      "id": "q0020",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "大規模な DDoS 攻撃を受けたことがある会社が、次の攻撃に備えたい。攻撃中に AWS の専門チームの支援を受けられることと、攻撃で急増した料金への補償の仕組みがあることが条件である。適切なサービスはどれか。",
+        "en": "A company that has suffered a large DDoS attack wants to prepare for the next one. It requires help from AWS specialists during an attack and some protection against bill spikes caused by an attack. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Shield Standard",
+            "en": "AWS Shield Standard"
+          },
+          "explanation": {
+            "ja": "追加料金なしで基本的な保護を提供するが、専門チームの支援やコスト保護は含まない。",
+            "en": "It provides basic protection at no extra charge but does not include specialist support or cost protection."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon Inspector",
+            "en": "Amazon Inspector"
+          },
+          "explanation": {
+            "ja": "ソフトウェアの脆弱性などを見つけるサービスで、DDoS 攻撃への対応はしない。",
+            "en": "It finds issues such as software vulnerabilities and does not handle DDoS attacks."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Shield Advanced",
+            "en": "AWS Shield Advanced"
+          },
+          "explanation": {
+            "ja": "正解。Shield Response Team の支援と、攻撃による料金の急増に対するコスト保護がある。",
+            "en": "Correct. It offers support from the Shield Response Team and cost protection against spikes caused by an attack."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Firewall Manager",
+            "en": "AWS Firewall Manager"
+          },
+          "explanation": {
+            "ja": "複数アカウントのファイアウォールのルールをまとめて管理するサービスである。",
+            "en": "It centrally manages firewall rules across accounts."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "AWS Shield Advanced は有料の DDoS 対策で、高度な検知と緩和に加えて、Shield Response Team（SRT）の支援とコスト保護がある。SRT の利用には、対象のサポートプランへの加入も必要になる。",
+        "en": "AWS Shield Advanced is paid DDoS protection that adds advanced detection and mitigation, support from the Shield Response Team (SRT), and cost protection. Using the SRT also requires an eligible AWS Support plan."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      ]
+    },
+    {
+      "id": "q0021",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "アプリケーションが、Amazon RDS のパスワードを、AWS Systems Manager Parameter Store の SecureString から読んでいる。監査で、データベースのパスワードを30日ごとに自動で変えるよう求められた。開発と運用の手間が最も少ない方法はどれか。",
+        "en": "An application reads its Amazon RDS password from a SecureString in AWS Systems Manager Parameter Store. An audit requires the database password to change automatically every 30 days. Which approach takes the least development and operational effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Secrets Manager に移し、30日ごとの自動ローテーションを設定する",
+            "en": "Move it to AWS Secrets Manager and configure automatic rotation every 30 days."
+          },
+          "explanation": {
+            "ja": "正解。更新のときに、シークレットとデータベースの両方のパスワードが変わる。",
+            "en": "Correct. Rotation changes the password in both the secret and the database."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Parameter Store のパラメータに、30日の有効期限ポリシーを設定する",
+            "en": "Set a 30-day expiration policy on the parameter in Parameter Store."
+          },
+          "explanation": {
+            "ja": "期限が来るとパラメータが削除されるだけで、データベースのパスワードは変わらない。",
+            "en": "The parameter is simply deleted when it expires. The database password does not change."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "SecureString の暗号化に使う KMS キーの、自動ローテーションを有効にする",
+            "en": "Enable automatic rotation of the KMS key that encrypts the SecureString."
+          },
+          "explanation": {
+            "ja": "変わるのは暗号化に使うキーの中身で、パスワードそのものは変わらない。",
+            "en": "This changes the key material used for encryption, not the password itself."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "EventBridge で Lambda 関数を30日ごとに動かし、自作のコードで両方を更新する",
+            "en": "Run a Lambda function every 30 days with EventBridge and update both with custom code."
+          },
+          "explanation": {
+            "ja": "実現はできるが、更新と失敗時の処理を自分で作って運用する必要がある。",
+            "en": "This can work, but you would have to build and operate the update and failure handling yourself."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "Parameter Store には、認証情報を自動で更新する機能がない。自動の更新が必要な認証情報には、データベースとの連携を備えた Secrets Manager が推奨されている。",
+        "en": "Parameter Store has no built-in rotation of credentials. For credentials that need automatic rotation, Secrets Manager is recommended because it integrates with databases."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+        "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html"
+      ]
+    },
+    {
+      "id": "q0022",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "一般消費者向けのモバイルアプリに、メールアドレスでの登録と、Google や Apple のアカウントでのサインインを加えたい。認証の仕組みは自分で作りたくない。適切なサービスはどれか。",
+        "en": "A company wants to add sign-up with an email address and sign-in with Google or Apple accounts to a consumer mobile app. It does not want to build authentication itself. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS IAM Identity Center",
+            "en": "AWS IAM Identity Center"
+          },
+          "explanation": {
+            "ja": "社員が AWS アカウントや業務アプリケーションに入るためのサービスで、一般の利用者向けではない。",
+            "en": "It is for workforce access to AWS accounts and business applications, not for consumers."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "利用者ごとの IAM ユーザー",
+            "en": "An IAM user for each app user"
+          },
+          "explanation": {
+            "ja": "IAM ユーザーは AWS を操作する人やプログラム向けで、アプリの利用者の管理には使わない。",
+            "en": "IAM users are for people and programs that operate AWS, not for managing app users."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Directory Service",
+            "en": "AWS Directory Service"
+          },
+          "explanation": {
+            "ja": "Microsoft Active Directory をマネージドで使うためのサービスである。",
+            "en": "It provides managed Microsoft Active Directory."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Amazon Cognito のユーザープール",
+            "en": "An Amazon Cognito user pool"
+          },
+          "explanation": {
+            "ja": "正解。アプリの利用者の登録とサインインを担い、ソーシャル ID プロバイダーとも連携できる。",
+            "en": "Correct. It handles sign-up and sign-in for app users and works with social identity providers."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Cognito のユーザープールは、Web やモバイルのアプリのためのユーザーディレクトリである。利用者に AWS のリソースを直接使わせるときは、ID プールで一時的な AWS 認証情報に交換する。",
+        "en": "A Cognito user pool is a user directory for web and mobile apps. To let users access AWS resources directly, an identity pool exchanges their tokens for temporary AWS credentials."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html"
+      ]
+    },
+    {
+      "id": "q0023",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "セキュリティ担当者が、EC2 インスタンスの暗号通貨マイニングや、漏えいした認証情報による不審な API の呼び出しを自動で検知したい。インスタンスにソフトウェアを入れずに、短時間で始められる方法はどれか。",
+        "en": "A security team wants to automatically detect cryptocurrency mining on EC2 instances and suspicious API calls made with leaked credentials. Which approach can start quickly without installing software on the instances?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Macie を有効にする",
+            "en": "Enable Amazon Macie."
+          },
+          "explanation": {
+            "ja": "Macie は S3 の機密データを見つけるサービスである。",
+            "en": "Macie discovers sensitive data in S3."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon GuardDuty を有効にする",
+            "en": "Enable Amazon GuardDuty."
+          },
+          "explanation": {
+            "ja": "正解。CloudTrail の管理イベント、VPC フローログ、DNS ログを自動で分析し、脅威を検知する。",
+            "en": "Correct. It automatically analyzes CloudTrail management events, VPC flow logs, and DNS logs to detect threats."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Config ルールを有効にする",
+            "en": "Enable AWS Config rules."
+          },
+          "explanation": {
+            "ja": "Config はリソースの設定と変更を記録して評価するもので、不審な活動は検知しない。",
+            "en": "Config records and evaluates resource configurations. It does not detect suspicious activity."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS WAF を有効にする",
+            "en": "Enable AWS WAF."
+          },
+          "explanation": {
+            "ja": "WAF は Web リクエストを検査するもので、マイニングや API の不正利用は検知しない。",
+            "en": "WAF inspects web requests. It does not detect mining or API misuse."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "GuardDuty は、基本のデータソースを自動で取り込み、機械学習や脅威インテリジェンスで不審な活動を検知する。基本の検知には、エージェントの導入もログの設定もいらない。",
+        "en": "GuardDuty automatically ingests foundational data sources and detects suspicious activity using machine learning and threat intelligence. Foundational detection needs no agents and no log configuration."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      ]
+    },
+    {
+      "id": "q0024",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "プライベートサブネットの Linux サーバーを保守するため、踏み台サーバーを経由して SSH で接続している。22番ポートの開放と踏み台の管理をやめ、誰が何を操作したかを記録したい。適切な方法はどれか。",
+        "en": "Staff maintain Linux servers in private subnets over SSH through a bastion host. The company wants to stop opening port 22 and managing the bastion, and to record who did what. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "踏み台サーバーを Auto Scaling グループに入れ、SSH の鍵を毎月更新する",
+            "en": "Put the bastion host in an Auto Scaling group and rotate the SSH keys monthly."
+          },
+          "explanation": {
+            "ja": "踏み台の管理も22番ポートの開放も続く。",
+            "en": "The bastion and the open port 22 both remain."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Systems Manager の Session Manager で接続し、セッションのログを保存する",
+            "en": "Connect with Session Manager in AWS Systems Manager and store session logs."
+          },
+          "explanation": {
+            "ja": "正解。受信ポートの開放も踏み台も不要で、IAM で権限を管理し、操作を記録できる。",
+            "en": "Correct. It needs no open inbound ports or bastion, uses IAM for access control, and can log activity."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "各サーバーにパブリック IP を付け、会社の IP アドレスからの SSH だけを許可する",
+            "en": "Give each server a public IP address and allow SSH only from the company's IP address."
+          },
+          "explanation": {
+            "ja": "22番ポートの開放が必要で、サーバーがインターネットに面することになる。",
+            "en": "This requires opening port 22 and exposes the servers to the internet."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Client VPN で VPC に接続し、各サーバーに SSH で入る",
+            "en": "Connect to the VPC with AWS Client VPN and log in to each server over SSH."
+          },
+          "explanation": {
+            "ja": "踏み台はなくせるが、22番ポートの開放は残り、サーバー内の操作も記録されない。",
+            "en": "This removes the bastion, but port 22 stays open and activity on the servers is not recorded."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "Session Manager は、ブラウザや AWS CLI からサーバーに接続する。受信ポートを開けず、セッションの内容を Amazon S3 や CloudWatch Logs に記録できる。",
+        "en": "Session Manager connects to servers from a browser or the AWS CLI. It opens no inbound ports and can log session data to Amazon S3 or CloudWatch Logs."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+      ]
+    },
+    {
+      "id": "q0025",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスと AWS を Direct Connect で接続している会社が、規制への対応として、自社のネットワークから VPC までの通信を IPsec で暗号化することになった。今の安定した帯域はそのまま使いたい。適切な方法はどれか。",
+        "en": "A company connects its on-premises network to AWS with Direct Connect. To comply with regulations, it must encrypt traffic between its network and the VPC with IPsec while keeping its current consistent bandwidth. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "そのまま使う。Direct Connect の通信は初めから IPsec で暗号化されている",
+            "en": "Keep the current setup, because Direct Connect traffic is already encrypted with IPsec."
+          },
+          "explanation": {
+            "ja": "Direct Connect は、既定では通信を暗号化しない。",
+            "en": "Direct Connect does not encrypt traffic in transit by default."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Direct Connect をやめて、インターネット経由の Site-to-Site VPN に置き換える",
+            "en": "Replace Direct Connect with a Site-to-Site VPN over the internet."
+          },
+          "explanation": {
+            "ja": "暗号化はできるが、インターネットを通るので安定した帯域を保てない。",
+            "en": "Traffic is encrypted, but it goes over the internet and loses consistent bandwidth."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "VPC にゲートウェイエンドポイントを作り、Direct Connect と接続する",
+            "en": "Create a gateway endpoint in the VPC and connect it to Direct Connect."
+          },
+          "explanation": {
+            "ja": "ゲートウェイエンドポイントは VPC 内から S3 や DynamoDB に接続するもので、暗号化には関係しない。",
+            "en": "Gateway endpoints connect a VPC to S3 or DynamoDB. They do not provide this encryption."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Direct Connect の接続の上に、AWS Site-to-Site VPN を構成する",
+            "en": "Set up AWS Site-to-Site VPN over the Direct Connect connection."
+          },
+          "explanation": {
+            "ja": "正解。専用線の安定した通信と、IPsec による暗号化を両立できる。",
+            "en": "Correct. This combines the consistent network of the dedicated connection with IPsec encryption."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "Direct Connect は既定では通信を暗号化しない。IPsec が必要なときは、Site-to-Site VPN を組み合わせる。データセンターと Direct Connect の拠点の間を暗号化する MACsec という方法もある。",
+        "en": "Direct Connect does not encrypt traffic by default. When IPsec is required, combine it with Site-to-Site VPN. MACsec is another option that encrypts traffic between your data center and the Direct Connect location."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html"
+      ]
+    },
+    {
+      "id": "q0026",
+      "sectionId": "workload-security",
+      "type": "single",
+      "question": {
+        "ja": "S3 バケットの画像を Amazon CloudFront で配信している。利用者が S3 の URL に直接アクセスして、CloudFront に付けた AWS WAF を避けることを防ぎたい。適切な方法はどれか。",
+        "en": "Images in an S3 bucket are delivered through Amazon CloudFront. The company wants to prevent users from going directly to the S3 URL and bypassing the AWS WAF protection on CloudFront. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "オリジンアクセスコントロール（OAC）を設定し、CloudFront からの読み取りだけを許可する",
+            "en": "Configure origin access control (OAC) and allow reads only from CloudFront."
+          },
+          "explanation": {
+            "ja": "正解。CloudFront からの署名付きリクエストだけを受け付け、直接のアクセスは拒否できる。",
+            "en": "Correct. The bucket accepts only signed requests from CloudFront and rejects direct access."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "バケットの静的ウェブサイトホスティングを有効にし、そのエンドポイントを全員に公開する",
+            "en": "Enable static website hosting on the bucket and allow everyone to read it."
+          },
+          "explanation": {
+            "ja": "バケットが公開され、直接アクセスできるようになってしまう。",
+            "en": "This makes the bucket public and directly accessible."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "バケットのセキュリティグループで、CloudFront の IP アドレスだけを許可する",
+            "en": "Allow only CloudFront's IP addresses in the bucket's security group."
+          },
+          "explanation": {
+            "ja": "S3 バケットにセキュリティグループは付けられない。",
+            "en": "S3 buckets do not have security groups."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "CloudFront のキャッシュ期間を長くして、S3 へのリクエストを減らす",
+            "en": "Increase the CloudFront cache duration to reduce requests to S3."
+          },
+          "explanation": {
+            "ja": "S3 へのリクエストは減るが、利用者が直接アクセスすることは防げない。",
+            "en": "This reduces requests to S3 but does not prevent direct access by users."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "OAC は、CloudFront から S3 へのリクエストに署名を付ける仕組みである。バケットを非公開のままにして、指定したディストリビューションからの読み取りだけを許可できる。以前からある OAI より OAC が推奨される。",
+        "en": "OAC signs the requests that CloudFront sends to S3. The bucket stays private and allows reads only from the specified distribution. OAC is recommended over the older OAI."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      ]
+    },
+    {
+      "id": "q0027",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "S3 に保存する契約書を暗号化する。条件は、暗号化キーを使える人を自社で管理すること、必要ならキーを無効にできること、キーの使用を監査できることである。運用の手間が最も少ない方法はどれか。",
+        "en": "A company encrypts contracts stored in S3. It must control who can use the encryption key, be able to disable the key, and audit its use. Which option meets these requirements with the least operational effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon S3 のマネージドキーを使う SSE-S3",
+            "en": "SSE-S3 with Amazon S3 managed keys"
+          },
+          "explanation": {
+            "ja": "暗号化はされるが、キーの利用者の管理や無効化はできない。",
+            "en": "Data is encrypted, but you cannot control who uses the key or disable it."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "S3 用の AWS マネージドキーを使う SSE-KMS",
+            "en": "SSE-KMS with the AWS managed key for S3"
+          },
+          "explanation": {
+            "ja": "使用は監査できるが、キーポリシーの変更やキーの無効化はできない。",
+            "en": "Its use can be audited, but you cannot change its key policy or disable it."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS KMS のカスタマーマネージドキーを使う SSE-KMS",
+            "en": "SSE-KMS with an AWS KMS customer managed key"
+          },
+          "explanation": {
+            "ja": "正解。キーポリシーの管理と無効化ができ、キーの使用は CloudTrail に記録される。",
+            "en": "Correct. You manage its key policy, can disable it, and its use is recorded in CloudTrail."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "自社で作ったキーを使うクライアント側の暗号化",
+            "en": "Client-side encryption with keys created in-house"
+          },
+          "explanation": {
+            "ja": "キーの保管や監査の仕組みも自社で作ることになり、手間が大きい。",
+            "en": "You would have to build key storage and auditing yourself, which takes more effort."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "カスタマーマネージドキーは、利用者が作成して管理する KMS キーである。キーポリシー、無効化、削除、ローテーションを自分で決められ、使用の記録は CloudTrail で確かめられる。",
+        "en": "A customer managed key is a KMS key that you create and manage. You control its key policy, disabling, deletion, and rotation, and you can review its use in CloudTrail."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      ]
+    },
+    {
+      "id": "q0028",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "アカウント A にある、KMS のカスタマーマネージドキーで暗号化した EBS スナップショットを、アカウント B と共有した。しかし、アカウント B ではスナップショットからボリュームを作れない。必要な対応はどれか。",
+        "en": "Account A shared an EBS snapshot that is encrypted with a KMS customer managed key with account B. However, account B cannot create a volume from the snapshot. What needs to be done?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "スナップショットを公開に設定し、どのアカウントからも使えるようにする",
+            "en": "Make the snapshot public so that any account can use it."
+          },
+          "explanation": {
+            "ja": "公開で共有できるのは、暗号化していないスナップショットだけである。",
+            "en": "Only unencrypted snapshots can be shared publicly."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "アカウント B に同じ名前の KMS キーを作り、そのキーを指定してボリュームを作り直す",
+            "en": "Create a KMS key with the same name in account B and try the snapshot again."
+          },
+          "explanation": {
+            "ja": "名前が同じでも別のキーなので、アカウント A のキーで暗号化したデータは復号できない。",
+            "en": "It is a different key even with the same name, so it cannot decrypt data encrypted with account A's key."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "2つのアカウントの VPC をピアリング接続し、スナップショットをコピーする",
+            "en": "Peer the VPCs of the two accounts and copy the snapshot."
+          },
+          "explanation": {
+            "ja": "スナップショットの共有やキーの権限に、VPC の接続は関係しない。",
+            "en": "VPC connectivity has nothing to do with snapshot sharing or key permissions."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "アカウント A のキーポリシーで、アカウント B にそのキーの使用を許可する",
+            "en": "Allow account B to use the key in the key policy in account A."
+          },
+          "explanation": {
+            "ja": "正解。暗号化したスナップショットを使うには、スナップショットの共有に加えて、キーを使う許可も必要である。",
+            "en": "Correct. Using an encrypted snapshot requires permission to use the key in addition to sharing the snapshot."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "カスタマーマネージドキーは、キーポリシーでほかのアカウントに使用を許可できる。暗号化したスナップショットを共有するときは、スナップショットとキーの両方を共有する。",
+        "en": "With a customer managed key, you can allow other accounts to use the key through its key policy. When you share an encrypted snapshot, share both the snapshot and the key."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html"
+      ]
+    },
+    {
+      "id": "q0029",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "Application Load Balancer で HTTPS を使う Web サイトで、証明書の更新を忘れて期限が切れる障害が起きた。今後は証明書の更新作業をなくしたい。適切な方法はどれか。",
+        "en": "A website that uses HTTPS on an Application Load Balancer had an outage because someone forgot to renew its certificate. The company wants to eliminate certificate renewal work. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "外部の認証局で発行した証明書を ACM にインポートし、ロードバランサーで使う",
+            "en": "Import a certificate from an external certificate authority into ACM and use it on the load balancer."
+          },
+          "explanation": {
+            "ja": "インポートした証明書は、ACM の自動更新の対象にならない。",
+            "en": "Imported certificates are not eligible for ACM managed renewal."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Certificate Manager（ACM）で、DNS 検証の証明書を発行して使う",
+            "en": "Request a DNS-validated certificate in AWS Certificate Manager (ACM) and use it."
+          },
+          "explanation": {
+            "ja": "正解。検証用の DNS レコードを残しておけば、ACM が自動で更新する。",
+            "en": "Correct. As long as the validation DNS record stays in place, ACM renews it automatically."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "証明書を Amazon S3 に保存し、期限の前に担当者へメールで知らせる",
+            "en": "Store the certificate in Amazon S3 and email staff before it expires."
+          },
+          "explanation": {
+            "ja": "更新の作業そのものは残る。",
+            "en": "The renewal work itself remains."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "自己署名証明書を、有効期間を10年にして作る",
+            "en": "Create a self-signed certificate that is valid for 10 years."
+          },
+          "explanation": {
+            "ja": "利用者のブラウザに信頼されず、警告が表示される。",
+            "en": "Users' browsers do not trust it and show warnings."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "ACM が発行し、DNS で検証した証明書は、使用中で検証用のレコードが残っていれば、期限の前に自動で更新される。インポートした証明書は自分で更新する。",
+        "en": "Certificates that ACM issued and validated through DNS are renewed automatically before they expire, as long as they are in use and the validation record remains. You renew imported certificates yourself."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html"
+      ]
+    },
+    {
+      "id": "q0030",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "東京リージョンのアプリケーションを、独自ドメインの HTTPS で Amazon CloudFront から配信する。ACM で証明書を用意したが、CloudFront の設定画面の候補に出てこない。原因として最も考えられるものはどれか。",
+        "en": "An application in the Tokyo Region will be delivered over HTTPS through Amazon CloudFront with a custom domain. A certificate was created in ACM, but it does not appear as an option in the CloudFront settings. What is the most likely cause?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "証明書を、オリジンがある東京リージョンで用意していない",
+            "en": "The certificate was not created in the Tokyo Region, where the origin is located."
+          },
+          "explanation": {
+            "ja": "CloudFront で使う証明書のリージョンは、オリジンの場所では決まらない。",
+            "en": "The Region for a CloudFront certificate does not depend on the origin's location."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "証明書を、全エッジロケーションに手動で配布していない",
+            "en": "The certificate was not manually distributed to all edge locations."
+          },
+          "explanation": {
+            "ja": "エッジへの配布は CloudFront が行う。手動での作業はない。",
+            "en": "CloudFront distributes it to the edges. There is no manual step."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "証明書を、米国東部（バージニア北部）リージョンで用意していない",
+            "en": "The certificate was not created in the US East (N. Virginia) Region."
+          },
+          "explanation": {
+            "ja": "正解。利用者と CloudFront の間で使う ACM の証明書は、us-east-1 に置く必要がある。",
+            "en": "Correct. An ACM certificate used between viewers and CloudFront must be in us-east-1."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "CloudFront が、独自ドメインの HTTPS に対応していない",
+            "en": "CloudFront does not support HTTPS with custom domains."
+          },
+          "explanation": {
+            "ja": "CloudFront は、独自ドメインと証明書による HTTPS に対応している。",
+            "en": "CloudFront supports HTTPS with custom domains and certificates."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "CloudFront はグローバルなサービスで、利用者との HTTPS に ACM の証明書を使うときは、米国東部（バージニア北部）リージョンで発行またはインポートする。",
+        "en": "CloudFront is a global service. To use an ACM certificate for HTTPS with viewers, request or import it in the US East (N. Virginia) Region."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+      ]
+    },
+    {
+      "id": "q0031",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "金融機関が、取引記録を S3 に7年間保存する。規制により、保存期間中はルートユーザーを含む誰も、記録の削除や上書きができないようにする必要がある。適切な方法はどれか。",
+        "en": "A financial institution stores transaction records in S3 for 7 years. Regulations require that no one, including the root user, can delete or overwrite the records during that period. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "S3 Object Lock のコンプライアンスモードで、保持期間を7年にする",
+            "en": "Use S3 Object Lock in compliance mode with a 7-year retention period."
+          },
+          "explanation": {
+            "ja": "正解。保持期間が終わるまで、ルートユーザーでも削除や上書きができない。",
+            "en": "Correct. Not even the root user can delete or overwrite the records until the retention period ends."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "S3 Object Lock のガバナンスモードで、保持期間を7年にする",
+            "en": "Use S3 Object Lock in governance mode with a 7-year retention period."
+          },
+          "explanation": {
+            "ja": "特別な権限を持つユーザーは、保護を解除して削除できる。",
+            "en": "Users with special permissions can bypass the protection and delete objects."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 バージョニングを有効にし、削除の権限を管理者だけに与える",
+            "en": "Enable S3 Versioning and give delete permissions only to administrators."
+          },
+          "explanation": {
+            "ja": "管理者はバージョンを指定して完全に削除できる。",
+            "en": "Administrators could still permanently delete specific versions."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "7年後に削除する S3 ライフサイクルルールだけを設定する",
+            "en": "Configure only an S3 Lifecycle rule that deletes the objects after 7 years."
+          },
+          "explanation": {
+            "ja": "期限が来たら削除する設定で、それより前の削除は防げない。",
+            "en": "This deletes objects at the deadline but does not prevent earlier deletion."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "S3 Object Lock は、WORM（一度書いたら変更できない）の形でオブジェクトを保存する。コンプライアンスモードでは誰も保護を解除できず、ガバナンスモードでは特別な権限があれば解除できる。",
+        "en": "S3 Object Lock stores objects using a write-once-read-many (WORM) model. In compliance mode no one can remove the protection. In governance mode, users with special permissions can."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ]
+    },
+    {
+      "id": "q0032",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "社員が S3 の設計書を誤って上書きしたり、削除したりすることがある。誤操作の前の状態に、社員が簡単に戻せるようにしたい。最も手間の少ない方法はどれか。",
+        "en": "Employees sometimes accidentally overwrite or delete design documents in S3. The company wants an easy way to restore the state before the mistake. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "バケットのデフォルト暗号化を有効にする",
+            "en": "Enable default encryption on the bucket."
+          },
+          "explanation": {
+            "ja": "暗号化はデータの内容を保護するもので、誤操作の前の状態には戻せない。",
+            "en": "Encryption protects data contents but cannot undo a mistake."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "毎晩、全ファイルを別のバケットにコピーする処理を作って運用する",
+            "en": "Build a job that copies all files to another bucket every night."
+          },
+          "explanation": {
+            "ja": "コピーの後の変更は戻せず、処理を作って運用する手間もかかる。",
+            "en": "Changes made after the copy cannot be restored, and the job must be built and operated."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "バケットの S3 バージョニングを有効にする",
+            "en": "Enable S3 Versioning on the bucket."
+          },
+          "explanation": {
+            "ja": "正解。上書きや削除の後も以前のバージョンが残り、そこから戻せる。",
+            "en": "Correct. Previous versions remain after an overwrite or delete and can be restored."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "オブジェクトを S3 Glacier Deep Archive に移す",
+            "en": "Move the objects to S3 Glacier Deep Archive."
+          },
+          "explanation": {
+            "ja": "長期保管用のストレージクラスで、移しても以前の版は残らない。",
+            "en": "This is a storage class for long-term archiving. It does not keep earlier versions."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "バージョニングを有効にしたバケットでは、削除しても削除マーカーが付くだけで、以前のバージョンは残る。上書きも新しいバージョンとして保存される。",
+        "en": "In a versioning-enabled bucket, a delete only adds a delete marker and earlier versions remain. Overwrites are saved as new versions."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      ]
+    },
+    {
+      "id": "q0033",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "数百の S3 バケットのどこに、氏名やクレジットカード番号などの個人情報が入っているかを、会社が把握できていない。自動で見つけて一覧にする方法はどれか。",
+        "en": "A company does not know which of its hundreds of S3 buckets contain personal information such as names and credit card numbers. Which approach discovers and reports this automatically?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Amazon Macie で、機密データの検出を実行する",
+            "en": "Run sensitive data discovery with Amazon Macie."
+          },
+          "explanation": {
+            "ja": "正解。機械学習とパターンマッチングで、S3 の個人情報などを見つけて報告する。",
+            "en": "Correct. It uses machine learning and pattern matching to find and report personal data in S3."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon GuardDuty で、S3 へのアクセスを監視する",
+            "en": "Monitor access to S3 with Amazon GuardDuty."
+          },
+          "explanation": {
+            "ja": "GuardDuty は不審な活動を検知するもので、ファイルの中の個人情報は分類しない。",
+            "en": "GuardDuty detects suspicious activity. It does not classify personal data inside files."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Amazon Inspector で、バケットをスキャンする",
+            "en": "Scan the buckets with Amazon Inspector."
+          },
+          "explanation": {
+            "ja": "Inspector は、EC2、コンテナイメージ、Lambda などの脆弱性を調べるサービスである。",
+            "en": "Inspector looks for vulnerabilities in EC2, container images, Lambda, and similar resources."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS CloudTrail で、S3 のデータイベントを記録する",
+            "en": "Record S3 data events with AWS CloudTrail."
+          },
+          "explanation": {
+            "ja": "誰がどのオブジェクトを操作したかは分かるが、中身が個人情報かどうかは分からない。",
+            "en": "It shows who accessed which object but not whether the contents are personal data."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "Amazon Macie は、S3 のデータから、個人を特定できる情報や財務情報などの機密データを自動で見つける。データの分類や、規制への対応に使える。",
+        "en": "Amazon Macie automatically discovers sensitive data in S3, such as personally identifiable information and financial information. It supports data classification and compliance."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ]
+    },
+    {
+      "id": "q0034",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "暗号化していない Amazon RDS for PostgreSQL の DB インスタンスが本番で動いている。監査で、保管時の暗号化を求められた。適切な方法はどれか。",
+        "en": "An unencrypted Amazon RDS for PostgreSQL DB instance is running in production. An audit requires encryption at rest. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "今のインスタンスの設定を変更し、次のメンテナンスの時間に暗号化を有効にする",
+            "en": "Modify the current instance to turn on encryption in the next maintenance window."
+          },
+          "explanation": {
+            "ja": "作成済みの DB インスタンスを変更して、暗号化を有効にすることはできない。",
+            "en": "You cannot turn on encryption by modifying an existing DB instance."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "今のインスタンスで SSL/TLS 接続を必須にする",
+            "en": "Require SSL/TLS connections on the current instance."
+          },
+          "explanation": {
+            "ja": "TLS は通信中のデータを守るもので、保管時の暗号化にはならない。",
+            "en": "TLS protects data in transit. It is not encryption at rest."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "今のインスタンスをマルチ AZ 配置に変更する",
+            "en": "Convert the current instance to a Multi-AZ deployment."
+          },
+          "explanation": {
+            "ja": "マルチ AZ は可用性のための機能で、暗号化の状態は変わらない。",
+            "en": "Multi-AZ is for availability and does not change the encryption state."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "暗号化した新しいインスタンスを今のインスタンスから作り、切り替える",
+            "en": "Create a new encrypted instance from the current one and switch to it."
+          },
+          "explanation": {
+            "ja": "正解。スナップショットからの復元、暗号化したリードレプリカの昇格、ブルー/グリーンデプロイで作れる。",
+            "en": "Correct. You can create it by restoring a snapshot, promoting an encrypted read replica, or using a blue/green deployment."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "RDS の既存の DB インスタンスは、変更して暗号化を有効にすることができない。KMS キーを指定して新しい DB インスタンスを作り、切り替える。停止時間を短くしたいときは、ブルー/グリーンデプロイが向く。",
+        "en": "You cannot modify an existing RDS DB instance to turn on encryption. Create a new DB instance with a KMS key and switch to it. A blue/green deployment is a good fit when you need to minimize downtime."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+      ]
+    },
+    {
+      "id": "q0035",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "決済サービスの会社が、暗号化キーを自社専用のハードウェアセキュリティモジュール（HSM）で保管することを求められている。HSM のユーザーとキーは自社だけが管理し、AWS からも見えないことが条件である。適切なサービスはどれか。",
+        "en": "A payment company must keep its encryption keys in hardware security modules (HSMs) dedicated to the company. Only the company may manage the HSM users and keys, and they must not be visible to AWS. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "KMS の AWS マネージドキー",
+            "en": "AWS managed keys in KMS"
+          },
+          "explanation": {
+            "ja": "AWS のサービスが利用者の代わりに使うキーで、キーの管理は AWS が行う。",
+            "en": "AWS services use these keys on your behalf, and AWS manages them."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS CloudHSM",
+            "en": "AWS CloudHSM"
+          },
+          "explanation": {
+            "ja": "正解。シングルテナントの HSM を使え、HSM のユーザーとキーは利用者が管理する。",
+            "en": "Correct. It provides single-tenant HSMs, and the customer manages the HSM users and keys."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Secrets Manager",
+            "en": "AWS Secrets Manager"
+          },
+          "explanation": {
+            "ja": "パスワードなどのシークレットを保管し、更新するサービスで、専用の HSM ではない。",
+            "en": "It stores and rotates secrets such as passwords. It is not a dedicated HSM."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Certificate Manager",
+            "en": "AWS Certificate Manager"
+          },
+          "explanation": {
+            "ja": "TLS 証明書を発行、管理するサービスで、専用の HSM は提供しない。",
+            "en": "It issues and manages TLS certificates and does not provide dedicated HSMs."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "CloudHSM は、VPC の中で使う専用の HSM を提供する。キーを完全に自分で管理できる代わりに、KMS より利用者の責任が大きい。専用の HSM が必要でなければ、KMS のほうが運用は簡単である。",
+        "en": "CloudHSM provides dedicated HSMs that you use in your VPC. You have full control of your keys, but you take on more responsibility than with KMS. If you do not need dedicated HSMs, KMS is simpler to operate."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      ]
+    },
+    {
+      "id": "q0036",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "S3 バケットへのアクセスで、暗号化していない HTTP の通信を禁止することになった。どのクライアントからでも、HTTPS 以外のリクエストは拒否したい。適切な方法はどれか。",
+        "en": "A company must prohibit unencrypted HTTP access to an S3 bucket. Requests that do not use HTTPS must be rejected, whichever client sends them. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "バケットのデフォルト暗号化を SSE-S3 に設定し、全オブジェクトを暗号化する",
+            "en": "Set the bucket's default encryption to SSE-S3 so that all objects are encrypted."
+          },
+          "explanation": {
+            "ja": "保管時の暗号化の設定で、HTTP の通信は禁止しない。",
+            "en": "This setting is for encryption at rest. It does not prohibit HTTP."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "aws:SecureTransport が false のリクエストを、バケットポリシーで拒否する",
+            "en": "Deny requests in the bucket policy when aws:SecureTransport is false."
+          },
+          "explanation": {
+            "ja": "正解。HTTPS を使わないリクエストを、送信元に関係なく拒否できる。",
+            "en": "Correct. This rejects requests that do not use HTTPS, regardless of the client."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "バケットの S3 Transfer Acceleration を有効にする",
+            "en": "Enable S3 Transfer Acceleration on the bucket."
+          },
+          "explanation": {
+            "ja": "遠くからの転送を速くする機能で、通信の暗号化は強制しない。",
+            "en": "This speeds up long-distance transfers and does not enforce encryption in transit."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "バケットのセキュリティグループで、80番ポートを閉じる",
+            "en": "Close port 80 in the bucket's security group."
+          },
+          "explanation": {
+            "ja": "S3 バケットにセキュリティグループは付けられない。",
+            "en": "S3 buckets do not have security groups."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "aws:SecureTransport は、リクエストが TLS で送られたかを表す条件キーである。バケットポリシーの拒否と組み合わせて、通信中の暗号化を強制できる。",
+        "en": "aws:SecureTransport is a condition key that shows whether a request was sent over TLS. Combined with a deny in a bucket policy, it enforces encryption in transit."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      ]
+    },
+    {
+      "id": "q0037",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "複数のアカウントにある RDS、EBS、EFS のバックアップを、1つの方針でまとめて管理したい。さらに、ランサムウェアなどで管理者の権限が奪われても、保持期間中はバックアップを消せないようにしたい。適切な方法はどれか。",
+        "en": "A company wants to manage backups of RDS, EBS, and EFS across multiple accounts under one policy. Backups must also be impossible to delete during the retention period, even if an administrator's permissions are compromised, for example by ransomware. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "各サービスの自動バックアップを有効にし、IAM で削除の権限を一部の管理者だけに与える",
+            "en": "Turn on automated backups in each service and use IAM to give delete permissions only to administrators."
+          },
+          "explanation": {
+            "ja": "サービスごとの管理になり、管理者の権限が奪われると削除されるおそれがある。",
+            "en": "Backups are managed per service and could be deleted if an administrator is compromised."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Backup で一元管理し、ボールトを KMS キーで暗号化する",
+            "en": "Manage backups centrally with AWS Backup and encrypt the vault with a KMS key."
+          },
+          "explanation": {
+            "ja": "一元管理はできるが、暗号化ではバックアップの削除を防げない。",
+            "en": "This is centralized, but encryption does not prevent deletion."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "各サービスのスナップショットを、Lambda で毎日 S3 バケットにコピーする",
+            "en": "Copy snapshots from each service to an S3 bucket every day with Lambda."
+          },
+          "explanation": {
+            "ja": "処理を自作して運用する必要があり、バケットの中のデータも削除できてしまう。",
+            "en": "You would have to build and operate the process, and the data in the bucket could still be deleted."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Backup で一元管理し、ボールトロックをコンプライアンスモードで設定する",
+            "en": "Manage backups centrally with AWS Backup and apply Vault Lock in compliance mode."
+          },
+          "explanation": {
+            "ja": "正解。猶予期間の後は、ルートユーザーも含めて誰もロックを解除できない。",
+            "en": "Correct. After the cooling-off period, no one, including the root user, can remove the lock."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "AWS Backup は、複数のサービスとアカウントのバックアップを、プランで一元管理する。ボールトロックのコンプライアンスモードは、保持期間中の削除や設定の変更を誰にも許さない。",
+        "en": "AWS Backup centrally manages backups across services and accounts with backup plans. Vault Lock in compliance mode does not allow anyone to delete backups or change the settings during the retention period."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      ]
+    },
+    {
+      "id": "q0038",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "AWS KMS で作ったカスタマーマネージドキー（対称暗号化キー）で、大量のデータを暗号化している。社内規程で、キーマテリアルを毎年更新することになった。アプリケーションの変更も、既存データの再暗号化も避けたい。適切な方法はどれか。",
+        "en": "A company encrypts large amounts of data with a customer managed symmetric encryption key created in AWS KMS. A new policy requires rotating the key material every year. The company wants to avoid changing applications or re-encrypting existing data. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "そのキーの自動ローテーションを有効にする",
+            "en": "Enable automatic rotation for the key."
+          },
+          "explanation": {
+            "ja": "正解。キー ID は変わらず、古いキーマテリアルも残るので、既存データはそのまま復号できる。",
+            "en": "Correct. The key ID stays the same and older key material is kept, so existing data can still be decrypted."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "毎年新しいキーを作り、古いキーを削除する",
+            "en": "Create a new key every year and delete the old one."
+          },
+          "explanation": {
+            "ja": "古いキーを削除すると、そのキーで暗号化したデータを復号できなくなる。",
+            "en": "If you delete the old key, data encrypted under it can no longer be decrypted."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "毎年新しいキーを作り、全データを新しいキーで暗号化し直す",
+            "en": "Create a new key every year and re-encrypt all data with it."
+          },
+          "explanation": {
+            "ja": "規程は満たせるが、避けたい再暗号化とアプリケーションの変更が必要になる。",
+            "en": "This meets the policy but requires the re-encryption and application changes the company wants to avoid."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "キーのエイリアスの名前を毎年変更する",
+            "en": "Change the name of the key's alias every year."
+          },
+          "explanation": {
+            "ja": "エイリアスは表示用の別名で、変えてもキーマテリアルは更新されない。",
+            "en": "An alias is only a friendly name. Changing it does not rotate the key material."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "KMS の自動ローテーションは、既定では年に1回、新しいキーマテリアルを作る。キー ID や ARN は変わらない。すでに暗号化したデータは再暗号化されず、以前のキーマテリアルで復号される。",
+        "en": "KMS automatic rotation generates new key material once a year by default. The key ID and ARN do not change. Data that is already encrypted is not re-encrypted and is decrypted with the earlier key material."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      ]
+    },
+    {
+      "id": "q0039",
+      "sectionId": "data-security",
+      "type": "single",
+      "question": {
+        "ja": "社員が S3 バケットのポリシーを誤って設定し、社内の資料がインターネットに公開された。今後はアカウントの全バケットで、誰かが公開の設定をしても外から読めないようにしたい。最も確実で手間の少ない方法はどれか。",
+        "en": "An employee misconfigured an S3 bucket policy and exposed internal documents to the internet. From now on, no bucket in the account should be publicly readable, even if someone sets a public policy. Which approach is the most reliable with the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "公開のバケットを見つけるため、担当者が毎週すべてのバケットポリシーと ACL を確認する",
+            "en": "Have staff review bucket policies every week to find public buckets."
+          },
+          "explanation": {
+            "ja": "確認するまでの間は公開されたままになる。",
+            "en": "A bucket would stay public until the next review."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "すべてのバケットで、デフォルト暗号化を SSE-S3 にする",
+            "en": "Set default encryption to SSE-S3 on all buckets."
+          },
+          "explanation": {
+            "ja": "SSE-S3 の復号は自動で行われるので、公開されたオブジェクトは誰でも読める。",
+            "en": "SSE-S3 decrypts automatically, so anyone can still read a public object."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "アカウント単位で、S3 ブロックパブリックアクセスの4つの設定をすべて有効にする",
+            "en": "Turn on all four S3 Block Public Access settings at the account level."
+          },
+          "explanation": {
+            "ja": "正解。今あるバケットにも今後作るバケットにも適用され、公開のポリシーや ACL より優先される。",
+            "en": "Correct. It applies to current and future buckets and overrides public policies and ACLs."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "すべてのバケットで、S3 バージョニングを有効にする",
+            "en": "Enable S3 Versioning on all buckets."
+          },
+          "explanation": {
+            "ja": "以前の版を残す機能で、公開は防げない。",
+            "en": "This keeps earlier versions and does not prevent public access."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "S3 ブロックパブリックアクセスは、バケット、アカウント、組織などの単位で設定でき、最も制限の強い組み合わせが適用される。公開の予定がないアカウントでは、アカウント単位で有効にすると漏れがない。",
+        "en": "S3 Block Public Access can be set at levels such as bucket, account, and organization, and the most restrictive combination applies. For accounts that never need public buckets, turning it on at the account level leaves no gaps."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ]
+    }
+  ]
+}

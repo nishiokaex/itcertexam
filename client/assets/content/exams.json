@@ -1,4 +1,4 @@
 {
   "schemaVersion": 1,
-  "exams": [{ "id": "aws-clf-c02" }]
+  "exams": [{ "id": "aws-clf-c02" }, { "id": "aws-saa-c03" }]
 }

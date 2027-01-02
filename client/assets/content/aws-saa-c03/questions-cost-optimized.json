@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q0105",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "データ分析チームが、大きなファイルを S3 に保存している。どのファイルがいつ読まれるかは予測できず、数か月読まれなかったファイルが急に頻繁に読まれることもある。取り出しの料金を気にせず、保管費用を自動で抑えたい。適切なストレージクラスはどれか。",
+        "en": "A data analytics team stores large files in S3. It cannot predict which files will be read or when, and files untouched for months may suddenly be read often. It wants to reduce storage cost automatically without worrying about retrieval charges. Which storage class is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "S3 Intelligent-Tiering",
+            "en": "S3 Intelligent-Tiering"
+          },
+          "explanation": {
+            "ja": "正解。アクセスの状況に応じて階層を自動で移し、取り出しの料金はかからない。",
+            "en": "Correct. It moves objects between tiers automatically based on access, with no retrieval charges."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "S3 標準 - 低頻度アクセス",
+            "en": "S3 Standard-Infrequent Access"
+          },
+          "explanation": {
+            "ja": "保管は安いが取り出しに料金がかかり、急に頻繁に読まれると割高になる。",
+            "en": "Storage is cheap, but retrieval is charged, so it becomes expensive if files are suddenly read often."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 Glacier Deep Archive",
+            "en": "S3 Glacier Deep Archive"
+          },
+          "explanation": {
+            "ja": "保管は最も安いが、読む前に時間のかかる復元が必要になる。",
+            "en": "Storage is the cheapest, but objects need a slow restore before they can be read."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "S3 標準",
+            "en": "S3 Standard"
+          },
+          "explanation": {
+            "ja": "頻繁に読むデータ向けで、読まれない期間の保管費用は下がらない。",
+            "en": "It is for frequently accessed data, and storage cost does not drop while files go unread."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "アクセスの傾向が分からない、または変わりやすいデータには、Intelligent-Tiering が向く。オブジェクトごとに少額の監視料金がかかり、128 KB 未満の小さなオブジェクトは自動の移動の対象にならない。",
+        "en": "Intelligent-Tiering suits data with unknown or changing access patterns. There is a small monitoring charge per object, and objects smaller than 128 KB are not moved automatically."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "q0106",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "アプリケーションのログを S3 に保存している。最初の30日は頻繁に調べるが、その後はほとんど見ない。規程で7年間の保管が必要で、古いログは取り出しに1日かかってもよい。最も費用を抑えられる方法はどれか。",
+        "en": "Application logs are stored in S3. They are examined often for the first 30 days and almost never after that. Policy requires keeping them for 7 years, and retrieving old logs may take up to a day. Which approach costs the least?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "30日後に S3 標準 - 低頻度アクセスへ移し、7年後に削除するライフサイクルルールを設定する",
+            "en": "Configure a lifecycle rule that moves logs to S3 Standard-IA after 30 days and deletes them after 7 years."
+          },
+          "explanation": {
+            "ja": "すぐに読める分だけ保管費用が高く、1日待てる条件では割高になる。",
+            "en": "It allows immediate reads but costs more to store, which is wasted when a one-day wait is acceptable."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "最初から S3 Glacier Deep Archive に保存し、調べるたびに取り出して、7年後に削除する",
+            "en": "Store logs in S3 Glacier Deep Archive from the start, restore them for each investigation, and delete them after 7 years."
+          },
+          "explanation": {
+            "ja": "最初の30日に頻繁に調べるので、取り出しの時間と料金がかさむ。",
+            "en": "Logs are examined often in the first 30 days, so restore time and charges add up."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 標準に保存したままにし、担当者が7年後に古いログを選んで削除する",
+            "en": "Keep logs in S3 Standard and have staff pick out and delete old logs after 7 years."
+          },
+          "explanation": {
+            "ja": "ほとんど見ないデータに高い保管費用がかかり、手作業も残る。",
+            "en": "This pays a high storage price for data that is rarely read and leaves manual work."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "30日後に S3 Glacier Deep Archive へ移し、7年後に削除するライフサイクルルールを設定する",
+            "en": "Configure a lifecycle rule that moves logs to S3 Glacier Deep Archive after 30 days and deletes them after 7 years."
+          },
+          "explanation": {
+            "ja": "正解。最も安いストレージクラスで保管し、期限が来たら自動で削除できる。",
+            "en": "Correct. Logs are kept in the lowest-cost storage class and deleted automatically at the deadline."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "アクセスの傾向が決まっているデータには、S3 ライフサイクルが向く。移行のルールと期限切れのルールを組み合わせ、保管費用と削除の手間を減らせる。",
+        "en": "S3 Lifecycle suits data with a known access pattern. Combining transition and expiration rules reduces both storage cost and deletion work."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "q0107",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "元の写真から作ったサムネイル画像を S3 に保存している。読まれるのは月に1回ほどだが、そのときはすぐに表示したい。失われても、元の写真から作り直せる。選択肢の中で、条件を満たし、保管費用が最も低いストレージクラスはどれか。",
+        "en": "Thumbnail images generated from original photos are stored in S3. They are read about once a month but must appear immediately when they are. If lost, they can be regenerated from the originals. Which of these storage classes has the lowest storage cost while meeting the requirements?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "S3 標準 - 低頻度アクセス",
+            "en": "S3 Standard-Infrequent Access"
+          },
+          "explanation": {
+            "ja": "すぐに取り出せるが、複数の AZ に保存するので、作り直せるデータには割高である。",
+            "en": "Retrieval is immediate, but data is stored in multiple AZs, which costs more than needed for data that can be regenerated."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "S3 1ゾーン - 低頻度アクセス",
+            "en": "S3 One Zone-Infrequent Access"
+          },
+          "explanation": {
+            "ja": "正解。1つの AZ だけに保存する分だけ安く、ミリ秒で取り出せる。",
+            "en": "Correct. It costs less because data is stored in a single AZ, and retrieval takes milliseconds."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 標準",
+            "en": "S3 Standard"
+          },
+          "explanation": {
+            "ja": "頻繁に読むデータ向けで、月に1回の利用では保管費用が高い。",
+            "en": "It is for frequently accessed data, so storage is expensive for monthly access."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "S3 Glacier Deep Archive",
+            "en": "S3 Glacier Deep Archive"
+          },
+          "explanation": {
+            "ja": "保管は安いが取り出しに時間がかかり、すぐには表示できない。",
+            "en": "Storage is cheap, but retrieval takes time, so images cannot appear immediately."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "1ゾーン - 低頻度アクセスは、作り直せるデータや、ほかの場所に複製があるデータに向く。AZ が失われるとデータも失われるので、唯一のコピーには使わない。",
+        "en": "One Zone-IA suits data that can be recreated or that has a copy elsewhere. Data is lost if the AZ is lost, so do not use it for your only copy."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ]
+    },
+    {
+      "id": "q0108",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "EC2 で動くログ処理のシステムが、数 TB のデータを先頭から順に大きな単位で読み書きする。頻繁に使い、スループットは必要だが、IOPS は重要ではない。今は汎用 SSD を使っている。費用を抑えられる EBS ボリュームはどれか。",
+        "en": "A log processing system on EC2 reads and writes several terabytes of data sequentially in large blocks. It is used frequently and needs throughput, but IOPS are not important. It currently uses General Purpose SSD. Which EBS volume reduces cost?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "プロビジョンド IOPS SSD（io2）",
+            "en": "Provisioned IOPS SSD (io2)"
+          },
+          "explanation": {
+            "ja": "高い IOPS が必要な処理向けで、この用途では費用が増える。",
+            "en": "It is for workloads that need high IOPS and would increase cost here."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "スループット最適化 HDD（st1）",
+            "en": "Throughput Optimized HDD (st1)"
+          },
+          "explanation": {
+            "ja": "正解。頻繁に使う大きな連続アクセス向けの、低価格の HDD である。",
+            "en": "Correct. It is a low-cost HDD for frequent, large sequential access."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "コールド HDD（sc1）",
+            "en": "Cold HDD (sc1)"
+          },
+          "explanation": {
+            "ja": "最も安い HDD だが、あまり使わないデータ向けで、頻繁に使う処理には性能が足りない。",
+            "en": "It is the cheapest HDD but is for infrequently accessed data and lacks performance for frequent use."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "汎用 SSD（gp3）の最大 IOPS 設定",
+            "en": "General Purpose SSD (gp3) at maximum IOPS"
+          },
+          "explanation": {
+            "ja": "IOPS は重要でないので、追加の IOPS の料金が無駄になる。",
+            "en": "IOPS are not important, so paying for extra IOPS is wasted."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "HDD のボリュームは、ビッグデータ、データウェアハウス、ログ処理のような大きな連続アクセスに向く。小さなランダムアクセスや、起動ボリュームには使わない。",
+        "en": "HDD volumes suit large sequential access, such as big data, data warehouses, and log processing. Do not use them for small random access or as boot volumes."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      ]
+    },
+    {
+      "id": "q0109",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "研究機関が、大容量の観測データを S3 で公開し、ほかの機関に使ってもらっている。利用が増え、ダウンロードの費用が予算を超えた。利用者は全員 AWS アカウントを持っている。研究機関はデータの保管費用だけを負担したい。適切な方法はどれか。",
+        "en": "A research institute shares large observation data sets in S3 with other organizations. Usage has grown, and download costs exceed the budget. All users have AWS accounts. The institute wants to pay only for storing the data. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "バケットを利用者のアカウントごとに複製する",
+            "en": "Replicate the bucket into each user's account."
+          },
+          "explanation": {
+            "ja": "複製と更新の手間が増え、大容量の転送の費用もかかる。",
+            "en": "This adds replication and update work and incurs large transfer costs."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "バケットの S3 Transfer Acceleration を有効にする",
+            "en": "Enable S3 Transfer Acceleration on the bucket."
+          },
+          "explanation": {
+            "ja": "転送は速くなるが追加の料金がかかり、負担するのも研究機関のままである。",
+            "en": "Transfers are faster but cost extra, and the institute still pays."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "データを S3 Glacier Flexible Retrieval に移す",
+            "en": "Move the data to S3 Glacier Flexible Retrieval."
+          },
+          "explanation": {
+            "ja": "保管費用は下がるが、ダウンロードの費用の負担は変わらない。",
+            "en": "Storage cost drops, but who pays for downloads does not change."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "バケットのリクエスタ支払いを有効にする",
+            "en": "Enable Requester Pays on the bucket."
+          },
+          "explanation": {
+            "ja": "正解。リクエストとダウンロードの費用を、データを使う側が支払う。",
+            "en": "Correct. The party that uses the data pays for requests and downloads."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "リクエスタ支払いのバケットでは、所有者が保管費用を、リクエストした側がリクエストとダウンロードの費用を支払う。請求先を特定するため、匿名のアクセスは使えない。",
+        "en": "In a Requester Pays bucket, the owner pays for storage, and the requester pays for requests and downloads. Anonymous access is not allowed because the requester must be identified for billing."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+      ]
+    },
+    {
+      "id": "q0110",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "多数の EC2 インスタンスが、500 GiB の gp2 ボリュームを使っている。必要な性能は、どれも 3,000 IOPS、125 MiB/秒以下である。サービスを止めず、性能を落とさずに、ストレージの費用を下げたい。最も手間の少ない方法はどれか。",
+        "en": "Many EC2 instances use 500 GiB gp2 volumes. None of them needs more than 3,000 IOPS or 125 MiB/s. The company wants to lower storage cost without stopping the service or reducing performance. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "ボリュームタイプを gp3 に変更する",
+            "en": "Change the volume type to gp3."
+          },
+          "explanation": {
+            "ja": "正解。容量あたりの単価が gp2 より低く、容量に関係なく 3,000 IOPS と 125 MiB/秒を使える。",
+            "en": "Correct. The price per GiB is lower than gp2, and 3,000 IOPS and 125 MiB/s are included regardless of size."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "ボリュームタイプを io2 に変更する",
+            "en": "Change the volume type to io2."
+          },
+          "explanation": {
+            "ja": "高い IOPS が必要な処理向けで、費用は上がる。",
+            "en": "This is for workloads that need high IOPS and would raise cost."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ボリュームを Amazon EFS に移行する",
+            "en": "Migrate the volumes to Amazon EFS."
+          },
+          "explanation": {
+            "ja": "共有のファイルストレージで、移行の手間がかかり、費用が下がるとも限らない。",
+            "en": "This is shared file storage. Migration takes work, and cost does not necessarily drop."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "ボリュームの容量を 250 GiB に縮小する",
+            "en": "Shrink the volumes to 250 GiB."
+          },
+          "explanation": {
+            "ja": "EBS ボリュームの容量は、変更の操作では小さくできない。",
+            "en": "You cannot reduce the size of an EBS volume by modifying it."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "gp3 は、容量とは別に IOPS とスループットを設定できる。gp2 の性能は容量に比例するので、性能のために容量を増やしていた場合は、さらに費用を下げられる。タイプの変更は、使用中のまま行える。",
+        "en": "With gp3, you set IOPS and throughput separately from size. gp2 performance scales with size, so if you enlarged volumes only for performance, you can save even more. The type can be changed while the volume is in use."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html"
+      ]
+    },
+    {
+      "id": "q0111",
+      "sectionId": "storage-cost",
+      "type": "single",
+      "question": {
+        "ja": "バージョニングを有効にした S3 バケットの費用が、ファイルの数は変わらないのに増え続けている。調べると、上書きされた古いバージョンと、中断したマルチパートアップロードの断片がたまっていた。30日より古いバージョンは不要である。適切な対応はどれか。",
+        "en": "The cost of a versioning-enabled S3 bucket keeps rising although the number of files has not changed. Old versions left by overwrites and parts from interrupted multipart uploads have piled up. Versions older than 30 days are not needed. What is the appropriate fix?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "バージョニングを停止し、古いバージョンが消えるのを待つ",
+            "en": "Suspend versioning and wait for the old versions to disappear."
+          },
+          "explanation": {
+            "ja": "停止しても、すでにあるバージョンは残り続ける。",
+            "en": "Existing versions remain even after versioning is suspended."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "現行バージョンを30日後に期限切れにする、ライフサイクルルールだけを設定する",
+            "en": "Configure only a lifecycle rule that expires current versions after 30 days."
+          },
+          "explanation": {
+            "ja": "必要な最新のファイルに削除マーカーが付き、古いバージョンも残ったままになる。",
+            "en": "This puts delete markers on the current files that are needed, and old versions still remain."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "非現行バージョンと未完了のアップロードを削除する、ライフサイクルルールを設定する",
+            "en": "Configure lifecycle rules that delete noncurrent versions and incomplete uploads."
+          },
+          "explanation": {
+            "ja": "正解。古いバージョンと断片を、指定した日数の後に自動で削除できる。",
+            "en": "Correct. Old versions and leftover parts are deleted automatically after the number of days you set."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "バケットのデフォルト暗号化を SSE-S3 に変更し、保存される容量を圧縮する",
+            "en": "Change default encryption to SSE-S3 to compress the stored data."
+          },
+          "explanation": {
+            "ja": "暗号化してもデータは圧縮されず、容量は減らない。",
+            "en": "Encryption does not compress data, so storage does not shrink."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "バージョニングを使うバケットでは、見えない古いバージョンにも保管費用がかかる。ライフサイクルルールで、非現行バージョンの保持日数や残す数を決めておく。",
+        "en": "In versioning-enabled buckets, you also pay for old versions that are not visible. Use lifecycle rules to set how many days or how many noncurrent versions to keep."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+      ]
+    },
+    {
+      "id": "q0112",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "毎晩、大量の画像を分けて解析するバッチ処理を EC2 で動かしている。各処理は数分で終わり、途中で止まっても別のインスタンスでやり直せる。終わる時刻には余裕がある。費用を最も抑えられる購入方法はどれか。",
+        "en": "A nightly batch job on EC2 splits up and analyzes a large number of images. Each unit takes a few minutes and can be rerun on another instance if interrupted. There is plenty of time to finish. Which purchasing option costs the least?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "オンデマンドインスタンス",
+            "en": "On-Demand Instances"
+          },
+          "explanation": {
+            "ja": "中断はされないが、割引がないので、中断に耐えられる処理には割高である。",
+            "en": "They are not interrupted but have no discount, so they cost more than needed for interruptible work."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "専有ホスト（Dedicated Hosts）",
+            "en": "Dedicated Hosts"
+          },
+          "explanation": {
+            "ja": "物理サーバーを専有する方法で、主にライセンスや規制の条件があるときに使う。",
+            "en": "These dedicate a physical server to you and are mainly for licensing or compliance needs."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "オンデマンドキャパシティ予約",
+            "en": "On-Demand Capacity Reservations"
+          },
+          "explanation": {
+            "ja": "容量を確保するためのもので、それだけでは割引にならない。",
+            "en": "These secure capacity and give no discount by themselves."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "スポットインスタンス",
+            "en": "Spot Instances"
+          },
+          "explanation": {
+            "ja": "正解。EC2 の余剰の容量を大幅な割引で使え、中断に耐えられる処理に向く。",
+            "en": "Correct. They use spare EC2 capacity at steep discounts and suit work that tolerates interruption."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "スポットインスタンスは、AWS が容量を必要とすると、2分前の通知で中断されることがある。バッチ処理、データ分析、ステートレスな処理のように、やり直せる仕事に使う。",
+        "en": "Spot Instances can be interrupted with a two-minute notice when AWS needs the capacity back. Use them for work that can be rerun, such as batch processing, data analysis, and stateless tasks."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      ]
+    },
+    {
+      "id": "q0113",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "本番のシステムが、EC2、Fargate、Lambda を組み合わせて動いている。計算の利用額は毎月安定しているが、今後1年の間に、EC2 から Fargate へ移したり、リージョンやインスタンスファミリーを変えたりする予定がある。適切な割引の方法はどれか。",
+        "en": "A production system runs on a combination of EC2, Fargate, and Lambda. Monthly compute spending is stable, but within the next year the company plans to move from EC2 to Fargate and change Regions and instance families. Which discount option is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "EC2 Instance Savings Plans",
+            "en": "EC2 Instance Savings Plans"
+          },
+          "explanation": {
+            "ja": "割引率は高いが、リージョンとインスタンスファミリーを決める必要があり、Fargate と Lambda には適用されない。",
+            "en": "The discount is larger, but you commit to a Region and instance family, and they do not cover Fargate or Lambda."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Compute Savings Plans",
+            "en": "Compute Savings Plans"
+          },
+          "explanation": {
+            "ja": "正解。EC2、Fargate、Lambda に適用され、リージョンやファミリーを変えても割引が続く。",
+            "en": "Correct. They apply to EC2, Fargate, and Lambda, and the discount continues when Regions or families change."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "EC2 のリザーブドインスタンス",
+            "en": "EC2 Reserved Instances"
+          },
+          "explanation": {
+            "ja": "EC2 だけが対象で、Fargate や Lambda の利用には適用されない。",
+            "en": "They cover only EC2 and do not apply to Fargate or Lambda usage."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "EC2 のスポットインスタンス",
+            "en": "EC2 Spot Instances"
+          },
+          "explanation": {
+            "ja": "中断されることがあるので、本番のシステム全体をこれだけで動かすのには向かない。",
+            "en": "They can be interrupted, so they are not suited to running an entire production system on their own."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "Savings Plans は、1年または3年の間、1時間あたりの利用額を約束する代わりに割引を受ける。構成を変える予定があるときは、柔軟な Compute Savings Plans が向く。",
+        "en": "With Savings Plans, you commit to an hourly spend for 1 or 3 years in exchange for a discount. When you expect your architecture to change, the flexible Compute Savings Plans fit best."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      ]
+    },
+    {
+      "id": "q0114",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "S3 にファイルが届くたびに、数秒の変換スクリプトを実行している。ファイルは1日に数十件しか届かないが、そのために EC2 インスタンスを1日中動かしている。費用と運用の手間を最も減らせる方法はどれか。",
+        "en": "Each time a file arrives in S3, a conversion script runs for a few seconds. Only a few dozen files arrive each day, but an EC2 instance runs all day for this. Which approach reduces cost and operational effort the most?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "同じ EC2 インスタンスのリザーブドインスタンスを購入する",
+            "en": "Purchase a Reserved Instance for the same EC2 instance."
+          },
+          "explanation": {
+            "ja": "単価は下がるが、ほとんど使わない時間の分も支払い続ける。",
+            "en": "The rate drops, but you keep paying for time that is mostly idle."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "EC2 インスタンスを Auto Scaling グループに入れ、最小を1台にする",
+            "en": "Put the EC2 instance in an Auto Scaling group with a minimum of 1."
+          },
+          "explanation": {
+            "ja": "常に1台が動き続けるので、費用は変わらない。",
+            "en": "One instance still runs all the time, so cost does not change."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 のイベントで起動する Lambda 関数に置き換える",
+            "en": "Replace it with a Lambda function triggered by S3 events."
+          },
+          "explanation": {
+            "ja": "正解。実行した時間とリクエストの分だけ支払い、サーバーの管理もなくなる。",
+            "en": "Correct. You pay only for requests and run time, and there is no server to manage."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "スクリプトをコンテナにし、Fargate のタスクを常に1つ動かす",
+            "en": "Containerize the script and keep one Fargate task running at all times."
+          },
+          "explanation": {
+            "ja": "サーバーの管理はなくなるが、待っている時間の費用がかかり続ける。",
+            "en": "There is no server to manage, but you still pay for idle time."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "実行時間が短く、たまにしか動かない処理には Lambda が向く。反対に、常に高い負荷が続く処理では、EC2 や Fargate に割引を組み合わせるほうが安いこともある。",
+        "en": "Lambda suits short tasks that run only occasionally. For constantly high load, EC2 or Fargate with a discount plan can be cheaper."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+      ]
+    },
+    {
+      "id": "q0115",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "複数のアカウントにある開発用の EC2 と RDS のインスタンスが、平日の昼しか使わないのに、夜間と週末も動いている。タグを付けたものだけを、決めた時間に自動で止めて、朝に起動したい。最も手間の少ない方法はどれか。",
+        "en": "Development EC2 and RDS instances in several accounts run nights and weekends even though they are used only on weekdays. The company wants tagged instances to stop and start automatically at set times. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Instance Scheduler on AWS を導入し、スケジュールを設定する",
+            "en": "Deploy Instance Scheduler on AWS and configure schedules."
+          },
+          "explanation": {
+            "ja": "正解。タグとスケジュールに従い、複数のアカウントの EC2 と RDS を停止、起動できる。",
+            "en": "Correct. It stops and starts EC2 and RDS in multiple accounts according to tags and schedules."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "開発用のインスタンスに、リザーブドインスタンスを購入する",
+            "en": "Purchase Reserved Instances for the development instances."
+          },
+          "explanation": {
+            "ja": "常に動かす場合の単価が下がるもので、動かす時間は減らない。",
+            "en": "This lowers the rate for always-on use but does not reduce running hours."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "終業時に各自が手動で停止するよう、開発者に依頼する",
+            "en": "Ask developers to stop their instances manually at the end of the day."
+          },
+          "explanation": {
+            "ja": "止め忘れが起こり、自動で行うという条件を満たさない。",
+            "en": "People forget, and this is not automatic."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Budgets で予算を決め、超えたら開発者にメールを送る",
+            "en": "Set a budget in AWS Budgets and email developers when it is exceeded."
+          },
+          "explanation": {
+            "ja": "使いすぎに気付けるが、決めた時間の停止はしない。",
+            "en": "This reveals overspending but does not stop instances at set times."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "使わない時間に止めるだけで、開発環境の費用は大きく下がる。Instance Scheduler on AWS は AWS が提供するソリューションで、Lambda とタグを使って停止と起動を自動にする。停止中も、ストレージの料金はかかる。",
+        "en": "Simply stopping instances when they are not in use greatly lowers the cost of development environments. Instance Scheduler on AWS is a solution provided by AWS that automates stopping and starting with Lambda and tags. Storage is still charged while instances are stopped."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html"
+      ]
+    },
+    {
+      "id": "q0116",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "200台の EC2 インスタンスの多くが、必要以上に大きいと見られている。実際の使用状況に基づいて、インスタンスごとに適切なタイプの推奨を得たい。適切なサービスはどれか。",
+        "en": "Many of a company's 200 EC2 instances appear to be larger than necessary. It wants a recommended instance type for each one based on actual usage. Which service is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Budgets",
+            "en": "AWS Budgets"
+          },
+          "explanation": {
+            "ja": "予算を決めて、超えそうなときに知らせるサービスである。",
+            "en": "It lets you set budgets and alerts you when you are about to exceed them."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Config",
+            "en": "AWS Config"
+          },
+          "explanation": {
+            "ja": "設定の記録とルールの評価を行うもので、適切な大きさの推奨はしない。",
+            "en": "It records configurations and evaluates rules. It does not recommend sizes."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Compute Optimizer",
+            "en": "AWS Compute Optimizer"
+          },
+          "explanation": {
+            "ja": "正解。設定と使用状況の指標を分析し、リソースごとに適切な大きさを推奨する。",
+            "en": "Correct. It analyzes configuration and utilization metrics and recommends the right size for each resource."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Pricing Calculator",
+            "en": "AWS Pricing Calculator"
+          },
+          "explanation": {
+            "ja": "構成や使用量をもとに費用を見積もる道具で、適切な大きさは推奨しない。",
+            "en": "It estimates costs from a configuration and usage. It does not recommend the right size."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "使用状況に合わせて大きさを見直すことを、ライトサイジングと呼ぶ。Compute Optimizer は、EC2 のほかに EBS や Lambda なども対象にする。割引の契約は、見直した後に結ぶと無駄がない。",
+        "en": "Adjusting size to match usage is called rightsizing. Compute Optimizer also covers resources such as EBS and Lambda. Rightsize first, then commit to discounts, so that you do not commit to waste."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      ]
+    },
+    {
+      "id": "q0117",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "大きなデータをメモリに読み込むのに、起動から40分かかる分析ツールを EC2 で動かしている。使うのは平日の昼だけで、使わない間の料金は止めたい。再開したら、メモリの内容が残った状態ですぐに使いたい。適切な方法はどれか。",
+        "en": "An analysis tool on EC2 takes 40 minutes after startup to load a large data set into memory. It is used only during the day on weekdays. The company wants to stop paying for the instance when it is idle and resume right away with the memory contents intact. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "インスタンスを休止（ハイバネート）する",
+            "en": "Hibernate the instance."
+          },
+          "explanation": {
+            "ja": "正解。メモリの内容を EBS のルートボリュームに保存し、再開のときに読み戻す。",
+            "en": "Correct. Memory contents are saved to the EBS root volume and loaded back on resume."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "インスタンスを停止し、次の朝に起動する",
+            "en": "Stop the instance and start it the next morning."
+          },
+          "explanation": {
+            "ja": "通常の停止ではメモリの内容が失われ、毎朝40分の読み込みが必要になる。",
+            "en": "A normal stop loses memory contents, so the 40-minute load is needed every morning."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "インスタンスを終了し、AMI から作り直す",
+            "en": "Terminate the instance and recreate it from an AMI."
+          },
+          "explanation": {
+            "ja": "AMI にメモリの内容は含まれず、読み込みからやり直しになる。",
+            "en": "An AMI does not include memory contents, so loading starts over."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "インスタンスを毎晩、小さなタイプに変更する",
+            "en": "Change the instance to a smaller type every night."
+          },
+          "explanation": {
+            "ja": "タイプの変更には停止が必要で、メモリの内容は失われる。",
+            "en": "Changing the type requires a stop, which loses memory contents."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "休止中は、インスタンスの使用料金がかからない。メモリの内容を含む EBS ボリュームの料金はかかる。休止を使うには、起動するときに有効にしておく必要があり、対応するインスタンスの条件もある。",
+        "en": "You are not charged for instance usage while it is hibernated. You do pay for the EBS volumes, including the saved memory contents. Hibernation must be enabled at launch, and the instance must meet the prerequisites."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html"
+      ]
+    },
+    {
+      "id": "q0118",
+      "sectionId": "compute-cost",
+      "type": "single",
+      "question": {
+        "ja": "1つの AWS アカウントを、3つの部門が共有している。毎月の AWS の費用を部門ごとに集計し、社内で請求したい。適切な方法はどれか。",
+        "en": "Three departments share one AWS account. The company wants to total AWS costs by department each month for internal billing. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "リソースの名前に部門名を入れ、請求書を見て手で集計する",
+            "en": "Include the department in resource names and total the bill by hand."
+          },
+          "explanation": {
+            "ja": "請求書はリソースの名前では分類されず、手作業の負担も大きい。",
+            "en": "The bill is not grouped by resource name, and manual work is heavy."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "部門ごとに IAM グループを作り、利用者を分ける",
+            "en": "Create an IAM group for each department and separate the users."
+          },
+          "explanation": {
+            "ja": "操作の権限は分けられるが、費用はグループごとに集計されない。",
+            "en": "This separates permissions, but costs are not totaled by group."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "部門ごとに CloudWatch のダッシュボードを作る",
+            "en": "Create a CloudWatch dashboard for each department."
+          },
+          "explanation": {
+            "ja": "性能などの指標を見るためのもので、部門ごとの費用の集計には向かない。",
+            "en": "Dashboards show metrics such as performance and are not meant for totaling costs by department."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "リソースに部門のタグを付け、コスト配分タグとして有効にする",
+            "en": "Tag resources by department and activate the tag as a cost allocation tag."
+          },
+          "explanation": {
+            "ja": "正解。有効にしたタグは、Cost Explorer などで費用を分類する軸に使える。",
+            "en": "Correct. Once activated, the tag can be used to group costs in tools such as Cost Explorer."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "タグは付けるだけでは費用の分析に使えず、請求の画面でコスト配分タグとして有効にする必要がある。アカウントを部門ごとに分け、AWS Organizations の一括請求で集計する方法もある。",
+        "en": "Applying tags is not enough for cost analysis. You must activate them as cost allocation tags in the billing console. Another option is to separate accounts by department and use consolidated billing in AWS Organizations."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      ]
+    },
+    {
+      "id": "q0119",
+      "sectionId": "database-cost",
+      "type": "single",
+      "question": {
+        "ja": "社内の開発用データベースに Amazon Aurora PostgreSQL を使っている。使うのは1日に数時間で、時間帯は決まっていない。使っていない間の計算の料金をなくし、接続したら自動で使えるようにしたい。再開の少しの待ち時間は問題ない。適切な方法はどれか。",
+        "en": "An internal development database runs on Amazon Aurora PostgreSQL. It is used a few hours a day at irregular times. The company wants no compute charges while it is idle and wants it to become available automatically on connection. A short wait on resume is acceptable. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "プロビジョンドのインスタンスを使い、リザーブドインスタンスを購入する",
+            "en": "Use a provisioned instance and purchase a reserved instance."
+          },
+          "explanation": {
+            "ja": "常に使う場合の割引で、使わない時間の分も支払う。",
+            "en": "This is a discount for constant use, and you also pay for idle time."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Aurora Serverless を使い、最小容量を 0 ACU にする",
+            "en": "Use Aurora Serverless with a minimum capacity of 0 ACUs."
+          },
+          "explanation": {
+            "ja": "正解。接続がない状態が続くと自動で一時停止し、接続の要求で再開する。",
+            "en": "Correct. It pauses automatically after a period without connections and resumes on a connection request."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "プロビジョンドのインスタンスを使い、レプリカを自動で増減させる",
+            "en": "Use a provisioned instance with automatic scaling of replicas."
+          },
+          "explanation": {
+            "ja": "読み取りの性能を調整する機能で、ライターのインスタンスは動き続ける。",
+            "en": "This adjusts read capacity, and the writer instance keeps running."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "Aurora Global Database を使い、使わないリージョンを停止する",
+            "en": "Use Aurora Global Database and stop the unused Region."
+          },
+          "explanation": {
+            "ja": "リージョンをまたぐ災害対策などの機能で、費用は増える。",
+            "en": "This is for cross-Region disaster recovery and similar needs, and it raises cost."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "Aurora Serverless は、負荷に応じて容量を自動で増減する。利用が断続的な開発環境や、需要を予測できないアプリケーションに向く。一時停止中も、ストレージの料金はかかる。",
+        "en": "Aurora Serverless scales capacity automatically with load. It suits development environments with intermittent use and applications with unpredictable demand. Storage is still charged while it is paused."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+      ]
+    },
+    {
+      "id": "q0120",
+      "sectionId": "database-cost",
+      "type": "single",
+      "question": {
+        "ja": "新しいアプリケーションのデータを Amazon DynamoDB に保存する。アクセスの量は予測できず、ほとんどない時間と、急に増える時間がある。容量を見積もる手間をかけず、使わない容量に支払うことも避けたい。適切な設定はどれか。",
+        "en": "A new application stores data in Amazon DynamoDB. Traffic is unpredictable, with long quiet periods and sudden spikes. The company does not want to plan capacity or pay for capacity it does not use. Which setting is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "プロビジョンドキャパシティモード（最大の需要に合わせて固定）",
+            "en": "Provisioned capacity mode, fixed at peak demand"
+          },
+          "explanation": {
+            "ja": "需要が少ない時間も、確保した容量の分を支払う。",
+            "en": "You pay for the provisioned capacity even at quiet times."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "オンデマンドキャパシティモード",
+            "en": "On-demand capacity mode"
+          },
+          "explanation": {
+            "ja": "正解。読み書きしたリクエストの分だけ支払い、容量を決める必要がない。",
+            "en": "Correct. You pay per read and write request, with no capacity to set."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "プロビジョンドキャパシティモードとリザーブドキャパシティ",
+            "en": "Provisioned capacity mode with reserved capacity"
+          },
+          "explanation": {
+            "ja": "安定した利用量を約束する割引で、予測できない需要には合わない。",
+            "en": "This is a discount for committing to steady usage and does not fit unpredictable demand."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "DynamoDB グローバルテーブル",
+            "en": "DynamoDB global tables"
+          },
+          "explanation": {
+            "ja": "複数リージョンに複製する機能で、複製の分の費用が増える。",
+            "en": "This replicates across Regions and adds cost for the replicas."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "オンデマンドは、需要が読めないアプリケーションや、急な変動があるアプリケーションに向く。利用が安定していて予測できるなら、プロビジョンドのほうが安くなることがある。",
+        "en": "On-demand suits applications with unpredictable or spiky demand. If usage is steady and predictable, provisioned mode can cost less."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+      ]
+    },
+    {
+      "id": "q0121",
+      "sectionId": "database-cost",
+      "type": "single",
+      "question": {
+        "ja": "DynamoDB のテーブルに、24時間で不要になるセッション情報を保存している。古い項目がたまって保管費用が増えている。今は毎晩バッチで削除しているが、その書き込みの費用もかかる。不要な項目がすぐに消えなくてもよい。最も費用を抑えられる方法はどれか。",
+        "en": "A DynamoDB table stores session data that is not needed after 24 hours. Old items pile up and increase storage cost. A nightly batch job deletes them, but those writes also cost money. Expired items do not have to disappear immediately. Which approach costs the least?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "毎晩のバッチをやめて、1時間ごとの Lambda 関数で削除する",
+            "en": "Replace the nightly batch with a Lambda function that deletes items every hour."
+          },
+          "explanation": {
+            "ja": "実行する仕組みが変わるだけで、削除の書き込みの費用はかかる。",
+            "en": "Only the mechanism changes. The deletes still incur write charges."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "DynamoDB Streams を有効にし、古い項目を S3 に移す",
+            "en": "Enable DynamoDB Streams and move old items to S3."
+          },
+          "explanation": {
+            "ja": "Streams は変更の記録で、テーブルの古い項目を消すことはしない。",
+            "en": "Streams records changes. It does not remove old items from the table."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "テーブルのポイントインタイムリカバリを有効にする",
+            "en": "Enable point-in-time recovery on the table."
+          },
+          "explanation": {
+            "ja": "復元のためのバックアップで、費用が増え、古い項目も消えない。",
+            "en": "This is a backup for restores. It adds cost and does not remove old items."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "有効期限の属性を決めて、Time to Live（TTL）を有効にする",
+            "en": "Define an expiration attribute and enable Time to Live (TTL)."
+          },
+          "explanation": {
+            "ja": "正解。期限を過ぎた項目を、書き込みの容量を使わずに自動で削除する。",
+            "en": "Correct. Expired items are deleted automatically without consuming write throughput."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "TTL は、項目ごとの期限を過ぎたデータを自動で削除する。削除は期限の直後とは限らず、通常は数日以内に行われる。厳密に除きたいときは、読み取りの条件で期限切れの項目を外す。",
+        "en": "TTL automatically deletes items after their expiration time. Deletion is not immediate and typically happens within a few days. If you need to exclude expired items strictly, filter them out when reading."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+      ]
+    },
+    {
+      "id": "q0122",
+      "sectionId": "database-cost",
+      "type": "single",
+      "question": {
+        "ja": "本番の Amazon RDS for PostgreSQL の DB インスタンスが、24時間、同じ大きさで動き続けている。今後3年間は使い続け、構成も変えない予定である。性能と可用性を変えずに、費用を下げる方法はどれか。",
+        "en": "A production Amazon RDS for PostgreSQL DB instance runs 24 hours a day at the same size. The company will keep using it with the same configuration for the next 3 years. How can it lower the cost without changing performance or availability?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "リザーブド DB インスタンスを3年の期間で購入する",
+            "en": "Purchase a reserved DB instance for a 3-year term."
+          },
+          "explanation": {
+            "ja": "正解。1年または3年の利用を約束すると、オンデマンドより大きな割引を受けられる。",
+            "en": "Correct. Committing to 1 or 3 years gives a significant discount compared with On-Demand."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Compute Savings Plans を3年の期間で購入する",
+            "en": "Purchase a Compute Savings Plan for a 3-year term."
+          },
+          "explanation": {
+            "ja": "EC2、Fargate、Lambda が対象で、RDS の利用には適用されない。",
+            "en": "It covers EC2, Fargate, and Lambda and does not apply to RDS usage."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "DB インスタンスを毎晩停止し、毎朝起動する",
+            "en": "Stop the DB instance every night and start it every morning."
+          },
+          "explanation": {
+            "ja": "本番で24時間使っているので、止めるとサービスが使えなくなる。",
+            "en": "It is used in production 24 hours a day, so stopping it interrupts the service."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "マルチ AZ 配置をやめて、シングル AZ にする",
+            "en": "Change from a Multi-AZ to a Single-AZ deployment."
+          },
+          "explanation": {
+            "ja": "費用は下がるが、可用性も下がるので条件に合わない。",
+            "en": "This costs less but reduces availability, which violates the requirement."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "リザーブド DB インスタンスは、物理的なインスタンスではなく、条件の合う DB インスタンスに自動で適用される料金の割引である。常に使い、構成が変わらないデータベースに向く。",
+        "en": "A reserved DB instance is not a physical instance but a billing discount that applies automatically to matching DB instances. It suits databases that are always in use and whose configuration does not change."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+        "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+      ]
+    },
+    {
+      "id": "q0123",
+      "sectionId": "database-cost",
+      "type": "single",
+      "question": {
+        "ja": "オンプレミスの Oracle Database のライセンス費用をなくすため、Amazon Aurora PostgreSQL に移行する。スキーマとストアドプロシージャの変換の手間を減らし、移行中もアプリケーションをできるだけ止めたくない。適切な方法はどれか。",
+        "en": "To eliminate Oracle Database license costs, a company is migrating from on premises to Amazon Aurora PostgreSQL. It wants to reduce the work of converting schemas and stored procedures and to keep the application running as much as possible during migration. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Oracle のバックアップファイルを S3 に置き、Aurora PostgreSQL に直接復元する",
+            "en": "Put an Oracle backup file in S3 and restore it directly to Aurora PostgreSQL."
+          },
+          "explanation": {
+            "ja": "エンジンが違うので、Oracle のバックアップは PostgreSQL に復元できない。",
+            "en": "The engines differ, so an Oracle backup cannot be restored to PostgreSQL."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "Amazon RDS for Oracle に移行し、ライセンス込みの料金で使い続ける",
+            "en": "Migrate to Amazon RDS for Oracle and keep using it with license-included pricing."
+          },
+          "explanation": {
+            "ja": "移行は簡単だが、Oracle のライセンス費用は料金に含まれて残る。",
+            "en": "Migration is easier, but the Oracle license cost remains as part of the price."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "スキーマを変換ツールで変換し、AWS DMS でデータを継続的に複製する",
+            "en": "Convert the schema with a conversion tool and replicate data continuously with AWS DMS."
+          },
+          "explanation": {
+            "ja": "正解。DMS Schema Conversion などで変換を自動化し、変更を複製し続けて、切り替えの停止を短くできる。",
+            "en": "Correct. DMS Schema Conversion or a similar tool automates conversion, and ongoing replication shortens the cutover downtime."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS DataSync で、Oracle のデータファイルを Aurora のストレージに転送する",
+            "en": "Transfer Oracle data files to Aurora storage with AWS DataSync."
+          },
+          "explanation": {
+            "ja": "ファイルの転送サービスで、データベースの変換や移行はできない。",
+            "en": "It transfers files and cannot convert or migrate a database."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "違うエンジンへの移行（異種移行）では、スキーマの変換とデータの移行を分けて考える。自動で変換できない部分は、手作業で直す。同じエンジンどうしなら、変換は不要である。",
+        "en": "For a migration to a different engine (a heterogeneous migration), treat schema conversion and data migration separately. Parts that cannot be converted automatically are fixed by hand. Between the same engines, no conversion is needed."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+        "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Source.Oracle.html"
+      ]
+    },
+    {
+      "id": "q0124",
+      "sectionId": "database-cost",
+      "type": "single",
+      "question": {
+        "ja": "四半期に1回、3日間だけ使う監査用の Amazon RDS の DB インスタンスがある。データは次の監査まで変わらない。使わない期間の費用を最も抑えられる方法はどれか。",
+        "en": "An Amazon RDS DB instance for audits is used for only 3 days each quarter. Its data does not change until the next audit. Which approach has the lowest cost while it is not in use?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "DB インスタンスを停止したままにして、次の監査で起動する",
+            "en": "Leave the DB instance stopped and start it for the next audit."
+          },
+          "explanation": {
+            "ja": "停止中もストレージの料金がかかり、連続7日を過ぎると自動で起動する。",
+            "en": "Storage is charged while it is stopped, and it starts automatically after 7 consecutive days."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "DB インスタンスのクラスを最小にして、動かし続ける",
+            "en": "Change to the smallest instance class and keep it running."
+          },
+          "explanation": {
+            "ja": "小さくしても、インスタンスとストレージの料金が毎日かかる。",
+            "en": "Even at a small size, instance and storage charges accrue every day."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "DB インスタンスに、1年のリザーブド DB インスタンスを購入する",
+            "en": "Purchase a 1-year reserved DB instance for it."
+          },
+          "explanation": {
+            "ja": "常に使うデータベースのための割引で、年に12日の利用では割高になる。",
+            "en": "This discount is for databases in constant use and is expensive for 12 days of use a year."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "手動スナップショットを取って DB インスタンスを削除し、次の監査で復元する",
+            "en": "Take a manual snapshot, delete the DB instance, and restore it for the next audit."
+          },
+          "explanation": {
+            "ja": "正解。使わない間は、スナップショットの保管費用だけで済む。",
+            "en": "Correct. While it is not in use, you pay only for snapshot storage."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "RDS の停止は、数日の間だけ使わないときに向く。長く使わないときは、スナップショットから復元する。手動スナップショットは、自分で削除するまで残る。復元した後はエンドポイントを確認する。",
+        "en": "Stopping RDS suits idle periods of a few days. For longer periods, restore from a snapshot instead. Manual snapshots remain until you delete them. Check the endpoint after restoring."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html"
+      ]
+    },
+    {
+      "id": "q0125",
+      "sectionId": "network-cost",
+      "type": "single",
+      "question": {
+        "ja": "プライベートサブネットの EC2 インスタンスが、NAT ゲートウェイを通して、同じリージョンの S3 に毎月数百 TB を送っている。NAT ゲートウェイのデータ処理料金が高い。アプリケーションを変えずに費用を下げる方法はどれか。",
+        "en": "EC2 instances in private subnets send hundreds of terabytes a month to S3 in the same Region through a NAT gateway. The NAT gateway's data processing charges are high. How can the company lower the cost without changing the application?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "NAT ゲートウェイを AZ ごとに増やし、通信を分散する",
+            "en": "Add NAT gateways in each AZ and spread the traffic."
+          },
+          "explanation": {
+            "ja": "処理するデータの総量は同じなので、データ処理料金は減らない。",
+            "en": "The total data processed stays the same, so processing charges do not drop."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "S3 のゲートウェイエンドポイントを作り、ルートテーブルに追加する",
+            "en": "Create a gateway endpoint for S3 and add it to the route table."
+          },
+          "explanation": {
+            "ja": "正解。S3 への通信が NAT ゲートウェイを通らなくなり、エンドポイントの料金もかからない。",
+            "en": "Correct. S3 traffic no longer passes through the NAT gateway, and the endpoint itself is free."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "S3 のインターフェイスエンドポイントを、全サブネットに作る",
+            "en": "Create interface endpoints for S3 in every subnet."
+          },
+          "explanation": {
+            "ja": "NAT は通らなくなるが、時間とデータ量に応じた料金がかかる。",
+            "en": "Traffic avoids the NAT gateway, but hourly and per-GB charges apply."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "S3 Transfer Acceleration を有効にし、転送を速くする",
+            "en": "Enable S3 Transfer Acceleration to speed up transfers."
+          },
+          "explanation": {
+            "ja": "追加の料金がかかり、NAT ゲートウェイの料金も減らない。",
+            "en": "This costs extra and does not reduce NAT gateway charges."
+          }
+        }
+      ],
+      "answerIds": [
+        "b"
+      ],
+      "explanation": {
+        "ja": "NAT ゲートウェイには、時間の料金と、処理したデータ量の料金がかかる。S3 と DynamoDB への通信をゲートウェイエンドポイントに移すと、NAT の費用を減らせる。",
+        "en": "A NAT gateway has an hourly charge and a charge for the data it processes. Moving S3 and DynamoDB traffic to gateway endpoints reduces NAT costs."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+        "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+      ]
+    },
+    {
+      "id": "q0126",
+      "sectionId": "network-cost",
+      "type": "single",
+      "question": {
+        "ja": "開発環境の VPC が3つの AZ を使い、各 AZ にゾーン単位の NAT ゲートウェイがある。外への通信は、ときどきソフトウェアを更新する程度で少ない。AZ の障害のときに、外へ通信できなくなってもよい。NAT の費用を下げる方法はどれか。",
+        "en": "A development VPC uses three AZs, each with its own zonal NAT gateway. Outbound traffic is light, mostly occasional software updates. Losing outbound access during an AZ failure is acceptable. How can the company lower its NAT cost?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "NAT ゲートウェイを残し、各サブネットのルートを互いに別の AZ に向ける",
+            "en": "Keep the NAT gateways and route each subnet to one in a different AZ."
+          },
+          "explanation": {
+            "ja": "数は減らず、AZ をまたぐ転送料金が増える。",
+            "en": "The number does not change, and cross-AZ transfer charges increase."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "NAT ゲートウェイを、3つの Network Load Balancer に置き換える",
+            "en": "Replace the NAT gateways with three Network Load Balancers."
+          },
+          "explanation": {
+            "ja": "NLB は受信の通信を振り分けるもので、NAT の代わりにはならない。",
+            "en": "An NLB distributes incoming traffic and does not replace NAT."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "NAT ゲートウェイを1つに減らし、3つの AZ で共有する",
+            "en": "Reduce to one NAT gateway shared by all three AZs."
+          },
+          "explanation": {
+            "ja": "正解。時間の料金が1つ分になり、通信が少なければ AZ 間の転送料金も小さい。",
+            "en": "Correct. The hourly charge drops to one gateway, and with light traffic, cross-AZ transfer charges are small."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "NAT ゲートウェイを残し、Elastic IP アドレスを2つずつに増やす",
+            "en": "Keep the NAT gateways and give each a second Elastic IP address."
+          },
+          "explanation": {
+            "ja": "同時接続数を増やす設定で、費用は増える。",
+            "en": "This raises the number of simultaneous connections and adds cost."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "本番では、可用性のために AZ ごとの NAT ゲートウェイを選ぶ。可用性の要件がゆるい環境では、1つを共有して費用を下げられる。AZ をまたぐ通信が多い場合は、転送料金と比べて決める。",
+        "en": "In production, choose a NAT gateway per AZ for availability. Where availability requirements are relaxed, sharing one lowers the cost. If there is a lot of cross-AZ traffic, weigh it against the transfer charges."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+      ]
+    },
+    {
+      "id": "q0127",
+      "sectionId": "network-cost",
+      "type": "single",
+      "question": {
+        "ja": "同じリージョンの2つの VPC の間で、毎月数百 TB のデータをやり取りする。通信するのはこの2つだけで、今後も増えない。IP アドレスの範囲は重なっていない。接続の費用が最も低い方法はどれか。",
+        "en": "Two VPCs in the same Region exchange hundreds of terabytes a month. Only these two VPCs communicate, and no more will be added. Their IP address ranges do not overlap. Which connection method costs the least?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "VPC ピアリングで、2つの VPC を直接つなぐ",
+            "en": "Connect the two VPCs directly with VPC peering."
+          },
+          "explanation": {
+            "ja": "正解。接続そのものの料金はなく、同じ AZ の中の転送は無料である。",
+            "en": "Correct. The connection itself is free, and data transfer within the same AZ is free."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Transit Gateway に、2つの VPC を接続する",
+            "en": "Attach both VPCs to AWS Transit Gateway."
+          },
+          "explanation": {
+            "ja": "接続ごとの時間料金と、処理したデータ量の料金がかかる。",
+            "en": "There are hourly charges per attachment and charges for the data processed."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "2つの VPC の間に、Site-to-Site VPN を作る",
+            "en": "Set up a Site-to-Site VPN between the two VPCs."
+          },
+          "explanation": {
+            "ja": "VPN の接続の料金がかかり、帯域もトンネルの上限に制限される。",
+            "en": "VPN connection charges apply, and bandwidth is limited by the tunnels."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "NAT ゲートウェイを通し、パブリック IP で通信する",
+            "en": "Communicate over public IP addresses through NAT gateways."
+          },
+          "explanation": {
+            "ja": "NAT のデータ処理料金がかかり、非公開の通信にもならない。",
+            "en": "NAT data processing charges apply, and the traffic does not use private addressing."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "VPC の数が少ないときは、VPC ピアリングが最も安く、性能も高い。数が増えて管理が難しくなったら、Transit Gateway を検討する。",
+        "en": "With only a few VPCs, VPC peering has the lowest cost and the highest performance. Consider Transit Gateway when the number grows and management becomes difficult."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/vpc-peering.html",
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+      ]
+    },
+    {
+      "id": "q0128",
+      "sectionId": "network-cost",
+      "type": "single",
+      "question": {
+        "ja": "動画の教材を Amazon CloudFront で世界に配信し、従量課金で支払っている。受講者のほとんどは北米とヨーロッパにいる。ほかの地域の受講者は少なく、表示が多少遅くなってもよい。全員が見られる状態のまま、配信の単価を下げる方法はどれか。",
+        "en": "Training videos are delivered worldwide through Amazon CloudFront with pay-as-you-go pricing. Most students are in North America and Europe. The few students elsewhere can accept somewhat slower delivery. Which approach lowers the unit cost of delivery while keeping the videos available to everyone?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "CloudFront の地理的制限で、北米とヨーロッパ以外からのアクセスを拒否する",
+            "en": "Use CloudFront geographic restrictions to deny access from outside North America and Europe."
+          },
+          "explanation": {
+            "ja": "ほかの地域の受講者が見られなくなり、条件に反する。",
+            "en": "Students in other regions could no longer watch the videos, which violates the requirement."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "CloudFront の Origin Shield を有効にし、オリジンへのリクエストを減らす",
+            "en": "Enable CloudFront Origin Shield to reduce requests to the origin."
+          },
+          "explanation": {
+            "ja": "オリジンの負荷は減るが追加の料金がかかり、受講者への配信の単価は変わらない。",
+            "en": "This reduces load on the origin but costs extra, and the unit cost of delivery to students does not change."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "ディストリビューションの料金クラスを、単価の高い地域を含まないものに変える",
+            "en": "Change the distribution's price class to one that excludes the more expensive locations."
+          },
+          "explanation": {
+            "ja": "正解。使うエッジロケーションが料金クラスの範囲に限られる。範囲の外の受講者にも、範囲の中の場所から配信される。",
+            "en": "Correct. Delivery is limited to edge locations in the price class. Students outside them are still served from another location."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "CloudFront を使うのをやめて、S3 バケットから受講者に直接配信する",
+            "en": "Stop using CloudFront and deliver directly from the S3 bucket to students."
+          },
+          "explanation": {
+            "ja": "キャッシュが使われず、すべてのダウンロードで S3 からの転送とリクエストの料金がかかる。",
+            "en": "Nothing is cached, so every download incurs S3 transfer and request charges."
+          }
+        }
+      ],
+      "answerIds": [
+        "c"
+      ],
+      "explanation": {
+        "ja": "料金クラスは、CloudFront に支払う単価の上限に合わせて、使うエッジロケーションの範囲を選ぶ設定である。範囲の外の利用者には、遅延が大きくなることがある。",
+        "en": "A price class selects which edge locations are used, based on the maximum price you want to pay for CloudFront. Users outside those locations may see higher latency."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_DistributionConfig.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html"
+      ]
+    },
+    {
+      "id": "q0129",
+      "sectionId": "network-cost",
+      "type": "single",
+      "question": {
+        "ja": "小さな支社と VPC を、暗号化した通信でつなぎたい。通信量は1日に数 GB で、多少の遅延の変動は問題ない。来週から使い始め、費用はできるだけ抑えたい。適切な方法はどれか。",
+        "en": "A small branch office needs an encrypted connection to a VPC. Traffic is a few gigabytes a day, and some variation in latency is acceptable. It must be in use by next week at the lowest possible cost. Which approach is appropriate?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "AWS Site-to-Site VPN を、今のインターネット回線の上に作る",
+            "en": "Set up AWS Site-to-Site VPN over the existing internet line."
+          },
+          "explanation": {
+            "ja": "正解。IPsec で暗号化され、専用線の工事なしで、短い期間と低い費用で始められる。",
+            "en": "Correct. It is encrypted with IPsec and can start quickly and cheaply without installing a dedicated line."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "AWS Direct Connect の専用接続を、1本契約する",
+            "en": "Order one AWS Direct Connect dedicated connection."
+          },
+          "explanation": {
+            "ja": "帯域は安定するが、開通までに時間がかかり、この通信量には割高である。",
+            "en": "Bandwidth is consistent, but setup takes time and it is expensive for this amount of traffic."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "AWS Direct Connect の接続を、冗長化のため2本契約する",
+            "en": "Order two AWS Direct Connect connections for redundancy."
+          },
+          "explanation": {
+            "ja": "可用性は高いが、費用も開通までの時間も条件に合わない。",
+            "en": "Availability is high, but neither the cost nor the setup time fits."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "AWS Transit Gateway を、支社に設置する",
+            "en": "Install AWS Transit Gateway in the branch office."
+          },
+          "explanation": {
+            "ja": "AWS の中で動くマネージドサービスで、支社に置く機器ではない。",
+            "en": "It is a managed service that runs in AWS, not a device for a branch office."
+          }
+        }
+      ],
+      "answerIds": [
+        "a"
+      ],
+      "explanation": {
+        "ja": "通信量が少なく、急いで始めたいときは Site-to-Site VPN が向く。大量のデータを安定して送り続けるときは、Direct Connect のほうが費用と性能の両方で有利になることがある。",
+        "en": "Site-to-Site VPN suits light traffic and a quick start. For large volumes sent steadily, Direct Connect can be better in both cost and performance."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+        "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      ]
+    },
+    {
+      "id": "q0130",
+      "sectionId": "network-cost",
+      "type": "single",
+      "question": {
+        "ja": "API Gateway の REST API を、無料と有料の契約の顧客に公開している。無料の顧客の一部が大量に呼び出し、背後の Lambda の費用が急に増えた。契約ごとに、1秒あたりの回数と1か月の回数の目安を変えて抑えたい。最も手間の少ない方法はどれか。",
+        "en": "A REST API in API Gateway serves customers on free and paid plans. Some free customers call it so much that the cost of the Lambda functions behind it has jumped. The company wants different targets for requests per second and per month for each plan. Which approach requires the least effort?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "ja": "Lambda 関数の予約済み同時実行数を小さくし、全体の呼び出しを抑える",
+            "en": "Lower the Lambda function's reserved concurrency to limit all calls."
+          },
+          "explanation": {
+            "ja": "有料の顧客のリクエストも区別なく失敗するようになる。",
+            "en": "Requests from paying customers would fail too, without distinction."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ja": "API のステージでキャッシュを有効にし、同じ応答を使い回す",
+            "en": "Enable caching on the API stage and reuse identical responses."
+          },
+          "explanation": {
+            "ja": "Lambda の呼び出しは減ることがあるが、契約ごとの制限はできない。",
+            "en": "This may reduce Lambda calls but cannot set limits for each plan."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ja": "Lambda 関数の中で、顧客ごとの回数を DynamoDB に記録して判定する",
+            "en": "Count calls for each customer in DynamoDB inside the Lambda function."
+          },
+          "explanation": {
+            "ja": "自作の手間がかかり、制限を超えた呼び出しでも Lambda の費用がかかる。",
+            "en": "This takes custom work, and Lambda still costs money for calls over the limit."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ja": "API キーと使用量プランを作り、契約ごとにスロットリングとクォータを設定する",
+            "en": "Create API keys and usage plans with throttling and quotas for each plan."
+          },
+          "explanation": {
+            "ja": "正解。顧客の API キーごとに、リクエストの速さと回数の目標値を設定できる。",
+            "en": "Correct. You can set target request rates and quotas for each customer's API key."
+          }
+        }
+      ],
+      "answerIds": [
+        "d"
+      ],
+      "explanation": {
+        "ja": "使用量プランは、API キーを持つ顧客ごとに、スロットリングとクォータを適用する。厳密な上限ではなく、ベストエフォートの目標値として扱われる。API キーは認証の手段ではないので、認証には IAM や Cognito などを使う。",
+        "en": "Usage plans apply throttling and quotas to each customer's API key. They are best-effort targets, not hard limits. API keys are not a means of authentication, so use IAM, Cognito, or similar for that."
+      },
+      "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+      ]
+    }
+  ]
+}

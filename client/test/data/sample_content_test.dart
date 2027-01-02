@@ -4,8 +4,11 @@ import 'package:itcertexam/data/content_repository.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('試験一覧に CLF-C02 がある', () async {
-    expect(await ContentRepository().loadExamIds(), contains('aws-clf-c02'));
+  test('試験一覧は CLF-C02、SAA-C03 の順', () async {
+    expect(await ContentRepository().loadExamIds(), [
+      'aws-clf-c02',
+      'aws-saa-c03',
+    ]);
   });
 
   test('CLF-C02 は4章・19節で、章ごとの問題数が決まっている', () async {
@@ -39,5 +42,42 @@ void main() {
       'セキュリティサービス',
       'コンプライアンス',
     ]);
+  });
+
+  test('SAA-C03 は4章・14節で、節ごとの問題数が設計書の表と一致する', () async {
+    final content = await ContentRepository().loadExam('aws-saa-c03');
+    int countOf(String sectionId) =>
+        content.questions.where((q) => q.sectionId == sectionId).length;
+
+    expect(
+      {
+        for (final chapter in content.exam.chapters)
+          chapter.id: {for (final s in chapter.sections) s.id: countOf(s.id)},
+      },
+      {
+        'secure-architectures': {
+          'access-control': 13,
+          'workload-security': 13,
+          'data-security': 13,
+        },
+        'resilient-architectures': {
+          'loose-coupling': 17,
+          'high-availability': 17,
+        },
+        'high-performing-architectures': {
+          'storage-performance': 6,
+          'compute-performance': 7,
+          'database-performance': 6,
+          'network-performance': 6,
+          'data-ingestion': 6,
+        },
+        'cost-optimized-architectures': {
+          'storage-cost': 7,
+          'compute-cost': 7,
+          'database-cost': 6,
+          'network-cost': 6,
+        },
+      },
+    );
   });
 }
